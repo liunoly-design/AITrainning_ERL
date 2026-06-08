@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenClaw 一体机（虾壳）产品海报</title>
+  <style>
+    :root {
+      --ink: #111318;
+      --muted: #5d6472;
+      --hairline: #e6e8ed;
+      --soft: #f7f8fa;
+      --red: #e13333;
+      --deep-red: #9d1d1d;
+      --cyan: #17d5c6;
+      --green: #15a85f;
+      --blue: #2688e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #d9dde5;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1600px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 33%, rgba(225, 51, 51, 0.09), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #fbfcfd 54%, #f2f4f7 100%);
+      box-shadow: 0 28px 80px rgba(17, 19, 24, 0.24);
+    }
+
+    .poster::before,
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      pointer-events: none;
+    }
+
+    .poster::before {
+      width: 1040px;
+      height: 1040px;
+      left: 20px;
+      top: 214px;
+      border: 1px solid rgba(225, 51, 51, 0.13);
+      border-radius: 50%;
+    }
+
+    .poster::after {
+      width: 760px;
+      height: 760px;
+      left: 160px;
+      top: 354px;
+      border: 1px dashed rgba(17, 19, 24, 0.11);
+      border-radius: 50%;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(17, 19, 24, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 19, 24, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.36), transparent 56%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 58px 72px 68px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      padding: 8px;
+      border-radius: 18px;
+      background: #111318;
+      box-shadow: 0 16px 28px rgba(17, 19, 24, 0.18);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 4px;
+    }
+
+    .brand-text strong {
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-text span,
+    .site {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 74px;
+      min-height: 798px;
+    }
+
+    .headline {
+      grid-column: 1 / -1;
+      text-align: center;
+      align-self: start;
+      margin-top: 12px;
+    }
+
+    h1 {
+      margin: 0 auto;
+      max-width: 820px;
+      font-size: 76px;
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      margin: 24px auto 0;
+      max-width: 790px;
+      color: #333844;
+      font-size: 26px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .product-stage {
+      position: absolute;
+      left: 50%;
+      top: 302px;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 452px;
+      display: grid;
+      place-items: center;
+    }
+
+    .product-glow {
+      position: absolute;
+      width: 560px;
+      height: 220px;
+      left: 40px;
+      bottom: 34px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(225, 51, 51, 0.22), rgba(225, 51, 51, 0) 68%);
+      filter: blur(10px);
+    }
+
+    .product-shadow {
+      position: absolute;
+      width: 560px;
+      height: 78px;
+      left: 40px;
+      bottom: 20px;
+      border-radius: 50%;
+      background: rgba(17, 19, 24, 0.18);
+      filter: blur(18px);
+    }
+
+    .product {
+      position: relative;
+      width: 640px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 42px 50px rgba(17, 19, 24, 0.25));
+    }
+
+    .callout {
+      position: relative;
+      width: 214px;
+      padding: 17px 17px 16px;
+      border: 1px solid rgba(17, 19, 24, 0.11);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 36px rgba(17, 19, 24, 0.08);
+    }
+
+    .callout::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      width: 86px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(225, 51, 51, 0), rgba(225, 51, 51, 0.75));
+    }
+
+    .callout.left::before {
+      left: 100%;
+    }
+
+    .callout.right::before {
+      right: 100%;
+      transform: scaleX(-1);
+    }
+
+    .callout strong {
+      display: block;
+      color: var(--red);
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .callout span {
+      display: block;
+      margin-top: 11px;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .callout small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.32;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .right-stack {
+      position: absolute;
+      right: 0;
+      top: 338px;
+      display: grid;
+      gap: 248px;
+    }
+
+    .left-stack {
+      position: absolute;
+      left: 0;
+      top: 338px;
+      display: grid;
+      gap: 248px;
+    }
+
+    .feature-band {
+      margin-top: 18px;
+      padding: 26px 30px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.54);
+    }
+
+    .feature {
+      min-height: 136px;
+      padding: 21px 20px 18px;
+      background: #fff;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 12px 28px rgba(17, 19, 24, 0.055);
+    }
+
+    .feature b {
+      display: block;
+      font-size: 23px;
+      line-height: 1.16;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .feature p {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .sync {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .sync-copy {
+      min-width: 0;
+    }
+
+    .sync-copy h2 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .sync-copy p {
+      margin: 12px 0 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.45;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .apps {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app {
+      width: 96px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-align: center;
+      box-shadow: 0 16px 30px rgba(17, 19, 24, 0.14);
+    }
+
+    .app.ding { background: var(--blue); }
+    .app.lark { background: var(--cyan); color: #062d2b; }
+    .app.wechat { background: var(--green); }
+
+    .bottom {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 68px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 40px;
+      padding-top: 30px;
+      border-top: 3px solid #111318;
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .price-line strong {
+      color: var(--red);
+      font-size: 66px;
+      line-height: 0.9;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .price-line span {
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .cta {
+      margin-top: 14px;
+      color: #20242d;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .token {
+      display: grid;
+      place-items: center;
+      width: 244px;
+      height: 118px;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(135deg, var(--red), var(--deep-red));
+      box-shadow: 0 24px 42px rgba(157, 29, 29, 0.28);
+    }
+
+    .token b {
+      display: block;
+      font-size: 41px;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .token span {
+      display: block;
+      margin-top: 9px;
+      font-size: 17px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        display: block;
+        background: #fff;
+      }
+
+      .poster {
+        width: 100vw;
+        height: calc(100vw * 1.4815);
+        min-height: 1180px;
+        box-shadow: none;
+      }
+    }
+  </style>
+
+  <style id="creamed-client-logo-style">
+    .creamed-client-logo {
+      position: fixed;
+      top: clamp(14px, 2.4vw, 30px);
+      right: clamp(16px, 3vw, 42px);
+      z-index: 9999;
+      width: clamp(104px, 11vw, 158px);
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .creamed-client-logo { width: 98px; top: 12px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+<img class="creamed-client-logo" src="../surveys/brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+  <main class="poster" aria-label="OpenClaw 一体机（虾壳）产品海报">
+    <div class="grid" aria-hidden="true"></div>
+    <section class="content">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><img src="openclaw_appliance_poster_assets/xiake_favicon.svg" alt="" /></div>
+          <div class="brand-text">
+            <strong>OpenClaw 一体机</strong>
+            <span>虾壳 2.0｜智能体专用小主机</span>
+          </div>
+        </div>
+        <div class="site">xiake.shop</div>
+      </header>
+
+      <section class="hero">
+        <div class="headline">
+          <h1>每个人都需要一台智能工作电脑</h1>
+          <p class="subhead">预装 OpenClaw + Codex，可配置任意模型，把长周期 AI 任务从你的电脑里独立出来。</p>
+        </div>
+
+        <div class="left-stack">
+          <div class="callout left">
+            <strong>Ready</strong>
+            <span>开箱即用</span>
+            <small>预装 OpenClaw、Codex 和常用 AI 工作环境。</small>
+          </div>
+          <div class="callout left">
+            <strong>Model</strong>
+            <span>任意模型</span>
+            <small>按任务配置不同模型，适配远程或本地工作流。</small>
+          </div>
+        </div>
+
+        <div class="product-stage" aria-hidden="true">
+          <div class="product-glow"></div>
+          <div class="product-shadow"></div>
+          <img class="product" src="openclaw_appliance_poster_assets/product22.png" alt="" />
+        </div>
+
+        <div class="right-stack">
+          <div class="callout right">
+            <strong>Always On</strong>
+            <span>7x24 小时</span>
+            <small>持续处理资料整理、内容生成、自动化和多智能体任务。</small>
+          </div>
+          <div class="callout right">
+            <strong>Private</strong>
+            <span>数据独立</span>
+            <small>任务、文件、模型调用与个人电脑运行环境分离。</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-band" aria-label="产品核心特点">
+        <article class="feature">
+          <b>独立运行</b>
+          <p>长任务交给虾壳执行，不占用自己电脑，不打断日常办公。</p>
+        </article>
+        <article class="feature">
+          <b>远程/本地都能用</b>
+          <p>在办公室、本地网络或远程环境中使用同一套 AI 工作台。</p>
+        </article>
+        <article class="feature">
+          <b>赠送 100 元 Token</b>
+          <p>内含 ChatGPT Token 权益，到手即可开始跑真实任务。</p>
+        </article>
+      </section>
+
+      <section class="sync" aria-label="数据同步">
+        <div class="sync-copy">
+          <h2>需要的数据，可以同步和链接到你的工作系统</h2>
+          <p>把 AI 任务结果回到团队日常协作：钉钉、飞书、微信等渠道都可按业务需要连接。</p>
+        </div>
+        <div class="apps" aria-hidden="true">
+          <div class="app ding">钉钉</div>
+          <div class="app lark">飞书</div>
+          <div class="app wechat">微信</div>
+        </div>
+      </section>
+
+      <footer class="bottom">
+        <div>
+          <div class="price-line">
+            <strong>¥1399</strong>
+            <span>高配版参考价｜官网可选配置</span>
+          </div>
+          <div class="cta">立即了解：xiake.shop</div>
+        </div>
+        <div class="token">
+          <div>
+            <b>100 元</b>
+            <span>ChatGPT Token<br />随机器赠送</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

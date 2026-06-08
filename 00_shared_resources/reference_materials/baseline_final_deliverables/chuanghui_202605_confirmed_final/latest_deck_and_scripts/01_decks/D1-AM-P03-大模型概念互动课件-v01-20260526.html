@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1 上午｜大模型概念互动课程</title>
+    
+    <!-- 引入高级字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. 变量与现代设计系统
+           ========================================== */
+        :root {
+            --bg-base: #f8fafc;
+            --bg-slide: rgba(255, 255, 255, 0.94);
+            --border-glow: rgba(0, 116, 255, 0.14);
+            
+            --accent-main: #0074ff; /* 无境创新品牌蓝 */
+            --accent-purple: #2d72d9; /* 杰哥 AI 实验室科技治愈蓝 */
+            --accent-pink: #ff9f1c; /* 生命橙 */
+            --accent-cyan: #00c7e8; /* 科技青 */
+            --accent-orange: #ff9f1c; /* 重点橙 */
+            --accent-green: #10b981; /* 通行绿 */
+            --accent-gold: #ffb703;
+            --accent-red: #ef4444;
+            
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface-soft: #eef6ff;
+            --surface-line: #dbeafe;
+            
+            --font-title: 'Outfit', 'Inter', -apple-system, sans-serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --slide-transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================
+           2. 全局重置与背景特效
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background:
+                linear-gradient(135deg, rgba(0, 116, 255, 0.08), transparent 34%),
+                linear-gradient(215deg, rgba(255, 159, 28, 0.08), transparent 32%),
+                var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            user-select: none;
+        }
+
+        /* 品牌几何背景层 */
+        .bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-glow-purple {
+            position: absolute;
+            width: 56vw;
+            height: 18vh;
+            background: rgba(0, 116, 255, 0.08);
+            top: 8%;
+            left: -18%;
+            transform: rotate(-12deg);
+            border: 1px solid rgba(0, 116, 255, 0.12);
+        }
+
+        .bg-glow-blue {
+            position: absolute;
+            width: 48vw;
+            height: 16vh;
+            background: rgba(255, 159, 28, 0.1);
+            bottom: 9%;
+            right: -14%;
+            transform: rotate(-12deg);
+            border: 1px solid rgba(255, 159, 28, 0.14);
+        }
+
+        /* ==========================================
+           3. PPT 幻灯片布局
+           ========================================== */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.2rem 2.5rem;
+        }
+
+        .slides-viewport {
+            flex-grow: 1;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slides-track {
+            display: flex;
+            height: 80vh;
+            width: 100%;
+            transition: var(--slide-transition);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.5rem;
+            opacity: 0.15;
+            scale: 0.98;
+            transition: opacity 0.8s, scale 0.8s;
+        }
+
+        .slide.active {
+            opacity: 1;
+            scale: 1;
+        }
+
+        .slide-card {
+            background: var(--bg-slide);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 24px 70px rgba(30, 41, 59, 0.12);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            padding: 2.2rem 2.5rem;
+            backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow-y: auto; /* 允许在屏幕高度不够时内部滚动，防止布局错乱 */
+        }
+
+        @media (max-width: 900px) {
+            .slide-card {
+                padding: 1.2rem;
+            }
+        }
+
+        /* ==========================================
+           4. 顶置标题区 (横跨无对折)
+           ========================================== */
+        .slide-header {
+            width: 100%;
+            flex-shrink: 0;
+            align-self: stretch;
+            border-bottom: 1px solid rgba(0, 116, 255, 0.12);
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .slide-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 0;
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slide-category-badge {
+            background: rgba(0, 116, 255, 0.08);
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            color: var(--accent-main);
+            border: 1px solid rgba(0, 116, 255, 0.12);
+        }
+
+        .slide-title {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0;
+            line-height: 1.2;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ==========================================
+           5. 双栏栅格正文区
+           ========================================== */
+        .slide-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 2.2rem;
+            flex-grow: 1;
+            align-items: stretch;
+            min-height: 0;
+        }
+
+        @media (max-width: 900px) {
+            .slide-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+        }
+
+        .slide-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 1.2rem;
+        }
+
+        .slide-intro {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .analogy-panel {
+            background: var(--surface-soft);
+            border-left: 4px solid var(--accent-purple);
+            border-radius: 0 8px 8px 0;
+            padding: 1.2rem;
+            margin-top: auto;
+            border-top: 1px solid var(--surface-line);
+            border-right: 1px solid var(--surface-line);
+            border-bottom: 1px solid var(--surface-line);
+        }
+
+        .analogy-header {
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .analogy-body {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .slide-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .pitfall-box {
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(255, 159, 28, 0.08);
+            border-radius: 0 8px 8px 0;
+            padding: 0.8rem 1rem;
+            border-top: 1px solid rgba(255, 159, 28, 0.16);
+            border-right: 1px solid rgba(255, 159, 28, 0.16);
+            border-bottom: 1px solid rgba(255, 159, 28, 0.16);
+        }
+
+        .pitfall-box h4 {
+            font-family: var(--font-title);
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .pitfall-box p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           6. 交互小实验容器
+           ========================================== */
+        .interactive-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 116, 255, 0.18);
+            border-radius: 8px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            box-shadow: 0 16px 36px rgba(0, 116, 255, 0.1);
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .inter-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 1px;
+            text-transform: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .inter-btn {
+            background: rgba(0, 116, 255, 0.07);
+            border: 1px solid rgba(0, 116, 255, 0.18);
+            color: var(--text-main);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .inter-btn:hover {
+            background: var(--accent-main);
+            border-color: var(--accent-main);
+            color: #ffffff;
+        }
+
+        .inter-btn.active {
+            background: var(--accent-main);
+            border-color: var(--accent-main);
+        }
+
+        .inter-btn-group {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .inter-result-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.8rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent-green);
+            line-height: 1.45;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Select 菜单组合样式 */
+        .prompt-select-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.4rem;
+        }
+
+        .prompt-select-control {
+            background: #ffffff;
+            border: 1px solid var(--border-glow);
+            color: var(--text-main);
+            padding: 0.4rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           7. 估值与公司表格比拼样式
+           ========================================== */
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            text-align: left;
+        }
+
+        .comp-table th, .comp-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comp-table th {
+            color: var(--accent-cyan);
+            font-family: var(--font-title);
+        }
+
+        .tag-advantage {
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+        }
+
+        .tag-disadvantage {
+            background: rgba(249, 115, 22, 0.12);
+            color: #fb923c;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+        }
+
+        /* ==========================================
+           8. 统一大地图拓扑图交互
+           ========================================== */
+        .unified-map-svg {
+            width: 100%;
+            height: 100%;
+            min-height: 240px;
+        }
+
+        .map-node {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .map-node:hover {
+            filter: drop-shadow(0px 0px 8px rgba(0, 116, 255, 0.42));
+        }
+
+        .map-link {
+            stroke: rgba(100, 116, 139, 0.28);
+            stroke-dasharray: 4 4;
+            transition: all 0.3s;
+        }
+
+        .map-link.active {
+            stroke: var(--accent-cyan);
+            stroke-width: 2.5px;
+            stroke-dasharray: 0;
+            animation: dash 1s linear infinite;
+        }
+
+        /* ==========================================
+           9. 顶部与底部控制面板
+           ========================================== */
+        .global-header,
+        .global-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .global-header {
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            height: 34px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid rgba(0, 116, 255, 0.18);
+            background: #ffffff;
+        }
+
+        .global-title {
+            color: var(--text-main);
+            font-family: var(--font-title);
+            font-size: 1rem;
+            font-weight: 800;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .global-subtitle {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            margin-top: 0.1rem;
+        }
+
+        .menu-trigger {
+            background: #ffffff;
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            color: var(--accent-main);
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.52rem 0.8rem;
+            box-shadow: 0 10px 24px rgba(0, 116, 255, 0.08);
+        }
+
+        .menu-trigger:hover {
+            border-color: var(--accent-main);
+            color: #ffffff;
+            background: var(--accent-main);
+        }
+
+        .global-controls {
+            margin-top: 0.5rem;
+        }
+
+        .nav-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-glow);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent-main);
+            border-color: var(--accent-main);
+            color: #ffffff;
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(0, 116, 255, 0.22);
+        }
+
+        .prog-dots-container {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 70%;
+        }
+
+        .prog-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .prog-dot.active {
+            background: var(--accent-main);
+            width: 18px;
+            border-radius: 4px;
+            box-shadow: 0 0 8px rgba(0, 116, 255, 0.4);
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            position: absolute;
+            top: 0;
+            right: -320px;
+            width: 320px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-left: 1px solid var(--border-glow);
+            box-shadow: -20px 0 50px rgba(30, 41, 59, 0.14);
+            z-index: 99;
+            padding: 2rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(25px);
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-title {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .menu-list {
+            list-style: none;
+            overflow-y: auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .menu-item {
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-title);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .menu-item:hover {
+            color: var(--accent-main);
+            background: rgba(0, 116, 255, 0.06);
+        }
+
+        .menu-item.active {
+            color: var(--accent-main);
+            background: linear-gradient(90deg, rgba(0, 116, 255, 0.12), transparent);
+            border-left: 3px solid var(--accent-main);
+        }
+
+        .menu-item-cat {
+            font-size: 0.65rem;
+            opacity: 0.6;
+            background: rgba(0, 116, 255, 0.08);
+            padding: 0.05rem 0.3rem;
+            border-radius: 3px;
+        }
+
+        .temp-slider {
+            width: 100%;
+            accent-color: var(--accent-main);
+        }
+
+        .keyboard-hint {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            text-align: center;
+            margin-top: 0.45rem;
+        }
+
+        .interactive-card {
+            position: relative;
+        }
+
+        .experiment-zoom-btn {
+            position: absolute;
+            top: 0.65rem;
+            right: 0.65rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 116, 255, 0.18);
+            background: #ffffff;
+            color: var(--accent-main);
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            box-shadow: 0 8px 20px rgba(0, 116, 255, 0.1);
+        }
+
+        .experiment-zoom-btn:hover {
+            background: var(--accent-main);
+            color: #ffffff;
+        }
+
+        .zoomable-ready {
+            cursor: zoom-in;
+        }
+
+        .experiment-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 3vh 4vw;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(12px);
+        }
+
+        .experiment-modal.open {
+            display: flex;
+        }
+
+        .experiment-modal-panel {
+            width: min(1120px, 94vw);
+            max-height: 90vh;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 116, 255, 0.22);
+            box-shadow: 0 28px 90px rgba(15, 23, 42, 0.34);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .experiment-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: linear-gradient(90deg, rgba(0, 116, 255, 0.08), rgba(255, 159, 28, 0.08));
+        }
+
+        .experiment-modal-title {
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .experiment-close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            background: #ffffff;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .experiment-modal-body {
+            padding: 1.2rem;
+            overflow: auto;
+        }
+
+        .interactive-card.modal-card {
+            min-height: 58vh;
+            cursor: default;
+            box-shadow: none;
+            border-color: rgba(0, 116, 255, 0.24);
+            gap: 1rem;
+            padding: 1.6rem;
+        }
+
+        .interactive-card.modal-card .experiment-zoom-btn {
+            display: none;
+        }
+
+        .interactive-card.modal-card .inter-title {
+            font-size: 1.1rem;
+        }
+
+        .interactive-card.modal-card .inter-btn {
+            font-size: 1rem !important;
+            padding: 0.72rem 1rem !important;
+        }
+
+        .interactive-card.modal-card .inter-btn-group {
+            gap: 0.7rem;
+        }
+
+        .interactive-card.modal-card .inter-result-box {
+            font-size: 1.05rem !important;
+            line-height: 1.65 !important;
+            min-height: 180px;
+            padding: 1.15rem;
+        }
+
+        .interactive-card.modal-card .prompt-select-group {
+            gap: 0.7rem;
+        }
+
+        .interactive-card.modal-card .prompt-select-control {
+            font-size: 1rem !important;
+            padding: 0.75rem !important;
+        }
+
+        .interactive-card.modal-card input[type="range"] {
+            min-height: 34px;
+        }
+
+        .interactive-card.modal-card svg {
+            min-height: 560px;
+        }
+
+        .interactive-card.modal-card table,
+        .interactive-card.modal-card .comp-table {
+            font-size: 0.95rem !important;
+            line-height: 1.5 !important;
+        }
+
+        .visual-note {
+            margin-top: 0.1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 116, 255, 0.14);
+            background: linear-gradient(90deg, rgba(0, 116, 255, 0.08), rgba(255, 159, 28, 0.08));
+            color: var(--text-main);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .visual-note b {
+            color: var(--accent-main);
+        }
+
+        .modal-placeholder {
+            min-height: 220px;
+            border: 1px dashed rgba(0, 116, 255, 0.28);
+            border-radius: 8px;
+            background: rgba(0, 116, 255, 0.04);
+        }
+
+        @media (max-width: 900px) {
+            .presentation-container {
+                padding: 0.8rem;
+            }
+
+            .global-header {
+                align-items: flex-start;
+            }
+
+            .brand-logo {
+                height: 28px;
+            }
+
+            .brand-avatar {
+                width: 30px;
+                height: 30px;
+            }
+
+            .global-title {
+                font-size: 0.86rem;
+            }
+
+            .global-subtitle,
+            .keyboard-hint {
+                display: none;
+            }
+
+            .menu-trigger {
+                padding: 0.45rem 0.58rem;
+                font-size: 0.74rem;
+            }
+
+            .slides-track {
+                height: 82vh;
+            }
+        }
+    </style>
+
+  <style id="creamed-client-logo-style">
+    .creamed-client-logo {
+      position: fixed;
+      top: clamp(14px, 2.4vw, 30px);
+      right: clamp(16px, 3vw, 42px);
+      z-index: 9999;
+      width: clamp(104px, 11vw, 158px);
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .creamed-client-logo { width: 98px; top: 12px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+<img class="creamed-client-logo" src="../../posters_and_surveys/surveys/brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+
+    <!-- 背景特效 -->
+    <div class="bg-canvas">
+        <div class="bg-glow-purple"></div>
+        <div class="bg-glow-blue"></div>
+    </div>
+
+    <!-- 侧边栏菜单 -->
+    <div class="sidebar" id="jump-sidebar">
+        <div class="sidebar-title">
+            <span>📖 课件大纲目录</span>
+            <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+        </div>
+        <ul class="menu-list" id="sidebar-menu-list"></ul>
+    </div>
+
+    <!-- 主展示层 -->
+    <div class="presentation-container">
+        
+        <!-- 全局页眉 -->
+        <div class="global-header">
+            <div class="brand-lockup">
+                <img class="brand-logo" src="llm_concepts_assets/wujing_logo_text.png" alt="无境创新">
+                <img class="brand-avatar" src="llm_concepts_assets/jege_lab_ip_blue.png" alt="杰哥 AI 实验室">
+                <div>
+                    <div class="global-title">Day 1 上午：大模型概念互动课程</div>
+                    <div class="global-subtitle">Infynova × 杰哥 AI 实验室｜LLM / Agent / MCP 通识演示</div>
+                </div>
+            </div>
+            <button class="menu-trigger" onclick="toggleSidebar()">📖 快速跳转目录</button>
+        </div>
+
+        <!-- 幻灯片视口 -->
+        <div class="slides-viewport">
+            <div class="slides-track" id="slides-track">
+                
+                <!-- SLIDE 1: LLM -->
+                <div class="slide active">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 01 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">大语言模型 (LLM)：超级接话霸</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">大语言模型（Large Language Model）是当前一切 AI 的底座大脑，能理解并生成极度拟真的文本。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        它就像一个读了全人类所有图书馆图书的“接话霸”。它脑子里只做一件事：<b>根据你上句给的线索，猜下一个最可能出现的词语是什么</b>，一字接一字，直到把话接完。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：AI 接龙预测模拟 (点击猜词接龙)</div>
+                                    <div style="font-size:0.85rem; margin-bottom:0.2rem;">输入句首：“人工智能将会...”</div>
+                                    <div class="inter-btn-group" id="llm-buttons">
+                                        <button class="inter-btn" onclick="runLlmNextWord('改变我们的生活 (概率 65%)', '改变我们的生活')">改变生活 (65%)</button>
+                                        <button class="inter-btn" onclick="runLlmNextWord('替代部分低效工作 (概率 25%)', '替代部分低效工作')">替代工作 (25%)</button>
+                                        <button class="inter-btn" onclick="runLlmNextWord('统治银河星系 (概率 10%)', '统治银河星系')">统治银河 (10%)</button>
+                                    </div>
+                                    <div class="inter-result-box" id="llm-result">等待接龙...</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑（幻觉）</h4>
+                                    <p>大模型没有真正的常识认知，它只是在“接概率词”。如果它遇到不知道的，它也会极其自然自信地<b>瞎编胡说（幻觉）</b>，千万别盲目全信！</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: Prompt (有三组合选择) -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 02 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">提示词 (Prompt)：你的导演指令</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">提示词是人类与大模型进行交互时的输入文本，用来唤醒模型脑中特定的知识库和输出风格。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        它是你给接话霸递的<b>“悄悄话小纸条”</b>。AI 只是个演技高超但迷茫的演员，你的 Prompt 就是它的<b>剧本背景与台词限制</b>。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：Prompt 角色、话题、输出方式组合器</div>
+                                    <div class="prompt-select-group">
+                                        <select class="prompt-select-control" id="s2-role" onchange="runPromptBuilder()">
+                                            <option value="audit">严苛财务审计</option>
+                                            <option value="writer">风趣少儿作家</option>
+                                            <option value="expert">代码重构专家</option>
+                                        </select>
+                                        <select class="prompt-select-control" id="s2-task" onchange="runPromptBuilder()">
+                                            <option value="math">解释 1+1=2</option>
+                                            <option value="sort">写 Python 快速排序</option>
+                                            <option value="apology">写一封延迟交付道歉信</option>
+                                        </select>
+                                        <select class="prompt-select-control" id="s2-format" onchange="runPromptBuilder()">
+                                            <option value="parallel">三句排比句回答</option>
+                                            <option value="poem">写成一首七言绝句</option>
+                                            <option value="markdown">有注释的 Markdown</option>
+                                        </select>
+                                    </div>
+                                    <div class="inter-result-box" id="s2-prompt-result" style="color:var(--text-main); font-size:0.75rem;">
+                                        请点击上方下拉框组合您的提示词指令。
+                                    </div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>对 AI 提问要像对刚入职的实习生布置任务一样，包含【角色、任务背景、输出格式限制】，<b>越明确、越有示范越好</b>。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: System Prompt -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 03 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">系统提示词 (System Prompt)：出厂设定</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">系统提示词是最高优先级的约束指令，在用户输入前已写入底层，用来定义 AI 永恒的人设、语调和行为边界。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        普通 Prompt 是即兴剧本，而系统提示词是<b>“演员出厂的基因”</b>。无论你问什么，它都要套上这层人设来回答你。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：切换系统基因看回复差异</div>
+                                    <div style="font-size:0.8rem;">提问：“你好，我是小明”</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn active" id="btn-sys-1" onclick="changeSystemPrompt(1)">普通基因</button>
+                                        <button class="inter-btn" id="btn-sys-2" onclick="changeSystemPrompt(2)">傲娇女仆基因</button>
+                                        <button class="inter-btn" id="btn-sys-3" onclick="changeSystemPrompt(3)">只准返回JSON基因</button>
+                                    </div>
+                                    <div class="inter-result-box" id="system-result">“你好！小明，请问有什么我可以帮您的？”</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>在普通的聊天软件里一般无法设置它。它常用于 Agent 智能体后台开发中，用来牢牢拴住 AI 说话的范式，防止它脱轨或被用户“诱导欺骗”说出违规内容。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: Context Window -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 04 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">上下文窗口 (Context Window)：AI 的办公桌</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">上下文窗口指的是大模型单次对话中能读取和处理的最大文字量，限制了它的即时记忆上限。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        相当于大模型工作时的<b>“办公桌桌面大小”</b>。一旦超出桌面（超出限制），排在最前面的文件就会被<b>无情推下桌（忘掉最开始说的话）</b>。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：测试办公桌堆叠极限对记忆的影响</div>
+                                    <div style="font-size:0.85rem; display:flex; justify-content:space-between;">
+                                        <span>设置桌面堆叠负荷：</span>
+                                        <span id="context-txt" style="color:var(--accent-cyan); font-weight:700;">10页纸 (完全记住)</span>
+                                    </div>
+                                    <input type="range" class="temp-slider" min="1" max="3" value="1" id="context-slider" oninput="changeContext(this.value)">
+                                    <div class="inter-result-box" id="context-result" style="color: var(--accent-green);">
+                                        [状态：清爽] “我清楚地记得你在第一句话里提到你叫小明，需要设计 RAG 课程。”
+                                    </div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>不要盲目迷信长上下文。虽然现在有的模型号称能处理百万字，但桌上摆放文件过多，AI 就越容易在文章中段出现<b>“找不到重点”</b>的情况。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Temperature -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 05 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">温度参数 (Temperature)：AI 的酒精含量</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">温度是一个 0 到 1.5 之间的数值参数，用来控制大模型生成回答时的确定性、创造性与脑洞大小。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        相当于 AI 说话时的<b>“酒精度数/脑洞大小”</b>。不喝酒时老实严谨只吐常识真理，喝多时胡话连篇却可能灵感爆发。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：拨动温度旋钮看语义发散度</div>
+                                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                                        <span>大语言模型“酒精度数”：</span>
+                                        <span id="temp-val-ex" style="color:var(--accent-purple); font-weight:bold;">0.0 (滴酒不沾)</span>
+                                    </div>
+                                    <input type="range" class="temp-slider" min="0" max="2" value="0" id="temp-slider-ex" oninput="changeTempEx(this.value)">
+                                    <div class="inter-result-box" id="temp-output-ex" style="border-left:3px solid var(--accent-purple);">
+                                        “苹果是一种水果，富含维生素，经常直接食用。”
+                                    </div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>在写代码、做算术题或写严肃公文等必须准确的场景，务必把温度拉到 <b>0.0</b>；如果需要脑暴广告策划案或写童话，可以拉到 <b>1.0 以上</b>。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: RAG -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 06 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">RAG 检索增强：AI 的开卷考试</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">RAG（Retrieval-Augmented Generation）是先去企业私有数据库搜索相关文档，然后把文档喂给大模型让其以此回答的技术。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        AI 不可能背过你昨天的内部会议记录。RAG 的原理就是<b>“开卷考试”</b>：在收到提问时，先去书柜里把那页记录搜出来，递给 AI：“看着这页纸把答案总结出来”。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：模拟“闭卷考试” vs “开卷考试(RAG)”</div>
+                                    <div style="font-size:0.8rem;">提问：“我们公司昨晚通过了什么决定？”</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn active" id="btn-rag-off" onclick="toggleRAG(false)">❌ 闭卷考试 (无 RAG)</button>
+                                        <button class="inter-btn" id="btn-rag-on" onclick="toggleRAG(true)">✨ 开卷考试 (有 RAG)</button>
+                                    </div>
+                                    <div class="inter-result-box" id="rag-result" style="color: #ff7b72;">
+                                        “作为 AI 模型，我的知识截止到 2025 年。我无法访问您昨天的私有会议信息。他们是不是决定聚餐了？”（胡猜）
+                                    </div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>如果你外挂的“书柜”（知识库/文档）质量极差、胡说八道或者布满了旧的废话，那么 AI 就算翻开书，照着抄出来的也是旧的废话。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7: Fine-tuning -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 07 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">微调 (Fine-tuning)：特岗特训</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">微调是通过专业的、垂直结构的数据输入来微改变大模型内部的权重参数，以此深度改造它的说话风格和专业语感。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        RAG 是开卷翻书，而微调是<b>“岗前专业特训”</b>。把一个懂文科通识的本科生，丢进医院档案室培训两周，让他说话带有地道的医师诊断口吻。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：切换模型微调人设看同一表述差异</div>
+                                    <div style="font-size:0.8rem;">输入：“头疼难受怎么办”</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn active" id="btn-ft-1" onclick="changeFT(1)">通用毕业生 (Base LLM)</button>
+                                        <button class="inter-btn" id="btn-ft-2" onclick="changeFT(2)">三甲医院微调模型</button>
+                                        <button class="inter-btn" id="btn-ft-3" onclick="changeFT(3)">法律诉讼微调模型</button>
+                                    </div>
+                                    <div class="inter-result-box" id="ft-result">“多喝温水，注意休息，如果持续疼痛建议去医院就诊。”</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>微调非常不适合用来让大模型强行“背新知识”。微调是用来训练<b>特定的书写习惯和格式规范</b>。灌录新知识，RAG 才是首选。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 8: Agent -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 08 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">智能体 (Agent)：能干活的 AI 特工</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">智能体是大模型加上了自动思考规划能力、记忆能力和外接工具调配权后的完全体。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        大模型只是一个“嘴炮顾问”。智能体是给它<b>配上了手、脚、浏览器和办公电脑</b>。它不仅回答天气如何，甚至能自己写代码查天气，写完直接自动给你的同事发封邮件。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：查看智能体自动规划执行任务的过程</div>
+                                    <button class="inter-btn" onclick="runAgentPlanning()">执行任务：『查天气并自动发周报』</button>
+                                    <div class="inter-result-box" id="agent-console" style="color:var(--accent-cyan); text-align:left; justify-content:flex-start; overflow-y:auto; height:100px;">等待触发...</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>智能体有了工具调用权，可能会卡在死循环或者不断乱跑消耗大量计算资源，因此必须设定“最高循环上限 (Max Iterations)”。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 9: Multi-Agent -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 09 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">多智能体系统：AI 虚拟小公司</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">多智能体协同把大型任务解耦为不同人设的子 Agent，它们彼此通信、监督、交接，完成极其复杂的系统开发。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        相当于开办了一家<b>“AI 虚拟外包公司”</b>。有总监主管（指派活）、程序员（写代码）、测试员（给代码找碴打回），专人做专事。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：【有/无】协同下的生成品质对比</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn active" id="btn-ma-off" onclick="toggleMultiAgent(false)">❌ 单个大模型一股脑写</button>
+                                        <button class="inter-btn" id="btn-ma-on" onclick="toggleMultiAgent(true)">✨ 4个Agent协同流水线</button>
+                                    </div>
+                                    <div class="inter-result-box" id="ma-result" style="color:var(--accent-gold);">“这是一份课程设计，1.前言，2.Python API教程...[此处省略3000字，中间夹杂了错误的Python代码]”（繁杂无条理，代码有Bug）</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>多个智能体在群里极易发生<b>“死循环互吹”</b>：A说“真棒”，B说“谢谢”，导致后台疯狂空转。设计时必须设立硬性退出的阈值。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 10: Vector Embedding -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 10 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">向量嵌入 (Embedding)：万物位置图</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">向量嵌入是将现实的词语、图片等，映射进计算机世界的一长串多维空间坐标数字的技术。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        计算机不认识词，只认坐标。Embedding 就是<b>在多维地图上给每一个词打上一个坐标定位</b>。语义极近的词（如猫和狗）在地图里住对门，不相关的词天各一方。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：测算两个词语之间的语义街区距离</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn active" id="btn-emb-1" onclick="calcEmbeddingDistance('猫', '狗', 0.15)">测算 [猫] 与 [狗]</button>
+                                        <button class="inter-btn" id="btn-emb-2" onclick="calcEmbeddingDistance('苹果', '梨', 0.20)">测算 [苹果] 与 [梨]</button>
+                                        <button class="inter-btn" id="btn-emb-3" onclick="calcEmbeddingDistance('猫', '核武器', 0.94)">测算 [猫] 与 [核武器]</button>
+                                    </div>
+                                    <div class="inter-result-box" id="emb-result">
+                                        <div style="margin-bottom:0.3rem;">测算成功：在多维地图中，[猫] 和 [狗] 同属宠物街区！</div>
+                                        <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                                            <div id="emb-bar" style="height:100%; background:var(--accent-cyan); width:85%;"></div>
+                                        </div>
+                                        <div style="font-size:0.7rem; color:var(--text-muted); text-align:right; margin-top:0.3rem;" id="emb-val-txt">语义偏差距离: 0.15</div>
+                                    </div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>向量坐标靠近，仅仅代表人类经常在同个语境里使用它们，绝不代表它们拥有物理逻辑学上的因果推导关系。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 11: Skill (New) -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 11 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">智能体技能 (Skill)：特工的挂载武器包</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">Skill 是封装好的一整套功能逻辑与指令资源。将 Skill 挂载给 Agent，使其瞬间获得处理专科领域的即装即用能力。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        相当于给特工配备的<b>“多功能战术插槽包”</b>。你插上一个“财务审计包”，AI 就能一秒看懂财务报表；插上“网络搜索包”，它就学会了精准爬网。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：给 Agent 挂载不同 Skill 测试行为</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn" id="btn-skill-1" onclick="toggleSkill(1)">挂载 [网页搜索] 技能</button>
+                                        <button class="inter-btn" id="btn-skill-2" onclick="toggleSkill(2)">挂载 [代码沙箱] 技能</button>
+                                        <button class="inter-btn active" id="btn-skill-3" onclick="toggleSkill(3)">未挂载任何技能</button>
+                                    </div>
+                                    <div class="inter-result-box" id="skill-result">“抱歉，我不具备执行此操作的技能。”</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>不要一股脑把上百个技能全挂给一个智能体，大模型会不知道什么时候该用什么技能（称为“指令分歧”），应该按需精简配置。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 12: MCP (New) -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 12 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">模型上下文协议 (MCP)：AI 界的 USB 插口</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">MCP (Model Context Protocol) 是一种开放标准协议，为大模型提供了统一读取本地/云端数据和调用外部服务的接口规范。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        它是 AI 世界的 <b>USB 插头</b>。以前不同的软件需要各自为 AI 写一堆复杂的连接代码；有了 MCP，软件只要配个 MCP 接口，AI 就能像插上 U 盘一样读取它的数据。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：MCP 统一服务器端口拔插测试</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn" onclick="pingMcpServer('database')">🔌 连接 PostgreSQL 数据库 MCP</button>
+                                        <button class="inter-btn" onclick="pingMcpServer('github')">🔌 连接 GitHub API MCP</button>
+                                    </div>
+                                    <div class="inter-result-box" id="mcp-result">等待 MCP 服务连接...</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>MCP 只是协议通道，它授权了 AI 通往数据的路，但数据的隐私级别和读写控制（如删库风险）仍需要在服务器端做好严格物理鉴权。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 13: Workflow (New) -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 13 / 22</span>
+                                <span class="slide-category-badge">第一部分：基础概念</span>
+                            </div>
+                            <h3 class="slide-title">智能体工作流 (Workflow)：AI 自动化流水线</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">工作流是将大模型的生成、审查、分支判断等步骤连接成高度确定的程序执行流水线，解决自主 Agent 的不可预测性。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        就像工厂里的<b>自动流水线轨道</b>。第一步 AI 翻译 ➔ 第二步 AI 判定质量 ➔ 质量合格流向右侧发货，质量不合格流向左侧打回重写，完全按轨道运行。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：触发一个确定性的生成流控制线</div>
+                                    <button class="inter-btn" onclick="runWorkflowDemo()">点击运行 [翻译 ➔ 质检 ➔ 归档] 工作流</button>
+                                    <div class="inter-result-box" id="workflow-console" style="color:var(--accent-cyan); font-family:var(--font-mono); font-size:0.75rem; text-align:left; justify-content:flex-start; height:100px; overflow-y:auto;">等待运行...</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>如果把工作流设计得过于复杂死板，AI 将失去自主灵活性；若毫无约束，AI 又会胡乱运行。优秀的架构应当在“确定轨道”中留出给大模型的“微量探索空间”。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 14: Unified Map SVG (New) -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 14 / 22</span>
+                                <span class="slide-category-badge">第二部分：大模型与公司介绍</span>
+                            </div>
+                            <h3 class="slide-title">AI 全景大地图：用一张图把大家都统一起来</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">大模型生态从底层的“大模型”到中层的“中间件/协议”，再到最上层的“AI 应用/IDE”形成了严密的协作链条。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        点击右侧大地图的任意节点，观察底层的<b>“大脑”</b>如何通过中层的<b>“连接器”</b>为最上层的<b>“AI 助手与编辑器”</b>源源不断提供智慧输送。
+                                    </div>
+                                </div>
+                                <div id="map-detail-panel" style="background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem; margin-top: auto;">
+                                    <div id="map-detail-content">
+                                        <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; margin: 0;">💡 提示：点击右侧拓扑图中的节点，可高亮连接通路并在此处查看详细的技术生态链路深度解析。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right" style="justify-content:center;">
+                                <div class="interactive-card" style="padding: 0.5rem; display:block;">
+                                    <svg class="unified-map-svg" viewBox="0 0 500 350">
+                                        <defs>
+                                            <linearGradient id="grad-brain" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#4f46e5" />
+                                                <stop offset="100%" stop-color="#6366f1" />
+                                            </linearGradient>
+                                            <linearGradient id="grad-gemini" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#7c3aed" />
+                                                <stop offset="100%" stop-color="#a855f7" />
+                                            </linearGradient>
+                                            <linearGradient id="grad-deepseek" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#0891b2" />
+                                                <stop offset="100%" stop-color="#06b6d4" />
+                                            </linearGradient>
+                                            <linearGradient id="grad-mcp" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#1e293b" />
+                                                <stop offset="100%" stop-color="#334155" />
+                                            </linearGradient>
+                                            <linearGradient id="grad-ide" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#0f172a" />
+                                                <stop offset="100%" stop-color="#1e293b" />
+                                            </linearGradient>
+                                        </defs>
+
+                                        <!-- Background rx -->
+                                        <rect width="500" height="350" fill="#020617" rx="12"/>
+                                        
+                                        <!-- Connectors with clean lines -->
+                                        <path id="link-brain-mcp" d="M 120,290 L 250,175" class="map-link"/>
+                                        <path id="link-gemini-mcp" d="M 250,290 L 250,175" class="map-link"/>
+                                        <path id="link-deep-mcp" d="M 380,290 L 250,175" class="map-link"/>
+                                        <path id="link-mcp-ide" d="M 250,175 L 115,56" class="map-link"/>
+                                        <path id="link-mcp-sdk" d="M 250,175 L 250,56" class="map-link"/>
+                                        <path id="link-mcp-code" d="M 250,175 L 390,56" class="map-link"/>
+
+                                        <!-- Layer Titles -->
+                                        <text x="15" y="25" fill="rgba(255,255,255,0.4)" font-size="8.5" font-family="Outfit" font-weight="bold">APPLICATION LAYER / 应用层 (工具与IDE)</text>
+                                        <text x="15" y="140" fill="rgba(255,255,255,0.4)" font-size="8.5" font-family="Outfit" font-weight="bold">CONNECTION LAYER / 连接层 (SDK与协议)</text>
+                                        <text x="15" y="250" fill="rgba(255,255,255,0.4)" font-size="8.5" font-family="Outfit" font-weight="bold">BRAIN MODEL LAYER / 大脑模型层</text>
+
+                                        <!-- Nodes: Brains (Bottom) -->
+                                        <g class="map-node" onclick="highlightMapPath('brain')">
+                                            <circle cx="120" cy="290" r="26" fill="url(#grad-brain)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                                            <text x="120" y="293" fill="white" font-size="8" text-anchor="middle" font-weight="bold">GPT/Claude</text>
+                                        </g>
+                                        <g class="map-node" onclick="highlightMapPath('gemini')">
+                                            <circle cx="250" cy="290" r="26" fill="url(#grad-gemini)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                                            <text x="250" y="293" fill="white" font-size="8" text-anchor="middle" font-weight="bold">Gemini</text>
+                                        </g>
+                                        <g class="map-node" onclick="highlightMapPath('deepseek')">
+                                            <circle cx="380" cy="290" r="26" fill="url(#grad-deepseek)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                                            <text x="380" y="293" fill="white" font-size="8" text-anchor="middle" font-weight="bold">DeepSeek</text>
+                                        </g>
+
+                                        <!-- Nodes: Connections (Middle) -->
+                                        <g class="map-node" onclick="highlightMapPath('mcp')">
+                                            <rect x="180" y="155" width="140" height="40" rx="10" fill="url(#grad-mcp)" stroke="#a855f7" stroke-width="1.5"/>
+                                            <text x="250" y="179" fill="#fff" font-size="8.5" text-anchor="middle" font-weight="bold">连接层 (MCP / SDK)</text>
+                                        </g>
+
+                                        <!-- Nodes: IDEs/Apps (Top) -->
+                                        <g class="map-node" onclick="highlightMapPath('ide')">
+                                            <rect x="65" y="40" width="100" height="32" rx="8" fill="url(#grad-ide)" stroke="#6366f1" stroke-width="1.2"/>
+                                            <text x="115" y="60" fill="#fff" font-size="8" text-anchor="middle" font-weight="bold">Cursor / Trae</text>
+                                        </g>
+                                        <g class="map-node" onclick="highlightMapPath('antigravity')">
+                                            <rect x="195" y="40" width="110" height="32" rx="8" fill="url(#grad-ide)" stroke="#a855f7" stroke-width="1.2"/>
+                                            <text x="250" y="60" fill="#fff" font-size="8" text-anchor="middle" font-weight="bold">Antigravity SDK</text>
+                                        </g>
+                                        <g class="map-node" onclick="highlightMapPath('code')">
+                                            <rect x="330" y="40" width="120" height="32" rx="8" fill="url(#grad-ide)" stroke="#06b6d4" stroke-width="1.2"/>
+                                            <text x="390" y="60" fill="#fff" font-size="8" text-anchor="middle" font-weight="bold">Claude Code/OpenClaw</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 15: Domestic & Foreign Companies Comparison -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 15 / 22</span>
+                                <span class="slide-category-badge">第二部分：大模型与公司介绍</span>
+                            </div>
+                            <h3 class="slide-title">全球头部模型与公司争霸</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">国内外大模型公司在估值、商业路径、推理速度和本地化理解上各有侧重。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 终极点评：</div>
+                                    <div class="analogy-body">
+                                        没有最强大模型，只有最适合场景的模型。<b>外企拼学术和前沿架构，中国企业拼极致性价比和地道中文商业落地。</b>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right" style="justify-content:center;">
+                                <div class="interactive-card" style="padding:0.4rem; overflow-x:auto;">
+                                    <table class="comp-table" style="font-size:0.68rem; line-height:1.35;">
+                                        <thead>
+                                            <tr>
+                                                <th style="padding:0.3rem;">模型 (公司)</th>
+                                                <th style="padding:0.3rem;">估值/上市状态</th>
+                                                <th style="padding:0.3rem;">核心优势/特点</th>
+                                                <th style="padding:0.3rem;">主要投资方 / 母公司</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>GPT-4o/o1/o3</b><br>(OpenAI)</td>
+                                                <td style="padding:0.3rem;"><b>$8520 亿美元</b><br>(2026SoftBank领投轮后)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">推理逻辑行业标杆</span><br>o1/o3强化学习思维链</td>
+                                                <td style="padding:0.3rem;">SoftBank(2026领投), 微软, 亚马逊($50B), 英伟达($30B), Thrive, 红杉, 经纬等</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>Claude 3.5/3.7</b><br>(Anthropic)</td>
+                                                <td style="padding:0.3rem;"><b>$3800 亿美元</b><br>(GIC/Coatue领投G轮后)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">编程与英文写作极佳</span><br>Claude Code终端特工</td>
+                                                <td style="padding:0.3rem;">GIC(领投), Coatue(领投), 亚马逊, 谷歌, Menlo Ventures, Salesforce等</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>DeepSeek-V3/R1</b><br>(深度求索)</td>
+                                                <td style="padding:0.3rem;"><b>$450 亿美元</b><br>(2026年国资大基金轮后)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">极致性价比/开源</span><br>1/10训练成本，引爆价格战</td>
+                                                <td style="padding:0.3rem;">幻方量化孵化；2026领投方：国家集成电路大基金，腾讯，阿里参投</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>GLM-4 / CogVideo</b><br>(智谱 AI)</td>
+                                                <td style="padding:0.3rem;"><b>港股IPO募资 $5.58亿</b><br>(代码：2513.HK)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">中英双语推理/本土部署</span><br>国内最活跃开源开发社区之一</td>
+                                                <td style="padding:0.3rem;">阿里，腾讯，美团，小米，高瓴资本，红杉中国(红杉中国即Sequoia China)，联想创投等</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>Kimi Chat</b><br>(月之暗面)</td>
+                                                <td style="padding:0.3rem;"><b>$200+ 亿美元</b><br>(2026年5月获20亿美金融资)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">长上下文记忆先锋</span><br>极强的大文件解析与分析力</td>
+                                                <td style="padding:0.3rem;">阿里巴巴(Series B领投)，腾讯，红杉中国，美团，Monolith Management</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>abab 6/7 / Talkie</b><br>(名之梦 / MiniMax)</td>
+                                                <td style="padding:0.3rem;"><b>港股IPO募资 $6.20亿</b><br>(代码：0100.HK)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">角色扮演/情感陪伴</span><br> Talkie/星野海量海外日活</td>
+                                                <td style="padding:0.3rem;">腾讯，阿里，红杉中国，高瓴资本等</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>通义千问 (Qwen)</b><br>(阿里巴巴)</td>
+                                                <td style="padding:0.3rem;">阿里云内部事业部<br>(无独立估值)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">国内开源代码模型之最</span><br>Qwen-Coder常居榜首</td>
+                                                <td style="padding:0.3rem;">母公司：阿里巴巴集团（Alibaba）</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>豆包 (Doubao)</b><br>(字节跳动)</td>
+                                                <td style="padding:0.3rem;">火山引擎内部事业部<br>(无独立估值)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">国内日活流量之最</span><br>极具杀伤力的低价格API</td>
+                                                <td style="padding:0.3rem;">母公司：字节跳动（ByteDance）</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding:0.3rem;"><b>小爱同学 (MiLM)</b><br>(小米集团)</td>
+                                                <td style="padding:0.3rem;">IoT 终端内部事业部<br>(无独立估值)</td>
+                                                <td style="padding:0.3rem;"><span class="tag-advantage">人车家全生态融合</span><br>混合端云协同，低延迟安全</td>
+                                                <td style="padding:0.3rem;">母公司：小米集团（Xiaomi）</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 16: Ecosystem Tools -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 16 / 22</span>
+                                <span class="slide-category-badge">第三部分：应用产品与生态</span>
+                            </div>
+                            <h3 class="slide-title">AI 应用与编码生态工具全景</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">随着基座模型稳定，竞争的焦点已经转向了“应用产品生态”：Cursor、Trae、Antigravity SDK、Hermes 等工具如何重塑开发者日常环境。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        基座大模型是电厂，而 Cursor / Antigravity SDK 等工具是<b>各式各样的家用电器</b>。没有电器的赋能，电厂输出的高压电（Raw Tokens）对人类来说毫无意义。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card" style="padding: 0.8rem;">
+                                    <div class="inter-title">⚙️ 实验：点击查看各 AI 编程工具的技术细节</div>
+                                    <div style="font-size: 0.72rem; color: var(--accent-cyan); margin-bottom: 0.2rem; font-weight: bold;">全球主流工具：</div>
+                                    <div class="inter-btn-group" style="margin-bottom: 0.4rem; gap: 0.3rem;">
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('cursor')">Cursor</button>
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('copilot')">GitHub Copilot</button>
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('windsurf')">Windsurf</button>
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('claudecode')">Claude Code</button>
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('trae')">Trae</button>
+                                    </div>
+                                    <div style="font-size: 0.72rem; color: var(--accent-purple); margin-bottom: 0.2rem; font-weight: bold;">国内主流工具：</div>
+                                    <div class="inter-btn-group" style="margin-bottom: 0.4rem; gap: 0.3rem;">
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('comate')">Baidu Comate</button>
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('lingma')">通义灵码</button>
+                                        <button class="inter-btn" style="font-size: 0.72rem; padding: 0.2rem 0.4rem;" onclick="showEcosystemRole('tencent')">腾讯云助手</button>
+                                    </div>
+                                    <div class="inter-result-box" id="ecosystem-result" style="font-size:0.75rem; min-height: 120px; line-height: 1.45;">请点击上方按钮查看特定 AI 编程工具的详细功能说明。</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>很多小白盲目把 IDE 提示词当代码跑。请记住，AI 编辑器是<b>“超级辅助”</b>，但最终代码的整体编译与运行环境仍需要人类进行基础把关。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 17: Codex -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 17 / 22</span>
+                                <span class="slide-category-badge">第四部分：行业分水岭专题</span>
+                            </div>
+                            <h3 class="slide-title">Codex：一个人指挥一支软件工程 Agent 团队</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">
+                                    <b>🚀 为什么现在最火</b>：
+                                    <br>· Codex 已经不是“帮你补一行代码”的插件，而是一个 <b>软件工程 Agent 指挥台</b>：同一个项目里可以并行派出多个 Agent。
+                                    <br>· 每个 Agent 在隔离工作区里独立读代码、改文件、跑测试、生成 diff，再把结果交给人审。
+                                    <br>· 它把开发者从“亲手写每个细节”推到“描述目标、分派任务、验收结果”的位置。
+                                </p>
+                                <p class="slide-intro">
+                                    <b>🧠 关键能力</b>：
+                                    <br>· <b>并行多任务</b>：一个 Agent 修登录 bug，一个 Agent 改移动端 UI，一个 Agent 写测试。
+                                    <br>· <b>长任务推进</b>：复杂任务可以持续跑、持续验证，而不是一次聊天回答完就结束。
+                                    <br>· <b>Skills / Automations</b>：把团队偏好的流程、脚本、工具和定时任务固化成可复用能力。
+                                </p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 为什么是分水岭：</div>
+                                    <div class="analogy-body">
+                                        过去你像一个工人：打开文件、改代码、跑测试、看报错。现在你更像项目经理：<b>把目标说清楚，让一组 Agent 自己排工、施工、测试和交付</b>。
+                                    </div>
+                                </div>
+                                <div class="visual-note">
+                                    <b>课堂提示：</b>这一页不要演示“生成一段代码”，要演示“一个需求如何被拆成多 Agent 工单”。冲击力来自：输入一句业务目标，Codex 自动形成工程小队。
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：输入一个任务，Codex 自动排多智能体完成</div>
+                                    <div style="font-size:0.8rem;">任务：“把课程报名页改成移动端友好，并加上表单校验和测试。”</div>
+                                    <button class="inter-btn" onclick="runCodexSimulation()">▶ 启动 Codex 多 Agent 工程队</button>
+                                    <div class="inter-result-box" id="codex-result" style="text-align:left; justify-content:flex-start; font-family:var(--font-mono); color:#38bdf8;">等待执行...</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>💡 核心冲击</h4>
+                                    <p>Codex 把“写代码”升级成“管理软件工程智能体”。会用的人不是多一个助手，而是多了一支能并行开工的小团队。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- SLIDE 18: OpenClaw -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 18 / 22</span>
+                                <span class="slide-category-badge">第四部分：行业分水岭专题</span>
+                            </div>
+                            <h3 class="slide-title">OpenClaw：用微信指挥电脑和多智能体干活</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">
+                                    <b>📱 为什么有冲击力</b>：
+                                    <br>· OpenClaw 的核心不是“又一个聊天框”，而是把 Agent 接到 <b>微信、飞书、Slack、Telegram 等入口</b>。
+                                    <br>· 你人在外面，用微信发一句话，就能让家里/办公室电脑上的 Agent 开始跑任务。
+                                    <br>· 它把 AI 从网页对话框里放出来，接到本地文件、浏览器、数据库、邮箱、日程和业务系统。
+                                </p>
+                                <p class="slide-intro">
+                                    <b>🧩 关键能力</b>：
+                                    <br>· <b>多通道入口</b>：微信就是遥控器，不需要打开专业软件。
+                                    <br>· <b>多智能体作业</b>：调研 Agent、文件 Agent、表格 Agent、邮件 Agent 可以串联交接。
+                                    <br>· <b>本地优先</b>：数据和执行环境可部署在自己的电脑或服务器上，更像“企业自己的数字员工底座”。
+                                </p>
+                                <div class="visual-note">
+                                    <b>课堂提示：</b>这一页要让学员想象真实场景：人在路上发微信，电脑自己打开文件、查资料、整理表格、让智能体交接，最后把结果回传微信。
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：微信一句话，安排多智能体操控电脑作业</div>
+                                    <div style="font-size:0.8rem; color:var(--text-muted);">微信指令：“帮我整理今天客户资料，生成拜访简报，发回微信给我确认。”</div>
+                                    <div class="inter-btn-group">
+                                        <button class="inter-btn" onclick="runOpenClawTest('wechat')">📱 微信远程下单</button>
+                                        <button class="inter-btn" onclick="runOpenClawTest('handoff')">🤖 多智能体接力作业</button>
+                                    </div>
+                                    <div class="inter-result-box" id="openclaw-result">等待 OpenClaw 通道触发...</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>💡 核心价值</h4>
+                                    <p>OpenClaw 的杀伤力是把“入口”降到微信，把“执行”放到电脑，把“流程”交给多智能体。它不是会聊天，而是真的开始替你操作。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- SLIDE 19: Claude Code -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 19 / 22</span>
+                                <span class="slide-category-badge">第四部分：行业分水岭专题</span>
+                            </div>
+                            <h3 class="slide-title">Claude Code：终端自动编程的颠覆者</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">
+                                    <b>📅 发布历史与商用表现</b>：
+                                    <br>· <b>2025年2月24日</b>：作为 Claude 3.7 Sonnet 的核心配戏，发布命令行 Beta 版本。
+                                    <br>· <b>2025年5月</b>：正式面向全球用户 GA (全面商用)。
+                                    <br>· <b>2026年3月重大更新</b>：v2.1.69 起，引入本地语音直接输入指令、循环调度任务触发，以及常规价格标配 <b>100 万大 Token 记忆窗口</b>。
+                                    <br>· <b>市场霸主</b>：截至 2026 年初已收割 <b>41% 的专业开发者市场</b>，压制 GitHub Copilot (38%)，年化经常性收入 (ARR) 超过 25 亿美元。
+                                </p>
+                                <p class="slide-intro">
+                                    <b>🔄 终端自主修复闭环 (Test-Fix-Retry)</b>：
+                                    <br>· 无须 GUI，运行在本地命令行，通过不断执行 <code>pytest / npm test</code> 捕获编译错误 ➔ 自动修改相关源码文件 ➔ 重新触发测试 ➔ 通过后自动执行 <code>git commit</code>。
+                                </p>
+                                <div class="visual-note">
+                                    <b>课堂提示：</b>终端画面由右侧模拟器即时生成，不再使用截图。点击运行后会展示“测试失败、读日志、改代码、重测通过、提交”的闭环。
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：模拟 Claude Code 终端自主纠错</div>
+                                    <button class="inter-btn" onclick="runClaudeCodeSim()">▶ 模拟执行 Bug 自主排障</button>
+                                    <div class="inter-result-box" id="claudecode-console" style="color:var(--accent-cyan); text-align:left; justify-content:flex-start; font-family:var(--font-mono); font-size:0.75rem; height:100px; overflow-y:auto;">等待运行...</div>
+                                </div>
+                                <div class="pitfall-box">
+                                    <h4>⚠️ 小白避坑</h4>
+                                    <p>把它跑在你的代码库时，务必先建立干净的分支，防止这个自主 Agent “用力过猛”擅自删除你的某些重要本地草稿文件。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- SLIDE 20: Milestone Timeline (New) -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 20 / 22</span>
+                                <span class="slide-category-badge">第五部分：发展史与展望</span>
+                            </div>
+                            <h3 class="slide-title">大模型演进里程碑史诗时间线</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">自 2022 年底 ChatGPT 问世以来，全球大模型技术与商业爆发经历了数波浪潮：从最初的文本生成、超长上下文、极致性价比开源，到如今的终端 Agent 及万亿估值争霸。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻：</div>
+                                    <div class="analogy-body">
+                                        这就像人类的<b>“第二次电气化革命”</b>。短短三年多时间，AI 就完成了从“人工对话框”到“掌控操作系统、自动排除编译 Bug ➔ 自动发版”的惊人飞跃。
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：点击查看关键历史时间节点的 AI 大事记</div>
+                                    
+                                    <!-- Horizontal Timeline Buttons -->
+                                    <div class="inter-btn-group" style="margin-bottom: 0.5rem; display: flex; overflow-x: auto; white-space: nowrap; padding-bottom: 0.3rem; gap: 0.3rem;">
+                                        <button class="inter-btn active" id="btn-time-1" onclick="showTimelineDetail(1)">2022.11</button>
+                                        <button class="inter-btn" id="btn-time-2" onclick="showTimelineDetail(2)">2023.03</button>
+                                        <button class="inter-btn" id="btn-time-3" onclick="showTimelineDetail(3)">2024.06</button>
+                                        <button class="inter-btn" id="btn-time-4" onclick="showTimelineDetail(4)">2025.01</button>
+                                        <button class="inter-btn" id="btn-time-5" onclick="showTimelineDetail(5)">2025.02</button>
+                                        <button class="inter-btn" id="btn-time-6" onclick="showTimelineDetail(6)">2026.02</button>
+                                        <button class="inter-btn" id="btn-time-7" onclick="showTimelineDetail(7)">2026.03</button>
+                                        <button class="inter-btn" id="btn-time-8" onclick="showTimelineDetail(8)">2026.05</button>
+                                        <button class="inter-btn" id="btn-time-9" onclick="showTimelineDetail(9)">未来展望</button>
+                                    </div>
+                                    
+                                    <div class="inter-result-box" id="timeline-detail-box" style="text-align: left; justify-content: flex-start; overflow-y: auto; height: 160px; font-size: 0.78rem; line-height: 1.45;">
+                                        <b>📅 2022年11月30日：ChatGPT 问世</b><br>
+                                        · <b>历史事件</b>：OpenAI 发布 ChatGPT (基于 GPT-3.5 架构)，开启了人类现代生成式 AI 的宏伟序幕。<br>
+                                        · <b>重大影响</b>：五天内斩获 100 万用户，彻底引爆大语言模型在全球各行各业的研发与投资军备竞赛。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 21: Token Economics (New) -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 21 / 22</span>
+                                <span class="slide-category-badge">第五部分：发展史与展望</span>
+                            </div>
+                            <h3 class="slide-title">Token 经济学：全球消耗爆发与降价悖论</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">
+                                    <b>📈 消耗量爆炸式增长</b>：随着大模型从“单次问答”走向“自主智能体循环（Agentic Loops）”，调用链条大幅拉长，未来 5 年内全球 Token 消耗量预计暴增 <b>24 倍</b>，突破每月 120 亿亿级（Quadrillion）。
+                                    <br><b>📉 价格单边崩塌</b>：与此同时，芯片和推理算法效率的提高带来单位 Token 费率的<b>结构性暴跌（预计降幅超 90%）</b>。
+                                </p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 大白话比喻（燃油悖论）：</div>
+                                    <div class="analogy-body">
+                                        这就好比油价暴跌了 90%，但你却把家用车（单次 Chat 消耗极少）换成了 <b>24 小时不停运转的超级物流货卡（Agent 长周期自循环）</b>。虽然每一滴油的单价极低，但因为你干了 100 倍的活，你的总油费账单依然在变大！
+                                    </div>
+                                </div>
+                                <div class="pitfall-box" style="margin-top: 0.5rem; background: rgba(239, 68, 68, 0.05); border-left-color: var(--accent-red);">
+                                    <h4 style="color: var(--accent-red); margin: 0 0 0.3rem 0;">⚠️ 小白避坑指南</h4>
+                                    <p style="margin: 0; font-size: 0.72rem; line-height: 1.4;">在使用自主智能体（如 Claude Code 或 OpenClaw 桥接）跑循环任务时，<b>务必显式指定最大迭代限制（Max Iterations）</b>！否则一旦 AI 陷入死循环报错，可能在一夜之间疯狂自我纠错数万次，刷爆你的 API 额度账单！</p>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：模拟不同架构的 Token 消耗量差异</div>
+                                    <div style="font-size:0.8rem; margin-bottom: 0.5rem;">选择你部署的 AI 应用架构：</div>
+                                    <select class="prompt-select-control" id="s21-architecture" onchange="runTokenLoadSimulator()" style="width: 100%; margin-bottom: 0.8rem;">
+                                        <option value="chat">💬 简单聊天助手 (Single Q&A Chat)</option>
+                                        <option value="rag">🔍 知识检索增强 (Simple RAG)</option>
+                                        <option value="agent">🤖 自主 Agent 循环 (Autonomous Loop - test & fix)</option>
+                                    </select>
+                                    <div class="inter-result-box" id="s21-token-result" style="text-align:left; justify-content:flex-start; font-size:0.75rem; line-height: 1.45; overflow-y: auto; height: 110px;">
+                                        请选择架构模拟计算 Token 负载。
+                                    </div>
+                                </div>
+                                <div class="visual-note">
+                                    <b>一句话记忆：</b>单次聊天像小杯水，RAG 像带资料包，Agent 循环像自动流水线。单价可以下降，但调用次数和上下文会把总消耗重新放大。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- SLIDE 21: Final Summary -->
+                <div class="slide">
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <div class="slide-meta">
+                                <span>Slide 22 / 22</span>
+                                <span class="slide-category-badge">工作流重塑总结</span>
+                            </div>
+                            <h3 class="slide-title">拥抱变革：开启人机协作新纪元</h3>
+                        </div>
+                        <div class="slide-grid">
+                            <div class="slide-left">
+                                <p class="slide-intro">我们从“大模型是什么都不懂的小白”开始起步，经历了大地图模型、公司比拼以及颠覆者工具的介绍。</p>
+                                <div class="analogy-panel">
+                                    <div class="analogy-header">💡 核心寄语：</div>
+                                    <div class="analogy-body">
+                                        <b>淘汰你的不是 AI，而是先一步学会驾驭大模型、Git 与多智能体的人。</b> 行动起来，用工具重塑每一天的无聊重复工作！
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-right">
+                                <div class="interactive-card">
+                                    <div class="inter-title">⚙️ 实验：交互计算你的工作流升级潜能</div>
+                                    <div style="font-size:0.85rem;">拖动选择你日常事务中“重复低效劳动”的占比：</div>
+                                    <input type="range" class="temp-slider" min="10" max="90" value="40" step="10" id="summary-slider" oninput="calcSummaryPotential(this.value)">
+                                    <div class="inter-result-box" id="summary-result" style="color:var(--accent-cyan); text-align:center;">
+                                        “您每天有 40% 的时间在干搬砖活。引入 RAG 与 AI 工作流，每周能为您省下 1.5 天空闲时间！”
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 底部控制栏 -->
+        <div class="global-controls">
+            <button class="nav-btn" onclick="prevSlide()" id="prev-btn">◂</button>
+            <div class="prog-dots-container" id="dots-container"></div>
+            <button class="nav-btn" onclick="nextSlide()" id="next-btn">▸</button>
+        </div>
+
+        <div class="keyboard-hint">支持键盘左右方向键 (← / →) 或空格键切换幻灯片</div>
+    </div>
+
+    <div class="experiment-modal" id="experiment-modal" aria-hidden="true">
+        <div class="experiment-modal-panel" role="dialog" aria-modal="true" aria-labelledby="experiment-modal-title">
+            <div class="experiment-modal-header">
+                <div class="experiment-modal-title" id="experiment-modal-title">实验放大演示</div>
+                <button class="experiment-close-btn" type="button" onclick="closeExperimentModal()" aria-label="关闭放大演示">×</button>
+            </div>
+            <div class="experiment-modal-body" id="experiment-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PPT 核心交互脚本
+         ========================================== -->
+    <script>
+        const totalSlides = 22;
+        let currentSlide = 0;
+        const track = document.getElementById('slides-track');
+        const dotsContainer = document.getElementById('dots-container');
+        const sidebar = document.getElementById('jump-sidebar');
+        const sidebarMenuList = document.getElementById('sidebar-menu-list');
+        const experimentModal = document.getElementById('experiment-modal');
+        const experimentModalBody = document.getElementById('experiment-modal-body');
+        const experimentModalTitle = document.getElementById('experiment-modal-title');
+        let activeExperimentCard = null;
+        let activeExperimentPlaceholder = null;
+
+        // PPT 目录标题与分类
+        const slidesMetadata = [
+            { title: "01. 大语言模型 LLM", cat: "概念" },
+            { title: "02. 提示词 Prompt", cat: "概念" },
+            { title: "03. 系统提示词 System", cat: "概念" },
+            { title: "04. 上下文窗口 Context", cat: "概念" },
+            { title: "05. 温度参数 Temperature", cat: "概念" },
+            { title: "06. 检索增强 RAG", cat: "概念" },
+            { title: "07. 微调 Fine-Tuning", cat: "概念" },
+            { title: "08. 智能体 Agent", cat: "概念" },
+            { title: "09. 多智能体 Multi-Agent", cat: "概念" },
+            { title: "10. 向量嵌入 Embedding", cat: "概念" },
+            { title: "11. 智能体技能 Skill", cat: "概念" },
+            { title: "12. 统一协议 MCP", cat: "概念" },
+            { title: "13. 工作流 Workflow", cat: "概念" },
+            { title: "14. AI 全景大地图", cat: "地图" },
+            { title: "15. 全球大模型公司比拼", cat: "公司" },
+            { title: "16. AI 编码与生态工具", cat: "生态" },
+            { title: "17. Codex 多 Agent 工程队", cat: "专题" },
+            { title: "18. OpenClaw 微信控电脑", cat: "专题" },
+            { title: "19. 变革者 - Claude Code", cat: "专题" },
+            { title: "20. 大模型大事记时间线", cat: "时间线" },
+            { title: "21. Token 经济学与消耗量", cat: "展望" },
+            { title: "22. 人机协作与效率潜力", cat: "总结" }
+        ];
+
+        // 初始化
+        function init() {
+            // 动态点
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `prog-dot ${i === 0 ? 'active' : ''}`;
+                dot.onclick = () => jumpToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+
+            // 动态侧边栏
+            slidesMetadata.forEach((meta, index) => {
+                const li = document.createElement('li');
+                li.className = `menu-item ${index === 0 ? 'active' : ''}`;
+                li.innerHTML = `<span>${meta.title}</span><span class="menu-item-cat">${meta.cat}</span>`;
+                li.onclick = () => {
+                    jumpToSlide(index);
+                    toggleSidebar();
+                };
+                sidebarMenuList.appendChild(li);
+            });
+
+            // 渲染 Slide 2 初始值
+            runPromptBuilder();
+            runTokenLoadSimulator();
+            initExperimentZoom();
+        }
+
+        function updateSlidePosition() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const dots = document.querySelectorAll('.prog-dot');
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach((item, index) => {
+                if (index === currentSlide) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            document.getElementById('prev-btn').style.visibility = currentSlide === 0 ? 'hidden' : 'visible';
+            document.getElementById('next-btn').style.visibility = currentSlide === totalSlides - 1 ? 'hidden' : 'visible';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlidePosition();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlidePosition();
+            }
+        }
+
+        function jumpToSlide(index) {
+            currentSlide = index;
+            updateSlidePosition();
+        }
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+        }
+
+        function initExperimentZoom() {
+            document.querySelectorAll('.interactive-card').forEach((card, index) => {
+                if (card.dataset.zoomReady === 'true') return;
+                card.dataset.zoomReady = 'true';
+                card.classList.add('zoomable-ready');
+
+                const zoomBtn = document.createElement('button');
+                zoomBtn.className = 'experiment-zoom-btn';
+                zoomBtn.type = 'button';
+                zoomBtn.title = '放大演示';
+                zoomBtn.setAttribute('aria-label', '放大演示');
+                zoomBtn.textContent = '⛶';
+                zoomBtn.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    openExperimentModal(card);
+                });
+                card.appendChild(zoomBtn);
+
+                card.addEventListener('click', (event) => {
+                    const interactiveSelector = 'button, select, input, textarea, a, svg, .experiment-zoom-btn';
+                    if (card.classList.contains('modal-card') || event.target.closest(interactiveSelector)) return;
+                    openExperimentModal(card);
+                });
+            });
+        }
+
+        function openExperimentModal(card) {
+            if (activeExperimentCard) closeExperimentModal();
+
+            activeExperimentCard = card;
+            activeExperimentPlaceholder = document.createElement('div');
+            activeExperimentPlaceholder.className = 'modal-placeholder';
+            card.parentNode.insertBefore(activeExperimentPlaceholder, card);
+
+            const title = card.querySelector('.inter-title')?.textContent?.trim() || '实验放大演示';
+            experimentModalTitle.textContent = title.replace(/^⚙️\s*/, '');
+            card.classList.add('modal-card');
+            experimentModalBody.appendChild(card);
+            experimentModal.classList.add('open');
+            experimentModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeExperimentModal() {
+            if (!activeExperimentCard || !activeExperimentPlaceholder) return;
+            activeExperimentCard.classList.remove('modal-card');
+            activeExperimentPlaceholder.parentNode.insertBefore(activeExperimentCard, activeExperimentPlaceholder);
+            activeExperimentPlaceholder.remove();
+            activeExperimentCard = null;
+            activeExperimentPlaceholder = null;
+            experimentModal.classList.remove('open');
+            experimentModal.setAttribute('aria-hidden', 'true');
+        }
+
+        experimentModal.addEventListener('click', (event) => {
+            if (event.target === experimentModal) closeExperimentModal();
+        });
+
+        // 键盘监听
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && experimentModal.classList.contains('open')) {
+                closeExperimentModal();
+            } else if (!experimentModal.classList.contains('open') && (e.key === 'ArrowRight' || e.key === ' ')) {
+                nextSlide();
+            } else if (!experimentModal.classList.contains('open') && e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // ==========================================
+        // 20 大 Slide 交互微组件 JS 逻辑
+        // ==========================================
+
+        // Slide 1: LLM
+        function runLlmNextWord(probText, rawText) {
+            const resultBox = document.getElementById('llm-result');
+            resultBox.innerHTML = `
+                <div style="color:var(--text-muted)">当前接龙：人工智能将会... <b style="color:var(--accent-cyan);">${rawText}</b></div>
+                <div style="margin-top:0.4rem; color:var(--accent-green); font-size:0.75rem;">AI预测出在此分岔下，下下一个高概率候选词为：[“我们的世界” (72%), “所有产业” (18%), “毁灭自己” (10%)]</div>
+            `;
+            const buttons = document.querySelectorAll('#llm-buttons .inter-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.includes(rawText.substring(0,2))) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Slide 2: Prompt Combination Builder (恢复之前的三组合形式)
+        const promptResponses = {
+            "audit-math-parallel": "“作为审计人员，我需要负责任地指出：第一，这是数学恒等式底座，代表完美的账目平差；第二，它是借贷恒等的微观基石；第三，任何财务漏洞都无法在此等式中藏匿。”",
+            "audit-math-poem": "“一加一数真无漏，借贷平衡分两头。明细勾稽无巨细，核算审计数中求。”",
+            "audit-math-markdown": "```python\n# 审计核算恒等逻辑检查\ndef check_balance():\n    # 1 加上 1 必须完美无偏差地等于 2\n    return 1 + 1 == 2\n```",
+            
+            "audit-sort-parallel": "“一、该算法通过基准值分拣，实现账目极速排序；二、它通过左右逼近，体现结构清晰度；三、它是审计大规模抽凭时的首选排序逻辑。”",
+            "audit-sort-poem": "“基准选定列两旁，大者朝东小西藏。递归重构终如一，错账旧账理成行。”",
+            "audit-sort-markdown": "```python\n# 快速排序的财务凭证审计应用\ndef quicksort(arr):\n    if len(arr) <= 1: return arr\n    pivot = arr[len(arr) // 2] # 选取中间账目凭证作为基准\n    left = [x for x in arr if x < pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + [pivot] + quicksort(right)\n```",
+
+            "audit-apology-parallel": "“首先，对我们因账目交叉核验导致的延迟向贵方致以歉意；其次，所有迟延均是为了保障财务合规；最后，已制定加急核增审计计划。”",
+            "audit-apology-poem": "“信至深怀歉意重，审计延迟事未通。凭证核准防差错，来日清算解东风。”",
+            "audit-apology-markdown": "### 关于财务凭证校验延迟的正式致歉信\n- **发信人**：严苛财务审计组\n- **主旨**：由于合规核查延迟，交付流程正加急跟进，请知悉。\n- **附件**：*补充合规流水.pdf*",
+
+            "writer-math-parallel": "“宝贝们你看，一棵树加上一棵树，长成了茂密小树林；一只小猫加一只小狗，变成了快乐的小家；一加一呀，就是手拉手的好朋友！”",
+            "writer-math-poem": "“小鸭一只水中游，又来一只并排头。数数脚丫一共有，四只红掌荡扁舟。”",
+            "writer-math-markdown": "🎨 **神奇的一加一数学课**\n- 🍇 1个葡萄 + 🍓 1个草莓 = 🍹 2种美味水果\n- *总结：一加一就是超级魔法变变变！*",
+
+            "writer-sort-parallel": "“第一步，小朋友们排排站，挑一个中间个子的当裁判；第二步，高个子站右边，矮个子站左边；第三步，AI魔法棒一挥，大家就齐刷刷排好队啦！”",
+            "writer-sort-poem": "“个子高矮立沙坑，左右分区快步跑。裁判中央挥小旗，大家齐整乐陶陶。”",
+            "writer-sort-markdown": "📖 **大白话：小朋友排队游戏 (快速排序)**\n1. 选一个裁判小朋友 `[基准]`\n2. 矮的小朋友去 `[左边区域]`\n3. 高的小朋友去 `[右边区域]`\n4. 魔法盒自动重复，队伍排好啦！",
+
+            "writer-apology-parallel": "“对不起呀我的小读者们，故事气球在半路漏气了；对不起呀，魔法文字正在重新拼装中；别着急，明早故事列车一定准时到达！”",
+            "writer-apology-poem": "“故事今天迟来一步，只因画笔找归路。明朝太阳升起时，魔法列车又起步。”",
+            "writer-apology-markdown": "🧸 **大喇叭致歉通知：故事车车迟到啦**\n> 呜呜对不起大家，AI小助理昨晚做梦睡过头了。\n> 我们已经惩罚它多吃一个胡萝卜，明天绝对不迟到！",
+
+            "expert-math-parallel": "“这代表最基础的单元算术公理；它在二进制系统架构中构成逻辑电路的最底层；任何高级 AI 的万亿参数运算，本质都是一加一的千亿次叠加。”",
+            "expert-math-poem": "“底片零一字里求，累加计算不曾休。逻辑电路通电处，智慧源头始有流。”",
+            "expert-math-markdown": "```python\n# 极简算术单元定义\ndef add(a: int, b: int) -> int:\n    \"\"\"输入参数类型安全校验，执行最底层的位加法\"\"\"\n    return a + b\n```",
+
+            "expert-sort-parallel": "“首先，该实现使用最少额外空间开销完成就地分区；其次，它在平均时间复杂度 O(N log N) 上表现极其优越；最后，通过合理选取基准，能完全避免最坏情况。”",
+            "expert-sort-poem": "“基准指针对向移，大小分堆不偏离。分治递归重入处，整齐代码显神奇。”",
+            "expert-sort-markdown": "```python\n# 生产环境级别的快速排序解耦实现\ndef quick_sort_inplace(arr, low, high):\n    # 性能优化：采用双指针进行就地分区，防止空间溢出\n    if low < high:\n        pi = partition(arr, low, high)\n        quick_sort_inplace(arr, low, pi - 1)\n        quick_sort_inplace(arr, pi + 1, high)\n```",
+
+            "expert-apology-parallel": "“错误源于昨日上游构建服务器网络连接超时；此故障已通过手动回滚解决；后续将通过部署冗余通道防止同类延期发生。”",
+            "expert-apology-poem": "“服务器崩网络卡，代码延迟未成家。排查日志补漏洞，来日提交不拖拉。”",
+            "expert-apology-markdown": "### CODE RED: 交付延迟 Root Cause 分析致歉\n- **故障现象**：Git pipeline 构建卡在第三阶段，导致部署包延迟交付。\n- **处理手段**：重构 Docker 缓存，已恢复通路。"
+        };
+
+        function runPromptBuilder() {
+            const roleSelect = document.getElementById('s2-role');
+            const taskSelect = document.getElementById('s2-task');
+            const formatSelect = document.getElementById('s2-format');
+
+            const roleVal = roleSelect.value;
+            const taskVal = taskSelect.value;
+            const formatVal = formatSelect.value;
+
+            const roleText = roleSelect.options[roleSelect.selectedIndex].text;
+            const taskText = taskSelect.options[taskSelect.selectedIndex].text;
+            const formatText = formatSelect.options[formatSelect.selectedIndex].text;
+            
+            const key = `${roleVal}-${taskVal}-${formatVal}`;
+            const outText = promptResponses[key] || "未匹配到相应组合响应，请重新选择。";
+            
+            document.getElementById('s2-prompt-result').innerHTML = `
+                <div style="color:var(--accent-cyan); font-weight:600; margin-bottom:0.3rem;">拼装 Prompt：</div>
+                <div style="font-style:italic; color:var(--text-muted); margin-bottom:0.5rem;">“作为 [${roleText}]，请 [${taskText}]，以 [${formatText}]。”</div>
+                <div style="color:var(--accent-green); font-weight:bold; border-top:1px dashed rgba(255,255,255,0.05); padding-top:0.5rem;">AI生成结果：</div>
+                <div>${outText}</div>
+            `;
+        }
+
+        // Slide 3: System Prompt
+        function changeSystemPrompt(type) {
+            const result = document.getElementById('system-result');
+            document.getElementById('btn-sys-1').classList.remove('active');
+            document.getElementById('btn-sys-2').classList.remove('active');
+            document.getElementById('btn-sys-3').classList.remove('active');
+            document.getElementById(`btn-sys-${type}`).classList.add('active');
+
+            if (type === 1) {
+                result.style.color = 'var(--accent-green)';
+                result.textContent = '“你好！小明，请问有什么我可以帮您的？”';
+            } else if (type === 2) {
+                result.style.color = '#ec4899';
+                result.textContent = '“哼，小明！你突然主动跟我打招呼，我才没有觉得开心呢，哼！快说，有什么事找本大小姐！”';
+            } else {
+                result.style.color = '#00f2fe';
+                result.textContent = '{"status": "success", "user": "小明", "message": "hello", "code": 200}';
+            }
+        }
+
+        // Slide 4: Context Window
+        function changeContext(val) {
+            const txt = document.getElementById('context-txt');
+            const res = document.getElementById('context-result');
+
+            if (val == 1) {
+                txt.textContent = "10页纸 (完全记住)";
+                txt.style.color = "var(--accent-cyan)";
+                res.style.color = "var(--accent-green)";
+                res.textContent = "[状态：桌面清爽] “我清楚地记得你在第一句话里提到你叫小明，需要设计 RAG 课程。”";
+            } else if (val == 2) {
+                txt.textContent = "80页纸 (开始找不到重点)";
+                txt.style.color = "var(--accent-gold)";
+                res.style.color = "var(--accent-gold)";
+                res.textContent = "[状态：纸张繁杂] “抱歉小明，我在文章第43页和第2页都看到了有关RAG的叙述，你的核心诉求是课件还是代码？我有点理不清了。”";
+            } else {
+                txt.textContent = "200页纸 (旧信息被推出了桌面)";
+                txt.style.color = "var(--accent-orange)";
+                res.style.color = "var(--accent-orange)";
+                res.textContent = "[状态：桌面溢出] “你好！请问你刚刚问的是什么问题？能重复一下你之前叫什么名字吗？我们从哪里开始？”（旧记忆已丢弃）";
+            }
+        }
+
+        // Slide 5: Temperature
+        function changeTempEx(val) {
+            const valText = document.getElementById('temp-val-ex');
+            const output = document.getElementById('temp-output-ex');
+
+            if (val == 0) {
+                valText.textContent = "0.0 (滴酒不沾)";
+                output.style.color = "var(--accent-green)";
+                output.textContent = "“苹果是一种水果，富含维生素，经常直接食用。”（极度严谨）";
+            } else if (val == 1) {
+                valText.textContent = "0.7 (微醺常态)";
+                output.style.color = "var(--accent-cyan)";
+                output.textContent = "“苹果脆甜多汁，不仅能做沙拉，更是砸醒牛顿脑洞的灵感源泉，非常适合每天吃一个。”（生动）";
+            } else {
+                valText.textContent = "1.5 (宿醉脑爆)";
+                output.style.color = "var(--accent-pink)";
+                output.textContent = "“苹果是降临在浩瀚维度星云中带有着诱惑咬痕的红色飞行飞船！它嚼碎宇宙逻辑，孕育出硅谷和砸烂牛顿后脑勺的信息风暴！”（胡说且诗意）";
+            }
+        }
+
+        // Slide 6: RAG
+        function toggleRAG(isWith) {
+            const offBtn = document.getElementById('btn-rag-off');
+            const onBtn = document.getElementById('btn-rag-on');
+            const result = document.getElementById('rag-result');
+
+            if (isWith) {
+                offBtn.classList.remove('active');
+                onBtn.classList.add('active');
+                result.style.color = '#56d364';
+                result.innerHTML = '<b>【自动检索私有云盘：会议纪要_0524.txt】内容匹配成功：</b><br>“昨晚会议一致决定：下周开始正式使用 Google Antigravity SDK 开发 RAG 课件。”';
+            } else {
+                offBtn.classList.add('active');
+                onBtn.classList.remove('active');
+                result.style.color = '#ff7b72';
+                result.textContent = '“作为 AI 模型，我的知识截止到 2025 年。我无法访问您昨晚的私有会议信息。他们是不是决定聚餐了？”（胡猜瞎编）';
+            }
+        }
+
+        // Slide 7: Fine-Tuning
+        function changeFT(type) {
+            const result = document.getElementById('ft-result');
+            document.getElementById('btn-ft-1').classList.remove('active');
+            document.getElementById('btn-ft-2').classList.remove('active');
+            document.getElementById('btn-ft-3').classList.remove('active');
+            document.getElementById(`btn-ft-${type}`).classList.add('active');
+
+            if (type === 1) {
+                result.style.color = 'var(--text-muted)';
+                result.textContent = '“多喝温水，注意休息，如果持续疼痛建议去医院就诊。”';
+            } else if (type === 2) {
+                result.style.color = '#56d364';
+                result.textContent = '【病例描述】患者主诉头部偏侧胀痛，隐隐作痛。伴疲劳，无外伤史。【拟诊建议】神经性头痛可能性大，建议进一步查头部MRI排查。';
+            } else {
+                result.style.color = '#00f2fe';
+                result.textContent = '如果您的头痛是因他人伤害或工伤造成的，根据《侵权责任法》，您有权向责任方主张医疗费、误工费等损害赔偿。建议保留就诊记录。';
+            }
+        }
+
+        // Slide 8: Agent
+        let agentTimer = null;
+        function runAgentPlanning() {
+            const consoleBox = document.getElementById('agent-console');
+            consoleBox.innerHTML = "";
+            if (agentTimer) clearInterval(agentTimer);
+
+            const steps = [
+                "[Thought] 用户要求查天气并发送周报。我需要先调用上海天气API。",
+                "[Call Tool] get_weather(city='上海') ➔ 响应：'阴转小雨, 21°C'",
+                "[Thought] 成功获得天气。我需要基于这个天气生成一份小白周报格式。",
+                "[Call LLM] 撰写一份温馨的小白气象周报草案...",
+                "[Thought] 周报生成完毕。现在我需要使用发邮件接口将其推给同事。",
+                "[Call Tool] send_email(to='colleague@ai.com', content='气象周报...') ➔ 响应：'发送成功！'",
+                "[Thought] 所有流程完成。向用户做终期总结报告。",
+                "【执行结果】已自动为您查得上海阴转小雨，并成功发送天气周报至同事邮箱！"
+            ];
+
+            let index = 0;
+            agentTimer = setInterval(() => {
+                if (index < steps.length) {
+                    const div = document.createElement('div');
+                    div.className = 'terminal-line';
+                    if (steps[index].startsWith("[Call Tool]")) {
+                        div.style.color = 'var(--accent-purple)';
+                    } else if (steps[index].startsWith("【执行结果】")) {
+                        div.style.color = 'var(--accent-green)';
+                        div.style.fontWeight = 'bold';
+                    } else {
+                        div.style.color = 'var(--text-muted)';
+                    }
+                    div.textContent = steps[index];
+                    consoleBox.appendChild(div);
+                    consoleBox.scrollTop = consoleBox.scrollHeight;
+                    index++;
+                } else {
+                    clearInterval(agentTimer);
+                }
+            }, 1000);
+        }
+
+        // Slide 9: Multi-Agent
+        function toggleMultiAgent(isWith) {
+            const offBtn = document.getElementById('btn-ma-off');
+            const onBtn = document.getElementById('btn-ma-on');
+            const result = document.getElementById('ma-result');
+
+            if (isWith) {
+                offBtn.classList.remove('active');
+                onBtn.classList.add('active');
+                result.style.color = '#56d364';
+                result.innerHTML = '<b>【经 4 智能体流水线协同治理后的高品质课件】：</b><br>1. 教学法大纲设定：前置20分钟概念比喻 ➔ 2. 技术岗匹配代码：输出带TODO说明的Python RAG脚本 ➔ 3. 讲师逐字稿生成 ➔ 4. QA评审自动剔除1处死循环Bug。输出完美！';
+            } else {
+                offBtn.classList.add('active');
+                onBtn.classList.remove('active');
+                result.style.color = 'var(--accent-gold)';
+                result.textContent = '“这是一份课程设计，1.前言，2.Python API教程...[此处省略3000字，中间夹杂了错误的Python代码]”（繁杂无条理，代码有Bug）';
+            }
+        }
+
+        // Slide 10: Vector Embedding
+        function calcEmbeddingDistance(w1, w2, distance) {
+            document.getElementById('btn-emb-1').classList.remove('active');
+            document.getElementById('btn-emb-2').classList.remove('active');
+            document.getElementById('btn-emb-3').classList.remove('active');
+
+            if (w1 === '猫' && w2 === '狗') {
+                document.getElementById('btn-emb-1').classList.add('active');
+            } else if (w1 === '苹果' && w2 === '梨') {
+                document.getElementById('btn-emb-2').classList.add('active');
+            } else {
+                document.getElementById('btn-emb-3').classList.add('active');
+            }
+
+            const result = document.getElementById('emb-result');
+            const bar = document.getElementById('emb-bar');
+            const txt = document.getElementById('emb-val-txt');
+
+            const pct = Math.round((1 - distance) * 100);
+            bar.style.width = `${pct}%`;
+
+            let desc = "";
+            if (distance < 0.3) {
+                bar.style.backgroundColor = "var(--accent-green)";
+                desc = `测算成功：在多维地图中，[${w1}] 和 [${w2}] 同属一个“语义街区”，极度相似！`;
+            } else {
+                bar.style.backgroundColor = "var(--accent-orange)";
+                desc = `测算成功：[${w1}] 与 [${w2}] 在多维空间大地图中天各一方，风马牛不相及！`;
+            }
+
+            result.firstElementChild.textContent = desc;
+            txt.textContent = `语义偏差距离: ${distance}`;
+        }
+
+        // Slide 11: Skill (New)
+        function toggleSkill(type) {
+            document.getElementById('btn-skill-1').classList.remove('active');
+            document.getElementById('btn-skill-2').classList.remove('active');
+            document.getElementById('btn-skill-3').classList.remove('active');
+            document.getElementById(`btn-skill-${type}`).classList.add('active');
+
+            const result = document.getElementById('skill-result');
+            if (type === 1) {
+                result.style.color = 'var(--accent-cyan)';
+                result.innerHTML = '<b>[已激活网页搜索技能包] ➔ 执行检索：“当前最火爆的 AI 编程辅助工具有哪些？”</b><br>AI 输出最新检索结果：“生态中目前最火热的为 Cursor、Trae 及命令行自主 Agent Claude Code...”';
+            } else if (type === 2) {
+                result.style.color = 'var(--accent-green)';
+                result.innerHTML = '<b>[已激活本地代码沙箱技能包] ➔ 执行本地测试：“quicksort([3,1,2])”</b><br>控制台编译输出：`[1, 2, 3]`。运行正常，测试用例通过！';
+            } else {
+                result.style.color = '#ff7b72';
+                result.textContent = '“抱歉，我不具备执行此操作的技能。我需要人类帮我插载 [网页搜索] 或 [代码沙箱] 技能。”';
+            }
+        }
+
+        // Slide 12: MCP (New)
+        function pingMcpServer(type) {
+            const result = document.getElementById('mcp-result');
+            result.style.color = 'white';
+            result.textContent = `⚡ 正在通过 MCP 协议探测 [${type === 'database' ? 'PostgreSQL 数据库' : 'GitHub 代码库'}] 端点...`;
+            
+            setTimeout(() => {
+                result.style.color = 'var(--accent-green)';
+                if (type === 'database') {
+                    result.innerHTML = `✅ [PostgreSQL MCP 连接成功]<br>· 导出模式表 (Tables)：[users, billing, courses]<br>· AI 获得了直接执行 SQL 查询的安全管道。`;
+                } else {
+                    result.innerHTML = `✅ [GitHub API MCP 连接成功]<br>· 检测到最新 Commit：'fix: 修复幻灯片折行Bug'<br>· AI 获得了拉取 Pull Request 与读取 Issue 的权限。`;
+                }
+            }, 800);
+        }
+
+        // Slide 13: Workflow (New)
+        let wfTimer = null;
+        function runWorkflowDemo() {
+            const consoleBox = document.getElementById('workflow-console');
+            consoleBox.innerHTML = "";
+            if (wfTimer) clearInterval(wfTimer);
+
+            const steps = [
+                "⚙️ [步骤一] 提取输入文本 ➔ 'The weather is good today.'",
+                "⚙️ [步骤二] 大模型节点_A 执行翻译 ➔ '今天天气真好。'",
+                "⚙️ [步骤三] 质检节点_B 检测翻译长度与语义...",
+                "⚖️ [分支判断] 翻译审核分数：98分。判定结果：【合格】",
+                "⚙️ [步骤四] 自动归档节点_C 写入本地文件 `translation.md`",
+                "✅ [工作流执行完毕] 流水线执行成功，用时 0.85 秒。"
+            ];
+
+            let index = 0;
+            wfTimer = setInterval(() => {
+                if (index < steps.length) {
+                    const div = document.createElement('div');
+                    div.className = 'terminal-line';
+                    if (steps[index].includes("【合格】") || steps[index].startsWith("✅")) {
+                        div.style.color = 'var(--accent-green)';
+                    } else {
+                        div.style.color = 'var(--text-muted)';
+                    }
+                    div.textContent = steps[index];
+                    consoleBox.appendChild(div);
+                    consoleBox.scrollTop = consoleBox.scrollHeight;
+                    index++;
+                } else {
+                    clearInterval(wfTimer);
+                }
+            }, 800);
+        }
+
+        // Slide 14: Unified Map SVG Interaction (New)
+        function highlightMapPath(nodeType) {
+            // Reset all links
+            document.querySelectorAll('.map-link').forEach(link => link.classList.remove('active'));
+            
+            let htmlContent = "";
+            
+            if (nodeType === 'brain') {
+                document.getElementById('link-brain-mcp').classList.add('active');
+                document.getElementById('link-mcp-ide').classList.add('active');
+                document.getElementById('link-mcp-code').classList.add('active');
+                htmlContent = `
+                    <div style="color: var(--accent-cyan); font-weight: bold; margin-bottom: 0.4rem;">🧠 GPT / Claude (基座最强模型)</div>
+                    <p style="color: var(--text-main); font-size: 0.78rem; line-height: 1.45; margin: 0;">底座大语言模型的顶峰代表。GPT-4o/o1/o3 及 Claude 3.5/3.7 Sonnet 具备极强的通用推理能力，作为电厂（算力与智慧源头），通过 API 或 MCP 连接层，源源不断地为 Cursor、Claude Code 等上层应用提供底层代码生成的智商底座。</p>
+                `;
+            } else if (nodeType === 'gemini') {
+                document.getElementById('link-gemini-mcp').classList.add('active');
+                document.getElementById('link-mcp-sdk').classList.add('active');
+                document.getElementById('link-mcp-ide').classList.add('active');
+                htmlContent = `
+                    <div style="color: var(--accent-purple); font-weight: bold; margin-bottom: 0.4rem;">🌐 Google Gemini (原生多模态与长上下文)</div>
+                    <p style="color: var(--text-main); font-size: 0.78rem; line-height: 1.45; margin: 0;">Gemini 1.5 Pro / 2.0 Flash 具有独特的 200 万超长上下文和原生多模态（音画文）能力。它是连接层与应用层开发的重要算力支点，尤其是在处理大规模多文件库和移动/云端跨模态交互时占据生态核心。</p>
+                `;
+            } else if (nodeType === 'deepseek') {
+                document.getElementById('link-deep-mcp').classList.add('active');
+                document.getElementById('link-mcp-code').classList.add('active');
+                document.getElementById('link-mcp-ide').classList.add('active');
+                htmlContent = `
+                    <div style="color: var(--accent-cyan); font-weight: bold; margin-bottom: 0.4rem;">🐳 DeepSeek (高性价比开源先锋)</div>
+                    <p style="color: var(--text-main); font-size: 0.78rem; line-height: 1.45; margin: 0;">深度求索（DeepSeek-V3/R1）以仅为美国同行十分之一的训练成本，实现了并肩甚至超越前沿模型的推理精度。其开源与极致的 API 价格策略大幅削减了生态链调用成本，成为 OpenClaw 及国内大量 AI 开发套件的首选底层模型。</p>
+                `;
+            } else if (nodeType === 'mcp') {
+                document.getElementById('link-brain-mcp').classList.add('active');
+                document.getElementById('link-gemini-mcp').classList.add('active');
+                document.getElementById('link-deep-mcp').classList.add('active');
+                htmlContent = `
+                    <div style="color: var(--accent-purple); font-weight: bold; margin-bottom: 0.4rem;">🔌 连接层 (MCP 协议 & AGY SDK)</div>
+                    <p style="color: var(--text-main); font-size: 0.78rem; line-height: 1.45; margin: 0;">模型上下文协议 (MCP) 是由 Anthropic 牵头的一项开放式标准协议，被誉为 AI 界的 USB 接口。它成功将底层基座模型（电厂）与本地操作系统、数据库、GitHub 以及上层 IDE 应用（电器）进行解耦，实现了工具插拔式快速连接。</p>
+                `;
+            } else if (nodeType === 'ide') {
+                document.getElementById('link-mcp-ide').classList.add('active');
+                document.getElementById('link-brain-mcp').classList.add('active');
+                htmlContent = `
+                    <div style="color: #6366f1; font-weight: bold; margin-bottom: 0.4rem;">💻 Cursor / Trae (AI 集成编辑器)</div>
+                    <p style="color: var(--text-main); font-size: 0.78rem; line-height: 1.45; margin: 0;">VS Code 架构的深度 AI 重塑版。Cursor (Composer 模式) 与 Trae (ByteDance 免费推出) 将聊天、行内编辑与多文件自动修改融为一体，代表当前最成熟的 GUI AI 编程工作台，极大提升了日常开发的视觉流畅感。</p>
+                `;
+            } else if (nodeType === 'antigravity') {
+                document.getElementById('link-mcp-sdk').classList.add('active');
+                document.getElementById('link-gemini-mcp').classList.add('active');
+                htmlContent = `
+                    <div style="color: #a855f7; font-weight: bold; margin-bottom: 0.4rem;">⚙️ Antigravity SDK (智能体平台骨架)</div>
+                    <p style="color: var(--text-main); font-size: 0.78rem; line-height: 1.45; margin: 0;">用于构建自主多智能体与企业级复杂工作流的底层开发框架。它能调用本地 MCP 协议服务器，对复杂任务进行分支路由与执行，将“Raw Tokens”转化为拥有自主决策、测试、容错和记忆链的实干智能体。</p>
+                `;
+            } else if (nodeType === 'code') {
+                document.getElementById('link-mcp-code').classList.add('active');
+                document.getElementById('link-deep-mcp').classList.add('active');
+                htmlContent = `
+                    <div style="color: #06b6d4; font-weight: bold; margin-bottom: 0.4rem;">🐚 Claude Code / OpenClaw (终端命令行 Agent)</div>
+                    <p style="color: var(--text-main); font-size: 0.78rem; line-height: 1.45; margin: 0;">运行在终端 shell 的完全自主命令行工具。Claude Code 能够执行 <code>npm test</code> 自动发现 Bug ➔ 修复源码 ➔ 重新测试并通过 ➔ 自动 commit 分支。而 OpenClaw 则是打通本地 IM（WhatsApp/Signal）与本地主机的跨平台工具调用桥梁。</p>
+                `;
+            } else {
+                htmlContent = `
+                    <p style="color: var(--text-muted); font-size: 0.78rem; margin: 0;">点击右侧大地图的任意节点，即可在此处查看节点功能、技术规格以及生态链路连接详情。</p>
+                `;
+            }
+            
+            document.getElementById('map-detail-content').innerHTML = htmlContent;
+        }
+
+        // Slide 16: Ecosystem Tools Roles
+        function showEcosystemRole(toolName) {
+            const res = document.getElementById('ecosystem-result');
+            res.style.color = 'var(--text-main)';
+            
+            const roles = {
+                'cursor': `<b>【Cursor】全球主流 IDE</b><br>· <b>生态定位</b>：基于 VS Code 深度定制的 AI 原生编辑器集成平台。<br>· <b>核心能力</b>：Composer (Cmd+I) 支持跨多文件协同修改；@Codebase 语义化全文检索；自动补全预测。<br>· <b>大模型</b>：支持 Claude 3.5/3.7 Sonnet, GPT-4o 及各类自定义 API。`,
+                'copilot': `<b>【GitHub Copilot】全球主流 插件/CLI</b><br>· <b>生态定位</b>：微软与 OpenAI 联合打造的 AI 编程辅助开山鼻祖。<br>· <b>核心能力</b>：以极低延迟的行内 Tab 补全著称；提供侧边栏 Copilot Chat 以及企业级代码防侵权与合规过滤。<br>· <b>大模型</b>：已支持切换 GPT-4o, Claude 3.5 Sonnet, Gemini Pro。`,
+                'windsurf': `<b>【Windsurf】全球主流 IDE</b><br>· <b>生态定位</b>：由 Codeium 打造的全球首款 Agent-Native (智能体原生) IDE。<br>· <b>核心能力</b>：特有 AI Flow 机制，能保持长周期思考链，自主修改文件并不断跑终端测试，自循环直至故障被解决。`,
+                'claudecode': `<b>【Claude Code】全球主流 终端命令行 Agent</b><br>· <b>生态定位</b>：Anthropic 官方推出的完全自主终端命令行开发工具。<br>· <b>核心能力</b>：自动盘踞在 shell 命令行，接收指令 ➔ 运行测试 ➔ 读取报错 ➔ 修复源码 ➔ 重测通过 ➔ 自动 Git commit。`,
+                'trae': `<b>【Trae】全球主流 IDE (免费)</b><br>· <b>生态定位</b>：字节跳动官方推出的 AI 原生集成开发环境，个人完全免费。<br>· <b>核心能力</b>：高度对标 Cursor 的 UI 及 Composer 体验，针对中文及中国本土开发者网络进行了深度优化，集成豆包大模型。`,
+                'comate': `<b>【Baidu Comate】国内主流 插件</b><br>· <b>生态定位</b>：百度推出的全流程企业级 AI 编码助手插件。<br>· <b>核心能力</b>：基于文心大模型，承担百度内部 25% 的新增代码生成；提供高度定制的企业私有库检索和合规审查。`,
+                'lingma': `<b>【通义灵码 (Tongyi Lingma)】国内主流 插件</b><br>· <b>生态定位</b>：阿里云出品的 AI 原生编码助手，国内个人免费使用。<br>· <b>核心能力</b>：基于通义千问 Qwen 模型，每日处理千万级调用；特别擅长中文代码注释解析和 Java, Go 等主流语言的就地生成。`,
+                'tencent': `<b>【腾讯云 AI 代码助手】国内主流 插件</b><br>· <b>生态定位</b>：腾讯云推出的云原生开发辅助插件。<br>· <b>核心能力</b>：基于腾讯混元大模型，深度打通腾讯云全栈开发链与产品体系，提供从智能代码生成、单元测试到安全加固的完整流程。`
+            };
+            
+            res.innerHTML = roles[toolName] || "请点击上方按钮查看特定 AI 编程工具的详细功能说明。";
+        }
+
+        // Slide 17: Codex
+        let codexTimer = null;
+        function runCodexSimulation() {
+            const res = document.getElementById('codex-result');
+            res.innerHTML = "";
+            if (codexTimer) clearInterval(codexTimer);
+
+            const lines = [
+                "User Task: 把课程报名页改成移动端友好，并加上表单校验和测试。",
+                "[Codex Planner] 正在读取项目结构、AGENTS.md、现有页面和测试脚本...",
+                "[Agent-1 / UI] 领取任务：重排移动端表单、压缩首屏、优化按钮触达区域。",
+                "[Agent-2 / Logic] 领取任务：补充手机号、企业名称、报名人数的前端校验。",
+                "[Agent-3 / QA] 领取任务：编写 Playwright 用例，覆盖空表单、错误手机号、成功提交。",
+                "[Agent-4 / Reviewer] 领取任务：审查 diff，确认没有改坏桌面端布局。",
+                "[UI] 已修改 index.html + styles.css，移动端 390px 视口通过。",
+                "[Logic] 已新增 validateEnrollmentForm()，错误提示进入品牌蓝/橙视觉规范。",
+                "[QA] npm test ➔ 2 failed：成功提交用例等待时间不足。",
+                "[Codex Retry] 自动读取报错，改为等待 toast 出现后断言。",
+                "[QA] npm test ➔ 18 passed。",
+                "✅ Codex 汇总：4 个 Agent 并行完成 UI、逻辑、测试、评审；等待你查看 diff 并批准合并。"
+            ];
+
+            let index = 0;
+            codexTimer = setInterval(() => {
+                if (index < lines.length) {
+                    const div = document.createElement('div');
+                    div.style.marginBottom = "0.2rem";
+                    if (lines[index].startsWith("✅")) {
+                        div.style.color = "var(--accent-green)";
+                    } else if (lines[index].includes("failed")) {
+                        div.style.color = "var(--accent-red)";
+                    } else if (lines[index].includes("passed") || lines[index].startsWith("[UI]") || lines[index].startsWith("[Logic]")) {
+                        div.style.color = "var(--accent-gold)";
+                    } else if (lines[index].startsWith("[Agent") || lines[index].startsWith("[Codex")) {
+                        div.style.color = "var(--accent-cyan)";
+                    }
+                    div.textContent = lines[index];
+                    res.appendChild(div);
+                    index++;
+                } else {
+                    clearInterval(codexTimer);
+                }
+            }, 800);
+        }
+
+        // Slide 18: OpenClaw (New)
+        let openClawTimer = null;
+        function runOpenClawTest(action) {
+            const res = document.getElementById('openclaw-result');
+            res.innerHTML = "";
+            if (openClawTimer) clearInterval(openClawTimer);
+
+            const flows = {
+                wechat: [
+                    "WeChat: “帮我整理今天客户资料，生成拜访简报，发回微信给我确认。”",
+                    "[OpenClaw Channel] 微信入口收到文本/语音指令，绑定到办公室 Mac。",
+                    "[Router Agent] 判断任务需要：文件读取 + 网页搜索 + 表格整理 + 微信回传。",
+                    "[Computer Agent] 唤醒本机，打开客户文件夹，读取 CRM 导出的 Excel。",
+                    "[Browser Agent] 检索客户官网、招采公告、公开新闻，补充外部信息。",
+                    "[Writer Agent] 生成一页拜访简报：客户背景、可能需求、3 个开场问题。",
+                    "[WeChat Reply] 已把简报摘要发回微信：请回复“确认发送”或“继续补充”。",
+                    "✅ 冲击点：人不在电脑前，电脑已经开始替你工作。"
+                ],
+                handoff: [
+                    "OpenClaw Multi-Agent Job: 客户拜访资料整理",
+                    "[1/5 调度 Agent] 拆成 4 个子任务，并设置最大循环 8 次。",
+                    "[2/5 文件 Agent] 读取本地客户资料、历史报价、产品白皮书。",
+                    "[3/5 表格 Agent] 提取关键联系人、历史采购品类、服务到期时间。",
+                    "[4/5 风险 Agent] 标记敏感信息：价格、合同条款、医疗合规边界。",
+                    "[5/5 汇总 Agent] 生成拜访简报，并把待确认问题交给微信入口。",
+                    "[Human Approval] 微信收到：是否允许邮件发送给销售同事？",
+                    "✅ 冲击点：微信只是入口，背后是一整条电脑 + 工具 + 多 Agent 作业流水线。"
+                ]
+            };
+
+            const lines = flows[action] || flows.wechat;
+            let index = 0;
+            openClawTimer = setInterval(() => {
+                if (index < lines.length) {
+                    const div = document.createElement('div');
+                    div.style.marginBottom = "0.25rem";
+                    if (lines[index].startsWith("✅")) {
+                        div.style.color = "var(--accent-green)";
+                        div.style.fontWeight = "700";
+                    } else if (lines[index].startsWith("WeChat") || lines[index].startsWith("[Human")) {
+                        div.style.color = "var(--accent-orange)";
+                    } else if (lines[index].startsWith("[")) {
+                        div.style.color = "var(--accent-cyan)";
+                    } else {
+                        div.style.color = "var(--text-main)";
+                    }
+                    div.textContent = lines[index];
+                    res.appendChild(div);
+                    res.scrollTop = res.scrollHeight;
+                    index++;
+                } else {
+                    clearInterval(openClawTimer);
+                }
+            }, 720);
+        }
+
+        // Slide 19: Claude Code Sim
+        let ccTimer = null;
+        function runClaudeCodeSim() {
+            const res = document.getElementById('claudecode-console');
+            res.innerHTML = "";
+            if (ccTimer) clearInterval(ccTimer);
+
+            const steps = [
+                "$ claude-code: 正在为您排查 pytest 报错...",
+                "[cc-agent] 运行命令: pytest test_agent.py ➔ ❌ 1 failed",
+                "[cc-agent] 读取 test_agent.py 错误日志... 发现第 14 行类型不匹配：期待 int 收到 str。",
+                "[cc-agent] 自动修改 `agent_core.py` 源码：添加 `int(input_val)` 类型转换。",
+                "[cc-agent] 重新运行命令: pytest test_agent.py ➔ ✅ 12 passed",
+                "[cc-agent] 检测到分支干净，执行: git commit -am 'fix: type cast bug in agent_core'",
+                "✅ 故障自主排除！整个纠错、测试、提交 Git 历史过程均由 Claude Code 自主闭环完成。"
+            ];
+
+            let index = 0;
+            ccTimer = setInterval(() => {
+                if (index < steps.length) {
+                    const div = document.createElement('div');
+                    div.className = 'terminal-line';
+                    if (steps[index].includes("passed") || steps[index].startsWith("✅")) {
+                        div.style.color = 'var(--accent-green)';
+                    } else if (steps[index].includes("failed") || steps[index].includes("错误日志")) {
+                        div.style.color = '#ff7b72';
+                    } else {
+                        div.style.color = 'var(--text-muted)';
+                    }
+                    div.textContent = steps[index];
+                    res.appendChild(div);
+                    res.scrollTop = res.scrollHeight;
+                    index++;
+                } else {
+                    clearInterval(ccTimer);
+                }
+            }, 1000);
+        }
+
+        // Slide 20: Timeline Detail display
+        function showTimelineDetail(id) {
+            // Remove active classes from all timeline buttons
+            for(let i=1; i<=9; i++) {
+                const btn = document.getElementById(`btn-time-${i}`);
+                if (btn) btn.classList.remove('active');
+            }
+            const activeBtn = document.getElementById(`btn-time-${id}`);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            const detailBox = document.getElementById('timeline-detail-box');
+            
+            const details = {
+                1: `<b>📅 2022年11月30日：ChatGPT 问世</b><br>
+                    · <b>历史里程碑</b>：OpenAI 正式发布基于 GPT-3.5 的 ChatGPT 聊天网页界面。<br>
+                    · <b>核心看点</b>：首次实现面向普通大众的、极度拟真的多轮对话，宣告生成式 AI 时代正式降临。`,
+                2: `<b>📅 2023年3月14日：GPT-4 震撼发布</b><br>
+                    · <b>历史里程碑</b>：OpenAI 正式发布旗舰模型 GPT-4，在逻辑推理、多模态以及各专业考试能力上达到行业顶级。<br>
+                    · <b>同月事件</b>：OpenAI 官方废弃初代 Codex API 接口，全面合并进入通用大模型训练链路。`,
+                3: `<b>📅 2024年6月20日：Claude 3.5 Sonnet 横扫编程榜</b><br>
+                    · <b>历史里程碑</b>：Anthropic 推出 Claude 3.5 Sonnet，在编程与复杂逻辑推理等测试上首次正面超越 GPT-4 旗舰系列。<br>
+                    · <b>前置节点</b>：同年2月谷歌发布 Gemini 1.5 Pro (支持 200 万 Token)，5月 OpenAI 发布实时交互多模态 GPT-4o。`,
+                4: `<b>📅 2025年1月：DeepSeek R1 “降维打击”</b><br>
+                    · <b>历史里程碑</b>：中国深度求索公司发布 Mixture-of-Experts 架构模型 DeepSeek-V3 与具有强化学习思维链的 DeepSeek-R1。<br>
+                    · <b>核心看点</b>：以仅 560 万美元（美企的 1/10 成本）训练出比肩一线水平的模型，全球开源并极大降低了 Token 调用费用。`,
+                5: `<b>📅 2025年2月24日：Claude 3.7 & Claude Code 联合发布</b><br>
+                    · <b>历史里程碑</b>：Anthropic 发布首款混合推理模型 Claude 3.7 Sonnet，并推出可在 Terminal 自主排除 pytest 报错的终端 Agent <b>Claude Code</b>。`,
+                6: `<b>📅 2026年2月：OpenClaw 归公与 GPT-5.3-Codex 晶圆版发布</b><br>
+                    · <b>历史里程碑</b>：2月14日，爆火斩获 24.7 万 stars 的 OpenClaw 创始人 Peter Steinberger 宣布加入 OpenAI，项目移交非营利基金会。<br>
+                    · <b>硬件突破</b>：2月27日，OpenAI 推出 <b>GPT-5.3-Codex-Spark</b>，并直接部署在 Cerebras 晶圆级硬件上实现超低延迟运行。`,
+                7: `<b>📅 2026年3月31日：OpenAI 达 8520 亿美元估值</b><br>
+                    · <b>历史里程碑</b>：OpenAI 宣布完成由 SoftBank 领投的最新 1220 亿美元私募融资，公司估值冲高至史无前例的 8520 亿美元。`,
+                8: `<b>📅 2026年5月：国内独角兽万亿大争霸</b><br>
+                    · <b>历史里程碑</b>：5月8日，月之暗面（Moonshot AI）宣布完成由阿里领投的 20 亿美元融资，估值攀上 200 亿美元大关；此前4月 DeepSeek 获国资大基金注资达 450 亿美元估值，智谱 AI (2513.HK) 与名之梦 (0100.HK) 也在年初于港股上市筹集巨资。`,
+                9: `<b>📅 未来展望：从“对话框”走向“行动体”（红杉资本 AI 趋势）</b><br>
+                    · <b>红杉三阶段进化 (Act I/II/III)</b>：大模型正在完成从 <b>Act I (Tech-Out 概念验证)</b>、到 <b>Act II (UI与系统架构融合)</b>、向 <b>Act III (Talkers to Doers 行动体革命)</b> 的跨越，未来将由“长周期自主智能体 (Long-Horizon Agent)”接管全天乃至数月的复杂连续业务流。<br>
+                    · <b>2026年战局：“双面大模型” (A Tale of Two AIs)</b>：算力与能源资本开支瓶颈（红杉估算的年化 6000 亿美元营收落差 gap）虽然存在，但应用端在研发、设计、多智能体协同（Swarm）上的用户渗透率仍呈指数级暴增。<br>
+                    · <b>人机协同新范式</b>：人类员工的定位发生根本性改变——<b>从“一线操作员”转型升级为“智能体群落的管理者 (Managers of teams of agents)”</b>，一人即可调度千军万马的 AI 虚拟专家团队。`
+            };
+            
+            detailBox.innerHTML = details[id] || "等待数据加载...";
+        }
+
+        // Slide 20: Summary
+
+        // Slide 21: Token Load Simulator
+        function runTokenLoadSimulator() {
+            const arch = document.getElementById('s21-architecture').value;
+            const res = document.getElementById('s21-token-result');
+            
+            const data = {
+                'chat': {
+                    tokens: "约 500 - 1,500 Tokens",
+                    desc: "用户输入一句话，模型输出一句话。无上下文依赖，消耗极低。",
+                    cost: "约 0.0001 - 0.0003 美分",
+                    tip: "💡 优化策略：用轻量模型（如 DeepSeek-V3 或 Flash 级别）即可完美应对。"
+                },
+                'rag': {
+                    tokens: "约 5,000 - 30,000 Tokens",
+                    desc: "后台自动把检索到的万字文档、库里查出来的数据与用户问题全部『打包』塞给模型，上下文大幅飙升。",
+                    cost: "约 0.001 - 0.006 美分",
+                    tip: "💡 优化策略：使用语义缓存 (Semantic Cache) 缓存高频提问，避免重复查询。"
+                },
+                'agent': {
+                    tokens: "约 50,000 - 1,000,000+ Tokens",
+                    desc: "Agent 为解决一个复杂任务，会多次跑命令行、读文件、自我反思、纠正错误，重复『规划-执行-重试』循环数次甚至数十次。",
+                    cost: "约 0.05 - 1.20 美元 (视迭代步数而定)",
+                    tip: "💡 优化策略：设置 Max Iterations 为 10-15 次，配合 Model Routing 把普通判断交给便宜模型。"
+                }
+            };
+            
+            const sel = data[arch];
+            if (sel) {
+                res.innerHTML = `
+                    <div style="color:var(--accent-cyan); font-weight:600; margin-bottom:0.2rem;">📊 单个任务消耗估算：</div>
+                    <div style="font-weight:bold; color:var(--text-main); font-size:0.85rem; margin-bottom:0.3rem;">${sel.tokens} (${sel.cost})</div>
+                    <div style="color:var(--text-muted); margin-bottom:0.4rem;"><b>运行路径</b>：${sel.desc}</div>
+                    <div style="color:var(--accent-green); font-weight:500;">${sel.tip}</div>
+                `;
+            }
+        }
+
+        function calcSummaryPotential(val) {
+            const res = document.getElementById('summary-result');
+            const dayValue = ((val / 100) * 5).toFixed(1);
+            res.innerHTML = `
+                “您当前日常有 <b>${val}%</b> 的工作是无脑搬砖劳动。<br>
+                引入 AI 工作流与 Agent，每周能为您省下 <b>${dayValue} 天</b> 的重复劳动时间！<br>
+                赶快用 AI 和 Git 架构重塑你的团队吧！”
+            `;
+        }
+
+        // 初始化
+        init();
+        updateSlidePosition();
+    </script>
+</body>
+</html>

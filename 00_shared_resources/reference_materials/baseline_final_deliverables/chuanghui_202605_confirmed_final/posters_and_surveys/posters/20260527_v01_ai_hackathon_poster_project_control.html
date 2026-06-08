@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 业务作品 Hackathon 海报</title>
+  <style>
+    :root {
+      --blue: #0074ff;
+      --cyan: #00c7e8;
+      --ink: #0b1830;
+      --muted: #5e6b82;
+      --line: #d8e4f5;
+      --pale: #f4f8ff;
+      --orange: #f57c00;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #dfe8f7;
+      color: var(--ink);
+      font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .poster {
+      width: min(1080px, 100vw);
+      min-height: 1440px;
+      margin: 0 auto;
+      background:
+        linear-gradient(135deg, rgba(0, 116, 255, .12), rgba(0, 199, 232, .06) 36%, rgba(255, 255, 255, 0) 58%),
+        var(--white);
+      position: relative;
+      overflow: hidden;
+      padding: 54px 64px 50px;
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      top: -140px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border: 2px solid rgba(0, 116, 255, .18);
+      transform: rotate(26deg);
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      left: -180px;
+      bottom: -180px;
+      width: 420px;
+      height: 420px;
+      border: 40px solid rgba(0, 199, 232, .12);
+      transform: rotate(-18deg);
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 72px;
+    }
+
+    .logo {
+      height: 42px;
+      max-width: 300px;
+      object-fit: contain;
+    }
+
+    .tag {
+      border: 1px solid rgba(0, 116, 255, .28);
+      color: var(--blue);
+      padding: 10px 18px;
+      font-size: 22px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, .74);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 82px;
+      line-height: 1.06;
+      letter-spacing: 0;
+      max-width: 860px;
+    }
+
+    .lead {
+      margin: 28px 0 0;
+      font-size: 34px;
+      line-height: 1.36;
+      color: #203757;
+      max-width: 880px;
+      font-weight: 700;
+    }
+
+    .highlight {
+      color: var(--blue);
+    }
+
+    .bar {
+      margin: 42px 0 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .86);
+    }
+
+    .bar div {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .bar div:last-child {
+      border-right: 0;
+    }
+
+    .label {
+      display: block;
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .value {
+      display: block;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.24;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(244, 248, 255, .88);
+      padding: 28px;
+      min-height: 228px;
+    }
+
+    .panel h2 {
+      margin: 0 0 18px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 24px;
+      color: #243b5c;
+      font-size: 23px;
+      line-height: 1.48;
+      font-weight: 650;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .timeline {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 28px;
+    }
+
+    .timeline h2 {
+      margin: 0 0 22px;
+      font-size: 31px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .step {
+      background: var(--pale);
+      border-top: 5px solid var(--blue);
+      padding: 18px 16px 20px;
+      min-height: 150px;
+    }
+
+    .step:nth-child(2) {
+      border-top-color: var(--cyan);
+    }
+
+    .step:nth-child(3) {
+      border-top-color: var(--orange);
+    }
+
+    .step:nth-child(4) {
+      border-top-color: #1f9d63;
+    }
+
+    .time {
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .task {
+      font-size: 22px;
+      line-height: 1.28;
+      font-weight: 850;
+    }
+
+    .rule {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .deadline {
+      background: var(--ink);
+      color: var(--white);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .deadline .label {
+      color: #b9c7dc;
+      font-size: 20px;
+    }
+
+    .deadline strong {
+      font-size: 58px;
+      line-height: 1;
+      margin-top: 10px;
+    }
+
+    .deadline span:last-child {
+      margin-top: 14px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #a9f4ff;
+    }
+
+    .score {
+      border: 1px solid var(--line);
+      padding: 28px;
+      background: rgba(255, 255, 255, .9);
+    }
+
+    .score h2 {
+      margin: 0 0 14px;
+      font-size: 29px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      background: #eef5ff;
+      color: #174678;
+      border: 1px solid #c8dcf7;
+      padding: 9px 12px;
+      font-size: 18px;
+      font-weight: 750;
+    }
+
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+    }
+
+    @media print {
+      body {
+        background: var(--white);
+      }
+
+      .poster {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .poster {
+        padding: 34px 24px;
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .lead {
+        font-size: 24px;
+      }
+
+      .brand,
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .bar,
+      .grid,
+      .steps,
+      .rule {
+        grid-template-columns: 1fr;
+      }
+
+      .bar div {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .bar div:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
+
+  <style id="creamed-client-logo-style">
+    .creamed-client-logo {
+      position: fixed;
+      top: clamp(14px, 2.4vw, 30px);
+      right: clamp(16px, 3vw, 42px);
+      z-index: 9999;
+      width: clamp(104px, 11vw, 158px);
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .creamed-client-logo { width: 98px; top: 12px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+<img class="creamed-client-logo" src="../surveys/brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+  <section class="poster" aria-label="AI 业务作品 Hackathon 海报">
+    <header>
+      <div class="brand">
+        <img class="logo" src="../../latest_deck_and_scripts/01_decks/llm_concepts_assets/wujing_logo_text.png" alt="无境创新">
+        <div class="tag">无境创新 × 杰哥 AI 实验室</div>
+      </div>
+      <h1>AI 业务作品<br><span class="highlight">Hackathon</span></h1>
+      <p class="lead">把一个岗位任务，做成一个能交付、能复核、能带回公司继续试用的 AI 作品。</p>
+    </header>
+
+    <main>
+      <section class="bar" aria-label="活动关键信息">
+        <div>
+          <span class="label">启动</span>
+          <span class="value">Day 1 下午结尾</span>
+        </div>
+        <div>
+          <span class="label">冲刺</span>
+          <span class="value">Day 1 晚间 + Day 2 下午</span>
+        </div>
+        <div>
+          <span class="label">截止</span>
+          <span class="value">Day 2 16:00 前</span>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="交付要求">
+        <div class="panel">
+          <h2>每个人交付</h2>
+          <ul>
+            <li>1 个个人 AI 作品</li>
+            <li>1 份作品说明</li>
+            <li>2 分钟个人讲解演示</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>每个组交付</h2>
+          <ul>
+            <li>1 个小组业务项目包</li>
+            <li>智能体 / Skill / 工作流设计</li>
+            <li>5 分钟路演 + 3 分钟问答</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="timeline" aria-label="活动流程">
+        <h2>活动流程</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="time">Day 1 16:35</div>
+            <div class="task">发布主题、题目池、抽签分组和交付规则</div>
+          </div>
+          <div class="step">
+            <div class="time">Day 1 晚间</div>
+            <div class="task">个人作品 v1，小组题目和角色分工</div>
+          </div>
+          <div class="step">
+            <div class="time">Day 2 13:30</div>
+            <div class="task">集中制作，个人讲述演示，小组收口</div>
+          </div>
+          <div class="step">
+            <div class="time">Day 2 16:00</div>
+            <div class="task">提交锁定，抽签顺序，先个人后团队</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rule" aria-label="评分重点">
+        <div class="deadline">
+          <span class="label">提交截止</span>
+          <strong>16:00</strong>
+          <span>先个人讲述，再小组路演</span>
+        </div>
+        <div class="score">
+          <h2>评审看什么</h2>
+          <div class="chips">
+            <span class="chip">业务具体</span>
+            <span class="chip">原型可看</span>
+            <span class="chip">AI 用得合适</span>
+            <span class="chip">人工可复核</span>
+            <span class="chip">30 天可试点</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>建议题目：质量体系问答、供应商初筛、销售拜访准备、产品培训材料、物流异常复盘、经营数据解释。</div>
+      <img class="avatar" src="../../latest_deck_and_scripts/01_decks/llm_concepts_assets/jege_lab_ip_blue.png" alt="杰哥 AI 实验室 IP">
+    </footer>
+  </section>
+</body>
+</html>

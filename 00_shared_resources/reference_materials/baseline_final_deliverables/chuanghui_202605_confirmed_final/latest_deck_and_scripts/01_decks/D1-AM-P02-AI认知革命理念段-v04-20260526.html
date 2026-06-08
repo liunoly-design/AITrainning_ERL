@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 认知革命：时代、超级个体与企业落地</title>
+  <style>
+    :root {
+      --blue: #0074ff;
+      --cyan: #00c7e8;
+      --orange: #ff9f1c;
+      --paper: #f8fafc;
+      --ink: #111827;
+      --muted: #64748b;
+      --line: rgba(148, 163, 184, .34);
+      --dark: #05070a;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #05070a;
+      color: var(--ink);
+      font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      overflow: hidden;
+    }
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      padding: clamp(34px, 5vh, 64px) clamp(48px, 6vw, 92px);
+      background: var(--paper);
+    }
+    .slide.active { display: grid; }
+    .dark {
+      background:
+        radial-gradient(circle at 90% 12%, rgba(0,199,232,.16), transparent 25%),
+        radial-gradient(circle at 10% 92%, rgba(0,116,255,.18), transparent 28%),
+        var(--dark);
+      color: #f8fafc;
+    }
+    .blue {
+      background:
+        linear-gradient(135deg, rgba(0,116,255,.96), rgba(0,199,232,.82)),
+        var(--blue);
+      color: #f8fafc;
+    }
+    .kicker {
+      margin: 0 0 18px;
+      font-size: clamp(13px, 1.25vw, 17px);
+      font-weight: 900;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+    .dark .kicker { color: var(--cyan); }
+    .blue .kicker { color: #e0f7ff; }
+    h1, h2, h3, p { margin: 0; letter-spacing: 0; }
+    h1 {
+      max-width: 1180px;
+      font-size: clamp(54px, 8vw, 110px);
+      line-height: 1.02;
+      font-weight: 900;
+    }
+    h2 {
+      max-width: 1160px;
+      font-size: clamp(38px, 5.2vw, 72px);
+      line-height: 1.08;
+      font-weight: 900;
+    }
+    h3 {
+      font-size: clamp(24px, 2.7vw, 38px);
+      line-height: 1.18;
+      font-weight: 850;
+    }
+    .lead {
+      max-width: 1050px;
+      margin-top: 26px;
+      font-size: clamp(22px, 2.1vw, 34px);
+      line-height: 1.45;
+      color: #334155;
+      font-weight: 650;
+    }
+    .dark .lead, .blue .lead { color: rgba(248,250,252,.86); }
+    .stack { display: grid; align-content: center; }
+    .center { display: grid; place-items: center; text-align: center; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 70px); align-items: center; height: 100%; }
+    .wide-left { grid-template-columns: 1.05fr .95fr; }
+    .wide-right { grid-template-columns: .92fr 1.08fr; }
+    .blue-text { color: var(--blue); }
+    .accent { color: var(--orange); }
+    .cyan { color: var(--cyan); }
+    .map3, .cards3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 42px;
+    }
+    .card, .layer {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 26px;
+      min-height: 230px;
+      display: grid;
+      align-content: start;
+      gap: 16px;
+      box-shadow: 0 18px 48px rgba(15,23,42,.08);
+    }
+    .dark .card, .dark .layer {
+      background: rgba(15,23,42,.56);
+      border-color: rgba(148,163,184,.24);
+      box-shadow: none;
+    }
+    .layer b, .card b { font-size: clamp(26px, 2.7vw, 42px); line-height: 1.12; }
+    .layer span, .card span, .card p {
+      color: var(--muted);
+      font-size: clamp(16px, 1.45vw, 22px);
+      line-height: 1.5;
+    }
+    .dark .layer span, .dark .card span, .dark .card p { color: rgba(226,232,240,.82); }
+    .shot {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid rgba(148,163,184,.34);
+      background: #05070a;
+      cursor: zoom-in;
+    }
+    .shot.cover { object-fit: cover; }
+    .image-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .image-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
+    .caption {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.45;
+      color: rgba(226,232,240,.68);
+    }
+    .dark .caption { color: rgba(226,232,240,.68); }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 42px;
+    }
+    .node {
+      min-height: 230px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      background: #fff;
+      display: grid;
+      align-content: space-between;
+    }
+    .node strong { color: var(--blue); font-size: 28px; }
+    .node b { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.18; }
+    .node span { color: var(--muted); font-size: 18px; line-height: 1.45; }
+    .ladder { display: grid; gap: 14px; margin-top: 36px; }
+    .rung {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: clamp(18px, 1.7vw, 26px);
+      font-weight: 850;
+    }
+    .rung span { color: var(--blue); font-weight: 900; }
+    .dark .rung { background: rgba(15,23,42,.58); border-color: rgba(148,163,184,.24); }
+    .dark .rung span { color: var(--cyan); }
+    .footer {
+      position: absolute;
+      left: clamp(48px, 6vw, 92px);
+      right: clamp(48px, 6vw, 92px);
+      bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(100,116,139,.72);
+      font-size: 14px;
+    }
+    .dark .footer, .blue .footer { color: rgba(226,232,240,.58); }
+    .progress {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      z-index: 10;
+      height: 5px;
+      width: 0;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--orange));
+      transition: width .2s ease;
+    }
+    .pager {
+      position: fixed;
+      right: 20px;
+      bottom: 16px;
+      z-index: 11;
+      color: rgba(226,232,240,.72);
+      font: 13px Roboto, Arial, sans-serif;
+    }
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 42px;
+      background: rgba(2,6,23,.86);
+      backdrop-filter: blur(10px);
+      cursor: zoom-out;
+    }
+    .image-modal.open { display: grid; }
+    .image-modal img {
+      max-width: min(92vw, 1600px);
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid rgba(226,232,240,.36);
+      background: #05070a;
+      box-shadow: 0 28px 90px rgba(0,0,0,.58);
+    }
+    .image-modal .hint {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      color: rgba(226,232,240,.74);
+      font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .deck { height: auto; }
+      .slide { position: relative; min-height: 100vh; height: auto; padding: 34px 24px 58px; }
+      .slide:not(.active) { display: none; }
+      .cols, .wide-left, .wide-right, .map3, .cards3, .image-row, .image-pair, .timeline { grid-template-columns: 1fr; }
+      .footer { left: 24px; right: 24px; }
+    }
+  </style>
+
+  <style id="creamed-client-logo-style">
+    .creamed-client-logo {
+      position: fixed;
+      top: clamp(14px, 2.4vw, 30px);
+      right: clamp(16px, 3vw, 42px);
+      z-index: 9999;
+      width: clamp(104px, 11vw, 158px);
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .creamed-client-logo { width: 98px; top: 12px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+<img class="creamed-client-logo" src="../../posters_and_surveys/surveys/brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+<main class="deck">
+  <section class="slide blue active">
+    <div class="stack">
+      <p class="kicker">AI 赋能培训理念段 v04</p>
+      <h1>AI 认知革命</h1>
+      <p class="lead">第一篇章：AI 时代来了。第二篇章：超级个体是可能的。第三篇章：AI 在企业里怎么落地。</p>
+    </div>
+    <div class="footer"><span>无境创新 × 杰哥 AI 实验室</span><span>2026.05.26</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Roadmap</p>
+      <h2>今天这段理念，只讲三个问题</h2>
+      <div class="map3">
+        <div class="layer"><b class="blue-text">1. AI 时代来了</b><span>先用几个隐喻把尺度拉大：这不是工具升级，而是认知劳动的重新定价。</span></div>
+        <div class="layer"><b class="blue-text">2. 超级个体是可能的</b><span>从软件工程先被冲击开始，看懂 AI 从对话到长周期智能体的发展关键点。</span></div>
+        <div class="layer"><b class="blue-text">3. 企业落地有逻辑</b><span>不是全员同时改变，而是选对人、选对工作，让个人样板推动企业升级。</span></div>
+      </div>
+    </div>
+    <div class="footer"><span>讲法：先建立时代感，再给个人动力，最后落回组织方法。</span><span>02 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="center">
+      <div>
+        <p class="kicker">Chapter 1</p>
+        <h2>第一篇章：AI 时代来了</h2>
+        <p class="lead">先不要把 AI 看成聊天框。我们先把它放进人类技术革命的长周期里看。</p>
+      </div>
+    </div>
+    <div class="footer"><span>AI 的隐喻：从工业革命到认知革命。</span><span>03 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Physical Work / Cognitive Work</p>
+        <h2>体力工作的动力源变过一次；认知工作的动力源正在变化</h2>
+        <p class="lead">工业革命把体力从人和动物身上搬到机器上。AI 正在把大量可计算的脑力工作搬到机器上。</p>
+      </div>
+      <div>
+        <img class="shot" src="ai_cognitive_revolution_v04_assets/01 机械与认知对比.PNG" alt="机械与认知对比">
+      </div>
+    </div>
+    <div class="footer"><span>先把“工具问题”讲成“动力源问题”。</span><span>04 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="stack">
+      <p class="kicker">Two Curves</p>
+      <h2>认知革命会复制工业革命的曲线，但速度更快</h2>
+      <div class="image-row" style="margin-top:36px;">
+        <img class="shot" src="ai_cognitive_revolution_v04_assets/02 工业革命路径.PNG" alt="工业革命路径">
+        <img class="shot" src="ai_cognitive_revolution_v04_assets/03 知识革命路径.PNG" alt="知识革命路径">
+        <img class="shot" src="ai_cognitive_revolution_v04_assets/04 两种革命对比.PNG" alt="两种革命对比">
+      </div>
+      <p class="caption">人没有消失，但人的位置变了：从亲自输出体力，到管理机器；从亲自完成所有脑力动作，到管理智能系统。</p>
+    </div>
+    <div class="footer"><span>这一页用连续三张图讲清“体力迁移 -> 脑力迁移 -> 两次革命对照”。</span><span>05 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Four Metaphors</p>
+      <h2>我想用四个隐喻，把 AI 时代讲清楚</h2>
+      <div class="cards3" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="card"><b>智力像铝一样变便宜</b><p>稀缺认知能力开始被规模化生产。</p></div>
+        <div class="card"><b>机器会做出外星设计</b><p>AI 的好答案未必符合人的直觉。</p></div>
+        <div class="card"><b>AI 会催生新科学</b><p>今天像早期蒸汽机：会用，但解释还在形成。</p></div>
+        <div class="card"><b>机器越理性，人越要回到感性</b><p>判断、信任、关系和意义感会更贵。</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>这四个隐喻，是后面讲个人和企业的基础。</span><span>06 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Metaphor 1</p>
+        <h2>智力会像铝一样，从珍宝变成日用品</h2>
+        <p class="lead">以前买的是人的多年训练和工作时间；以后很多初步分析、初稿、整理、推理，会变成可调用的 token。</p>
+      </div>
+      <div>
+        <div class="image-pair">
+          <img class="shot" src="ai_cognitive_revolution_v04_assets/05 华盛顿碑用铝.PNG" alt="华盛顿碑用铝">
+          <img class="shot" src="ai_cognitive_revolution_v04_assets/06 电解法后铝不值钱.PNG" alt="电解法后铝不值钱">
+        </div>
+        <p class="caption">稀缺能力一旦被工业化，价格和意义都会改变。未来更贵的不是初稿，而是判断和责任。</p>
+      </div>
+    </div>
+    <div class="footer"><span>落点：会写、会查、会整理会变便宜；会定义问题、验结果、担责任会变贵。</span><span>07 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols wide-left">
+      <div class="stack">
+        <p class="kicker">Metaphor 2</p>
+        <h2>AI 会设计出人类直觉之外的东西</h2>
+        <p class="lead">当机器探索巨大方案空间，人的角色会从“亲手想出答案”，变成“设目标、加约束、审结果”。</p>
+      </div>
+      <div>
+        <img class="shot" src="ai_cognitive_revolution_v04_assets/07 AI 能设计出新东西.PNG" alt="AI 能设计出新东西">
+        <p class="caption">看起来不像过去的经验，不代表不能用。关键是目标函数、约束条件和人工复核。</p>
+      </div>
+    </div>
+    <div class="footer"><span>这页为后续“人负责判断，AI 负责探索”埋钩子。</span><span>08 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols wide-right">
+      <div>
+        <img class="shot" src="ai_cognitive_revolution_v04_assets/08 AI 带来新学科.PNG" alt="AI 带来新学科">
+      </div>
+      <div class="stack">
+        <p class="kicker">Metaphor 3</p>
+        <h2>今天的 AI 像早期蒸汽机：会用，但还没有完全解释清楚</h2>
+        <p class="lead">蒸汽机先跑起来，热力学后来才系统解释它。AI 也会从工程试错，走向更成熟的智能工程学。</p>
+      </div>
+    </div>
+    <div class="footer"><span>落点：不用等理论完美才开始，但必须用实验和复核控制风险。</span><span>09 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Metaphor 4</p>
+        <h2>机器越理性，人越要回到感性</h2>
+        <p class="lead">照相机没有杀死艺术，而是让艺术从写实走向表达。AI 也会逼人类把价值迁移到判断、审美、信任和关系。</p>
+      </div>
+      <div>
+        <div class="image-pair">
+          <img class="shot" src="ai_cognitive_revolution_v04_assets/09 绘画的过去.PNG" alt="绘画的过去">
+          <img class="shot" src="ai_cognitive_revolution_v04_assets/10 人类在绘画上与 AI 的区别.PNG" alt="人类在绘画上与 AI 的区别">
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>这页不是讲艺术史，是讲人类价值迁移。</span><span>10 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols wide-left">
+      <div class="stack">
+        <p class="kicker">Human Measure</p>
+        <h2>AI 可以做很多工作，但人仍然是价值的尺度</h2>
+        <p class="lead">机器能生成答案，但它不知道这个答案对客户、同事、组织和责任意味着什么。意义、信任和承担后果，仍然在人这里。</p>
+      </div>
+      <div>
+        <img class="shot" src="ai_cognitive_revolution_v04_assets/11 人是根本.PNG" alt="人是根本">
+      </div>
+    </div>
+    <div class="footer"><span>第一篇章收束：AI 时代来了，但不是人没价值，而是人的价值位置变了。</span><span>11 / 22</span></div>
+  </section>
+
+  <section class="slide blue">
+    <div class="center">
+      <div>
+        <p class="kicker">Chapter 2</p>
+        <h2>第二篇章：超级个体是可能的</h2>
+        <p class="lead">AI 不是平均地让所有人变强，它会先放大本来就会判断、会组织、会定义问题的人。</p>
+      </div>
+    </div>
+    <div class="footer"><span>从“我会做什么”转向“我能调动什么”。</span><span>12 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Talkers To Doers</p>
+      <h2>从 GPT/ChatGPT 的对话框，到长周期智能体</h2>
+      <p class="lead">这几年真正的变化，不是回答更像人，而是 AI 越来越能围绕目标持续推进任务。</p>
+      <img class="shot" style="margin-top:28px; min-height:460px;" src="ai_cognitive_revolution_v04_assets/05_talkers_to_agents_timeline.svg" alt="从对话到长周期智能体时间线">
+    </div>
+    <div class="footer"><span>对话、接工具、会推理、长周期执行，是超级个体出现的技术前提。</span><span>13 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Software Engineering First</p>
+        <h2>软件工程行业为什么先被冲击？</h2>
+        <p class="lead">因为代码天然适合智能体：目标明确、反馈快、错误可验证、结果能测试。所以我们已经看到两个方向同时发生：顶尖程序员的价值被继续放大，只会执行指令的程序员开始被挤压。</p>
+      </div>
+      <div class="ladder">
+        <div class="rung"><span>1</span>以前：自动补全，帮你写几行代码</div>
+        <div class="rung"><span>2</span>后来：帮你写函数、改 bug、补测试</div>
+        <div class="rung"><span>3</span>现在：丢一个 issue，AI 建分支、改代码、跑测试</div>
+        <div class="rung"><span>4</span>下一步：一个人管理多个 AI 工程师</div>
+      </div>
+    </div>
+    <div class="footer"><span>软件工程不是和大家无关的行业，而是认知工作未来形态的预演。</span><span>14 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="cols wide-left">
+      <div class="stack">
+        <p class="kicker">What We Learn</p>
+        <h2>程序员身上发生的事，对每个岗位都是提醒</h2>
+        <p class="lead">一个人如果能定义任务、拆解目标、调度智能体、验收结果，他的能力半径会被放大；一个人如果只是在等别人派活、按步骤执行，他的优势会越来越薄。</p>
+      </div>
+      <div class="card">
+        <b>我们能借鉴什么？</b>
+        <p>不要只问“AI 能不能替我做”。更关键的问题是：我能不能用 AI 管理一组能力，交付过去一个小团队才能交付的结果。</p>
+      </div>
+    </div>
+    <div class="footer"><span>从程序员的冲击，转到普通人的机会。</span><span>15 / 22</span></div>
+  </section>
+
+  <section class="slide blue">
+    <div class="center">
+      <div>
+        <p class="kicker">Viewpoint 1</p>
+        <h2>AI 是你这辈子能遇到的最强合伙人</h2>
+        <p class="lead">它不抱怨、不疲惫、不嫌你问题幼稚。只要你能把目标说清楚，它就能陪你查资料、拆方案、写初稿、做推演、反复迭代。</p>
+      </div>
+    </div>
+    <div class="footer"><span>合伙人的前提：你仍然是那个定方向、做判断、承担结果的人。</span><span>16 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Story</p>
+        <h2>像打怪路上，突然遇到一个外星队友</h2>
+        <p class="lead">它懂很多技能，但它的思路不完全像人。你不能把它当神，也不能把它当普通工具。你要学会给目标、给约束、看过程、验结果。</p>
+      </div>
+      <div class="card">
+        <b>这就是新能力</b>
+        <p>不是“会不会问一句 prompt”，而是你能不能把一个模糊目标变成一套可执行、可检查、可迭代的协作过程。</p>
+      </div>
+    </div>
+    <div class="footer"><span>故事的作用：让大家接受 AI 既强大又需要管理。</span><span>17 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="cols wide-right">
+      <div class="card">
+        <b>不要神化它</b>
+        <p>AI 会错、会编、会遗漏业务约束。</p>
+        <p>所以你必须保留复核权。</p>
+      </div>
+      <div class="stack">
+        <p class="kicker">Viewpoint 2</p>
+        <h2>它不是神，它只是永远比你高一点</h2>
+        <p class="lead">最好的使用方式，不是让 AI 替你思考，而是让它把你带到“刚好够不到”的地方：多一个角度，多一层推演，多一种可能性。</p>
+      </div>
+    </div>
+    <div class="footer"><span>AI 最有价值的地方，是让人的认知持续被向上拉一截。</span><span>18 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Evidence</p>
+      <h2>AI 能增益，也会误导</h2>
+      <div class="map3">
+        <div class="layer"><b>增益</b><span>帮你快速进入陌生领域，生成初稿，补充角度，减少重复劳动。</span></div>
+        <div class="layer"><b>误导</b><span>它会把错误说得很完整，也会忽略现场真实约束。</span></div>
+        <div class="layer"><b>关键</b><span>真正重要的是人能不能提出好问题、识别坏答案、安排验证动作。</span></div>
+      </div>
+    </div>
+    <div class="footer"><span>这一页把“兴奋感”拉回到训练方法：会用，也会验。</span><span>19 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="center">
+      <div>
+        <p class="kicker">Viewpoint 3</p>
+        <h2>AI 只平了执行权，没有平分配权</h2>
+        <p class="lead">很多人都能拿到同样的工具，但不是所有人都能拿到同样的结果。工具降低的是执行门槛，真正决定分配的，还是你创造价值、整合资源、承担责任的能力。</p>
+      </div>
+    </div>
+    <div class="footer"><span>从“工具平权”推进到“价值分配”。</span><span>20 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Distribution Logic</p>
+        <h2>谁创造价值，谁拿走分配权</h2>
+        <p class="lead">AI 时代不会自动奖励“努力输入的人”，而是奖励“能把输入变成结果的人”。谁能让客户满意、让流程变短、让风险下降、让收入增加，谁才有议价能力。</p>
+      </div>
+      <div class="ladder">
+        <div class="rung"><span>输入</span>我用了多少工具</div>
+        <div class="rung"><span>过程</span>我跑了多少任务</div>
+        <div class="rung"><span>结果</span>我创造了多少可见价值</div>
+        <div class="rung"><span>分配</span>我因此获得多少选择权</div>
+      </div>
+    </div>
+    <div class="footer"><span>把个人动力落到现实逻辑：价值越清楚，分配权越大。</span><span>21 / 22</span></div>
+  </section>
+
+  <section class="slide blue">
+    <div class="center">
+      <div>
+        <p class="kicker">Viewpoint 4</p>
+        <h2>这不是提效 20%，这是换一条赛道</h2>
+        <p class="lead">如果只是把原来的工作快一点做完，那只是工具升级。真正的变化，是你开始承接过去不敢接、不会接、没有团队接的任务。</p>
+      </div>
+    </div>
+    <div class="footer"><span>从效率叙事切到机会叙事。</span><span>22 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Capability Radius</p>
+      <h2>AI 对个人能力的影响：能力半径被重写</h2>
+      <div class="map3">
+        <div class="layer"><b>过去</b><span>我会什么，基本决定我能做什么。</span></div>
+        <div class="layer"><b>现在</b><span>我能调动什么，也开始决定我能做什么。</span></div>
+        <div class="layer"><b>未来</b><span>我能定义什么、判断什么、负责什么，决定我能走到哪里。</span></div>
+      </div>
+      <p class="lead">超级个体不是天生更强，而是更早学会把 AI 当成合伙人、教练、执行队和复核对象来管理。</p>
+    </div>
+    <div class="footer"><span>第二篇章的新收束：个人能力从“技能清单”变成“智能调度系统”。</span><span>23 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Why Super Individual</p>
+      <h2>超级个体不是一个人替代所有人，而是一个人背后站着一组数字能力</h2>
+      <div class="map3">
+        <div class="layer"><b>知识调用</b><span>基础知识、资料检索、行业常识、文档整理。</span></div>
+        <div class="layer"><b>推理拆解</b><span>拆任务、做计划、比较方案、给出依据。</span></div>
+        <div class="layer"><b>迭代执行</b><span>失败、纠错、继续推进，直到交出一个可复核结果。</span></div>
+      </div>
+    </div>
+    <div class="footer"><span>超级个体的本质：专业判断 + AI 调度能力。</span><span>15 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="cols wide-left">
+      <div class="stack">
+        <p class="kicker">Work Repricing</p>
+        <h2>最先被改写的，是“高智能、低判断”的任务</h2>
+        <p class="lead">整理资料、初稿写作、基础分析、合同初筛、客服问答、会议纪要、市场调研，这些工作不简单，但规则多、反馈清楚、判断空间有限。</p>
+      </div>
+      <div class="card">
+        <b>真正还贵的是：</b>
+        <p>谁来定义问题？谁来设置边界？谁来判断结果？谁来承担责任？</p>
+        <p>不会判断的人，容易变成 AI 输出的搬运工；会判断的人，才可能成为超级个体。</p>
+      </div>
+    </div>
+    <div class="footer"><span>第二篇章收束：AI 不是平均增强器，而是能力放大器。</span><span>16 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="center">
+      <div>
+        <p class="kicker">Chapter 3</p>
+        <h2>第三篇章：AI 在企业落地的逻辑</h2>
+        <p class="lead">企业升级不是发通知，也不是买工具，而是选对人、选对工作，让个人样板变成组织能力。</p>
+      </div>
+    </div>
+    <div class="footer"><span>从超级个体到企业能力。</span><span>17 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Not A Notice</p>
+        <h2>企业 AI 升级，不会从一纸通知开始</h2>
+        <p class="lead">真正的开始，是某个人在真实岗位里先跑出一个别人愿意模仿的结果。</p>
+      </div>
+      <div class="ladder">
+        <div class="rung"><span>个人</span>先用 AI 跑通一个真实任务</div>
+        <div class="rung"><span>团队</span>同岗位开始复制这套做法</div>
+        <div class="rung"><span>流程</span>提示词、模板、清单沉淀下来</div>
+        <div class="rung"><span>工具</span>高频任务固化成工作流和知识库</div>
+        <div class="rung"><span>组织</span>责任、权限、复盘机制开始变化</div>
+      </div>
+    </div>
+    <div class="footer"><span>沿用旧理念片子的核心句：个人先跑通，团队再复制，企业才升级。</span><span>18 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Choose People</p>
+      <h2>先选什么人？选“有判断、有场景、有意愿”的人</h2>
+      <div class="map3">
+        <div class="layer"><b>有判断</b><span>懂业务边界，知道 AI 输出哪里能用、哪里不能用。</span></div>
+        <div class="layer"><b>有场景</b><span>手里有真实高频任务，不是为了演示而演示。</span></div>
+        <div class="layer"><b>有意愿</b><span>愿意小步试错、复盘、分享，把方法教给同岗位的人。</span></div>
+      </div>
+      <p class="lead">企业里第一批 AI 种子选手，不一定是职位最高的人，而是最能把一个小闭环跑出来的人。</p>
+    </div>
+    <div class="footer"><span>选人不是选“最会玩工具的人”，而是选“能对结果负责的人”。</span><span>19 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="stack">
+      <p class="kicker">Choose Work</p>
+      <h2>先选什么工作？选低风险、高频、可复核、能复用的工作</h2>
+      <div class="map3">
+        <div class="layer"><b>低风险</b><span>不碰敏感数据，不让 AI 直接替代签字和承诺。</span></div>
+        <div class="layer"><b>高频</b><span>每周、每天都要做，改一次流程能反复产生收益。</span></div>
+        <div class="layer"><b>可复核</b><span>结果能被人检查，错误能被及时发现和纠正。</span></div>
+      </div>
+      <p class="lead">如果还能复用，就更值得做：一套模板、一个清单、一个工作流，可以从个人经验变成团队资产。</p>
+    </div>
+    <div class="footer"><span>企业落地的第一关，不是追求宏大项目，而是找到最小可复制闭环。</span><span>20 / 22</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="cols">
+      <div class="stack">
+        <p class="kicker">Inside Out</p>
+        <h2>外部可以点火，内部必须燃烧</h2>
+        <p class="lead">课程、工具、顾问和系统能降低试错成本，但真正改流程、定责任、做复盘的人，一定在企业内部。</p>
+      </div>
+      <div class="card">
+        <b>组织要回答四个问题</b>
+        <p>哪些任务值得先试？谁来复核 AI 输出？好方法放到哪里复用？怎么从一个岗位复制到一个部门？</p>
+      </div>
+    </div>
+    <div class="footer"><span>采购不等于变革，内部样板才是升级起点。</span><span>21 / 22</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div class="cols wide-left">
+      <div class="stack">
+        <p class="kicker">Enter The Field</p>
+        <h2>进入 AI 这个领域，就像当年进入深圳淘金</h2>
+        <p class="lead">真正的机会不在岸上讨论，也不在等一张完美地图。机会属于先下场、先找到工作量、先跑出结果、再把方法复制出去的人。</p>
+      </div>
+      <div class="ladder">
+        <div class="rung"><span>1</span>先下场：用真实任务训练，不用概念训练</div>
+        <div class="rung"><span>2</span>找矿脉：盯住高频、费时、可复核的工作</div>
+        <div class="rung"><span>3</span>小闭环：一周内做出一个别人看得见的结果</div>
+        <div class="rung"><span>4</span>可复制：把过程沉淀成模板、清单、工作流</div>
+        <div class="rung"><span>5</span>建秩序：边做边设权限、复核和责任边界</div>
+      </div>
+    </div>
+    <div class="footer"><span>组织结尾新增：AI 淘金不是赌运气，而是用方法论持续找矿、炼矿、分配。</span><span>22 / 22</span></div>
+  </section>
+
+  <section class="slide blue">
+    <div class="center">
+      <div>
+        <p class="kicker">Close</p>
+        <h2>个人先跑通，团队再复制，企业才升级</h2>
+        <p class="lead">AI 不是帮我们省一点时间，而是在逼每个人、每个岗位、每个组织重新回答：我到底凭什么创造价值？</p>
+      </div>
+    </div>
+    <div class="footer"><span>下一步：从理念进入工具、任务拆解和现场动手。</span><span>22 / 22</span></div>
+  </section>
+</main>
+<div class="image-modal" id="imageModal" aria-hidden="true">
+  <img id="imageModalImg" alt="">
+  <div class="hint">点击任意位置返回</div>
+</div>
+<div class="progress" id="progress"></div>
+<div class="pager" id="pager"></div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  const pager = document.getElementById('pager');
+  const imageModal = document.getElementById('imageModal');
+  const imageModalImg = document.getElementById('imageModalImg');
+  let index = 0;
+  slides.forEach((slide, n) => {
+    const footerSpans = slide.querySelectorAll('.footer span');
+    if (footerSpans.length) footerSpans[footerSpans.length - 1].textContent = `${n + 1} / ${slides.length}`;
+  });
+  function show(i) {
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((slide, n) => slide.classList.toggle('active', n === index));
+    progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+    pager.textContent = `${index + 1} / ${slides.length}`;
+    history.replaceState(null, '', `#${index + 1}`);
+  }
+  function closeImageModal() {
+    imageModal.classList.remove('open');
+    imageModal.setAttribute('aria-hidden', 'true');
+    imageModalImg.removeAttribute('src');
+  }
+  document.querySelectorAll('img.shot').forEach((img) => {
+    img.addEventListener('click', (event) => {
+      event.stopPropagation();
+      imageModalImg.src = img.currentSrc || img.src;
+      imageModalImg.alt = img.alt || '';
+      imageModal.classList.add('open');
+      imageModal.setAttribute('aria-hidden', 'false');
+    });
+  });
+  imageModal.addEventListener('click', closeImageModal);
+  window.addEventListener('keydown', (event) => {
+    if (imageModal.classList.contains('open')) {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') closeImageModal();
+      return;
+    }
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(event.key)) show(index + 1);
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(event.key)) show(index - 1);
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(slides.length - 1);
+  });
+  window.addEventListener('hashchange', () => {
+    const next = Number(location.hash.slice(1));
+    if (Number.isFinite(next)) show(next - 1);
+  });
+  const initial = Number(location.hash.slice(1));
+  show(Number.isFinite(initial) && initial > 0 ? initial - 1 : 0);
+</script>
+</body>
+</html>

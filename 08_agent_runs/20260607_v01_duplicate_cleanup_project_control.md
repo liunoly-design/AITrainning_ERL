@@ -1,0 +1,367 @@
+# 重复文件清理记录
+
+## 清理规则
+
+- 删除 macOS `._*` / `.DS_Store` 伴生元数据文件。
+- 完全重复文件按内容哈希判断，保留最新或被本地 HTML/CSS/Markdown 引用的副本。
+- 内容高度相似的版本文件按日期、版本号、修改时间保留最新。
+
+## 删除统计
+
+- 删除文件数：336
+- 释放空间：47156912 bytes
+
+## 删除清单
+
+- `._03_course_design_architect` | macOS伴生元数据文件 | 4096 bytes
+- `._04_content_and_case_selection` | macOS伴生元数据文件 | 4096 bytes
+- `._00_project_control` | macOS伴生元数据文件 | 4096 bytes
+- `._01_client_intake_and_requirements` | macOS伴生元数据文件 | 4096 bytes
+- `._07_final_assembly` | macOS伴生元数据文件 | 4096 bytes
+- `._06_quality_review` | macOS伴生元数据文件 | 4096 bytes
+- `._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `._05_material_update_and_branding` | macOS伴生元数据文件 | 4096 bytes
+- `._AGENTS.md` | macOS伴生元数据文件 | 4096 bytes
+- `._10_final_delivery` | macOS伴生元数据文件 | 4096 bytes
+- `._00_shared_resources` | macOS伴生元数据文件 | 4096 bytes
+- `._02_baseline_course_library` | macOS伴生元数据文件 | 4096 bytes
+- `03_course_design_architect/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `04_content_and_case_selection/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._folder_and_permission_rules.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._agent_cards` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._current_project_review.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._source_lark_delivery_workflow.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._course_iteration_operating_model.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._source_git_workflow.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._templates` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/._source_project_agent_design.md` | macOS伴生元数据文件 | 4096 bytes
+- `01_client_intake_and_requirements/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `07_final_assembly/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `06_quality_review/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `05_material_update_and_branding/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `10_final_delivery/._00_delivery_control` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/._baseline_final_deliverables` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/._market_materials` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/._resource_index.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/._industry_references` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/._brand_assets` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/._source_ai_application_cases` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/._baseline_module_index.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/._source_curriculum_architect_reference` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/._source_learning_assessment_reference` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._02_baseline_course_library_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._05_material_update_and_branding_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._07_final_assembly_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._01_client_intake_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._06_quality_review_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._00_project_control_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._03_course_design_architect_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/agent_cards/._04_content_and_case_selection_agent.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/templates/._agent_task_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/templates/._client_delta_matrix_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/templates/._new_client_course_runbook.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/templates/._quality_gate_checklist.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_project_control/templates/._source_agent_task_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `10_final_delivery/00_delivery_control/._delivery_index.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/._chuanghui_202605_confirmed_final` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/._AI_meeting_reference` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/._course_marketing_reference` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_medical_device_openclaw_skills_course_extracted.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_healthcare_ai_matrix_acquisition_bootcamp.jpg` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_zhichiyaotu_ai_landing_bootcamp.jpg` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_healthcare_ai_matrix_acquisition_bootcamp_extracted.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_zhichiyaotu_ai_landing_bootcamp_extracted.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_medical_device_openclaw_skills_course.jpg` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._case` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_marketing_ai_private_course_extracted.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/._20260509_training_ref_marketing_ai_private_course.jpg` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._杰哥卡通头像.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._20260509_brand_jege_ai_lab_vi_visual_board.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._20260509_brand_jege_ai_lab_vi_visual_board_extracted.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._杰哥实验室 IP 蓝色.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._无境 logo 不带文字.JPG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._20260529_v01_creamed_client_logo_project_control.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._创慧医疗 logo.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._20260509_brand_jege_ai_lab_vi_v1_0.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._creamed_logo.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._20260509_brand_wujing_infynova_vi_v2_0.pdf` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._20260509_brand_wujing_infynova_vi_v2_0_extracted.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._无境 Logo 带文字.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/._杰哥实验室 IP 橙色.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/._contracts` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/._skill_samples` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/._task_cards` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/._latest_deck_and_scripts` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/._newer_candidate_courseware` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/._posters_and_surveys` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/contracts/._20260525_v06_AI赋能内训与技术咨询服务协议_标准培训与定制培训_course_marketing.docx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/contracts/._20260525_v02_AI赋能标准培训服务协议_course_marketing.docx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/skill_samples/._company-quote-assistant` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._01_lobsterai_workbench_individual_file` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._02_codex_project_individual_file` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._03_skill_quote_assistant_individual_file` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._20260527_v01_ai_hackathon_activity_guide_project_control.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._05_afternoon_project_team_explanation` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._04_multi_agent_review_team_file` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/._13_day1_product_promo_image_individual_file` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/._01_decks` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/._02_scripts` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/._00_README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/._20260529_v01_agent_tutorial_project_control.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/._brand_assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/._20260531_v01_roadshow_competition_rules_project_control.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/._20260605_v01_ai_zone_workshop_product_intro_project_control.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/._posters` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/._surveys` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/skill_samples/company-quote-assistant/._references` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/skill_samples/company-quote-assistant/._SKILL.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/skill_samples/company-quote-assistant/references/._products.csv` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/skill_samples/company-quote-assistant/references/._quote_policy.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/skill_samples/company-quote-assistant/references/._price_rules.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/01_lobsterai_workbench_individual_file/._TASK.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/02_codex_project_individual_file/._TASK.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/03_skill_quote_assistant_individual_file/._TASK.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/05_afternoon_project_team_explanation/._TASK.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/04_multi_agent_review_team_file/._TASK.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/task_cards/13_day1_product_promo_image_individual_file/._TASK.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-PM-P01-AI业务作品Hackathon海报-v01-20260527.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D2-AM-P04-Skill小白入门与报价助手实操-v02-20260527.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D2-AM-P02-LobsterAI与Openclaw使用流程-v03-20260527.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._ai_cognitive_revolution_v04_assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-AM-P03-AI入门课-此AI非彼AI-v03-20260525.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D2-AM-P06-下午项目安排-v02-20260527.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D2-AM-P05-医疗器械客服多智能体实践-v02-20260527.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._llm_concepts_assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-AM-P01-开场破冰与课程目标-v02-20260525.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._brand_assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-AM-P01-秒思内容电商案例-v02-20260525.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D2-AM-P01-开场破冰与回顾昨天-v01-20260527.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D2-AM-P03-Codex培训材料-v01-20260527.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-AM-P03-大模型概念互动课件-v01-20260526.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-AM-P02-AI认知革命理念段-v03-20260525.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-AM-P02-AI认知革命理念段-v04-20260526.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/._D1-PM-P01-AI业务作品Hackathon宣讲-v01-20260528.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D1-PM-P01-AI业务作品Hackathon活动说明-v01-20260527.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D1-AM-P03-大模型概念互动课件-30-40分钟逐字稿-v01-20260526.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D2-AM-P00-Day2上午课程整体结构-v01-20260527.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D1-AM-P01-秒思内容电商案例-逐字稿-v07-20260525.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D1-AM-P03-AI入门课-页面讲法-v01-20260525.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D1-AM-P01-开场破冰与课程目标-逐字稿-v06-20260525.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D1-AM-P02-AI认知革命HTML-45-60分钟逐字稿-v04-20260526.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D1-AM-P02-AI认知革命理念段PPT-逐字稿-v10-20260525.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/._D2-AM-P00-Day2上午培训材料-v01-20260526.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._07 AI 能设计出新东西.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._04 两种革命对比.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._05 华盛顿碑用铝.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._11 人是根本.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._05_talkers_to_agents_timeline.svg` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._08 AI 带来新学科.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._01 机械与认知对比.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._06 电解法后铝不值钱.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._09 绘画的过去.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._10 人类在绘画上与 AI 的区别.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._02 工业革命路径.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/ai_cognitive_revolution_v04_assets/._03 知识革命路径.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/._jege_lab_ip_blue.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/._wujing_logo_text.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/brand_assets/._杰哥实验室 IP 蓝色.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/brand_assets/._creamed_logo.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/brand_assets/._无境 Logo 带文字.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/brand_assets/._杰哥实验室 IP 蓝色.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/brand_assets/._creamed_logo.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/brand_assets/._无境 Logo 带文字.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260510_v01_client_meeting_promo_material_course_marketing.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260514_手机宣传图.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._preview-home.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260514_mobile_promo.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._preview-desktop.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260527_v01_ai_hackathon_poster_project_control.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260529_v01_openclaw_xiake_appliance_poster_project_control.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._openclaw_appliance_poster_assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._preview-mobile.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260514_long_course_intro.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260529_v02_openclaw_xiake_concept_real_product_1399.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260529_v01_openclaw_xiake_appliance_poster_project_control.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._brand_assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260514_long_course_intro.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260514_课程介绍长图.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/._20260514_mobile_promo.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._pre_training_survey_page_index.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._20260509_v02_feedback_and_conversion_form_learning_assessment.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._20260508_v01_pre_training_survey.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._client_interview_notes_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._intake_questions.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._20260521_v01_company_ai_adoption_survey_needs_analysis.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._brand_assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._20260510_v01_client_meeting_training_survey_needs_analysis.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/._feishu_form_background_vi.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/openclaw_appliance_poster_assets/._xiake_favicon.svg` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/openclaw_appliance_poster_assets/._product22.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/brand_assets/._杰哥实验室 IP 蓝色.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/brand_assets/._creamed_logo.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/brand_assets/._无境 Logo 带文字.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/brand_assets/._creamed_logo.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._07 AI 能设计出新东西.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._04 两种革命对比.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._AI认知革命文案.txt` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._05 华盛顿碑用铝.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._11 人是根本.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._08 AI 带来新学科.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._01 机械与认知对比.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._06 电解法后铝不值钱.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._09 绘画的过去.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._10 人类在绘画上与 AI 的区别.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._02 工业革命路径.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/._03 知识革命路径.PNG` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._20260510_v01_client_meeting_promo_material_course_marketing.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._20260509_v01_customer_readme_post_training_material_pack_course_marketing.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._marketing_assets_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._jege_ai_lab_website.zip` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._20260509_v01_post_training_gift_pack_manifest_course_marketing.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._downloaded_course_sources` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._20260509_v02_appliance_service_levels_course_marketing.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._promo_images` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._20260509_v01_internal_training_brochure_course_marketing.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._jege_ai_lab_website` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/._20260509_v01_post_training_delivery_message_course_marketing.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/downloaded_course_sources/._download_report.tsv` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/downloaded_course_sources/._course_source_urls.tsv` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/downloaded_course_sources/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/downloaded_course_sources/._03_open_source_repos` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/promo_images/._20260514_mobile_promo.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/promo_images/._20260514_long_course_intro.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._preview-home.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._index.html` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._styles.css` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._preview-desktop.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._preview-mobile.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._docs` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/._assets` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/downloaded_course_sources/03_open_source_repos/._microsoft_ai_agents_for_beginners_README.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/downloaded_course_sources/03_open_source_repos/._microsoft_ai_agents_for_beginners_LICENSE` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/docs/._content_questions.md` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/assets/._jege-vi-board.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/assets/._jege-lab-ip-orange.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/assets/._jege-lab-ip-blue.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/assets/._jege-avatar.png` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/industry_references/case/._秒思AI内容营销新能力_5.15.pdf` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._image_generation_cases` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._skill_and_lab_case_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._20260509_v02_software_checklist_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._20260509_v04_skill_cards_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._20260509_v03_case_pack_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._ppt_generation_cases` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/._20260509_v01_training_environment_strategy_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._lesson_design_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260525_v01_ppt_framework_and_sample_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260509_v04_course_outline_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._course_blueprint_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260509_v02_browser_ai_course_followup_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260525_v08_day1_morning_ideology_section_confirm_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260509_v01_learner_workbook_skeleton_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260509_v03_2day1night_course_blueprint_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260509_v01_instructor_manual_skeleton_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260514_v01_ai_reform_opening_course_design_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260525_v07_timing_audit_and_miaosi_case_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260524_v01_image_generation_tutorial_lesson_flow_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260509_v01_ai_course_benchmark_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260525_v06_day1_morning_slides_01_16_verbatim_script_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260514_v01_ai_reform_opening_preparation_checklist_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260525_v10_day1_morning_ideology_slides_17_35_verbatim_script_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/._20260510_v01_client_meeting_training_plan_curriculum_architect.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_learning_assessment_reference/._20260509_v02_feedback_and_conversion_form_learning_assessment.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_learning_assessment_reference/._20260509_v01_assessment_rubric_learning_assessment.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_learning_assessment_reference/._README.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_learning_assessment_reference/._assessment_design_template.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_learning_assessment_reference/._20260525_v01_course_timing_with_breaks_learning_assessment.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._20260525_v01_prompt_engineering_comparison_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._20260524_v01_travel_selfie_prayer_flags_model_comparison_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._20260525_v01_child_birthday_portrait_practice_prompt_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._20260524_v01_portrait_cyber_fashion_model_comparison_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._20260524_v01_portrait_cyber_fashion_prompt_case_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._20260524_v01_portrait_prompt_five_layer_template_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._assets` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/._20260525_v01_orthopedic_product_detail_assets_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/ppt_generation_cases/._20260526_v01_interbody_fusion_cage_ppt_agent_team_prompt_ai_application_expert.md` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/ppt_generation_cases/._assets` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_travel_selfie_prayer_flags_gemini_nano_banana2.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_portrait_cyber_fashion_doubao.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_travel_selfie_prayer_flags_doubao.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260525_v01_prompt_engineering_plain_prompt_screenshot.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_portrait_cyber_fashion_generated.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._child_birthday_portrait_practice` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260525_v01_prompt_engineering_orthopedic_result_screenshot.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_travel_selfie_prayer_flags_wenxin.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_portrait_cyber_fashion_original.jpg` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_portrait_cyber_fashion_gemini.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_travel_selfie_prayer_flags_original.jpg` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260524_v01_travel_selfie_prayer_flags_chatgpt_image2.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._orthopedic_product_detail` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/._20260525_v01_prompt_engineering_structured_prompt_screenshot.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/child_birthday_portrait_practice/._20260525_v01_child_birthday_portrait_doubao_generated.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/orthopedic_product_detail/._20260525_v01_orthopedic_knee_prosthesis_components_main.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/orthopedic_product_detail/._20260525_v01_orthopedic_locking_plate_set_main.jpg` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/orthopedic_product_detail/._20260525_v01_orthopedic_partial_knee_prosthesis_main.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/orthopedic_product_detail/._20260525_v01_orthopedic_hip_femoral_stem_main.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/orthopedic_product_detail/._20260525_v01_orthopedic_cannulated_screw_main.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/orthopedic_product_detail/._20260525_v01_orthopedic_humeral_intramedullary_nail_main.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/image_generation_cases/assets/orthopedic_product_detail/._20260525_v01_orthopedic_spinal_screw_rod_system_main.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/ppt_generation_cases/assets/._interbody_fusion_cage_ppt_case` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/ppt_generation_cases/assets/interbody_fusion_cage_ppt_case/._20260526_v01_titan_expandable_cage_generated_ppt.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/ppt_generation_cases/assets/interbody_fusion_cage_ppt_case/._20260526_v01_antigravity_agent_team_process_screenshot.png` | macOS伴生元数据文件 | 4096 bytes
+- `02_baseline_course_library/source_ai_application_cases/ppt_generation_cases/assets/interbody_fusion_cage_ppt_case/._20260527_v01_titan_expandable_cage_chinese_generated_ppt.pptx` | macOS伴生元数据文件 | 4096 bytes
+- `00_shared_resources/brand_assets/杰哥卡通头像.PNG` | 完全重复文件，保留最新/被引用副本 | 6754052 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/assets/jege-vi-board.png` | 完全重复文件，保留最新/被引用副本 | 6325652 bytes
+- `00_shared_resources/brand_assets/杰哥实验室 IP 蓝色.PNG` | 完全重复文件，保留最新/被引用副本 | 7243970 bytes
+- `00_shared_resources/brand_assets/创慧医疗 logo.PNG` | 完全重复文件，保留最新/被引用副本 | 59119 bytes
+- `00_shared_resources/brand_assets/creamed_logo.png` | 完全重复文件，保留最新/被引用副本 | 59119 bytes
+- `00_shared_resources/brand_assets/无境 Logo 带文字.png` | 完全重复文件，保留最新/被引用副本 | 3178 bytes
+- `00_shared_resources/brand_assets/杰哥实验室 IP 橙色.PNG` | 完全重复文件，保留最新/被引用副本 | 7639489 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/02_scripts/D1-PM-P01-AI业务作品Hackathon活动说明-v01-20260527.md` | 完全重复文件，保留最新/被引用副本 | 13484 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/D1-PM-P01-AI业务作品Hackathon海报-v01-20260527.html` | 完全重复文件，保留最新/被引用副本 | 10547 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/20260525_v07_timing_audit_and_miaosi_case_curriculum_architect.md` | 完全重复文件，保留最新/被引用副本 | 8937 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/20260525_v06_day1_morning_slides_01_16_verbatim_script_curriculum_architect.md` | 完全重复文件，保留最新/被引用副本 | 18830 bytes
+- `02_baseline_course_library/source_curriculum_architect_reference/20260525_v10_day1_morning_ideology_slides_17_35_verbatim_script_curriculum_architect.md` | 完全重复文件，保留最新/被引用副本 | 38256 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/07 AI 能设计出新东西.PNG` | 完全重复文件，保留最新/被引用副本 | 1533433 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/04 两种革命对比.PNG` | 完全重复文件，保留最新/被引用副本 | 354432 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/05 华盛顿碑用铝.PNG` | 完全重复文件，保留最新/被引用副本 | 1742878 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/11 人是根本.PNG` | 完全重复文件，保留最新/被引用副本 | 288336 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/08 AI 带来新学科.PNG` | 完全重复文件，保留最新/被引用副本 | 1262917 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/01 机械与认知对比.PNG` | 完全重复文件，保留最新/被引用副本 | 405335 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/06 电解法后铝不值钱.PNG` | 完全重复文件，保留最新/被引用副本 | 2737708 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/09 绘画的过去.PNG` | 完全重复文件，保留最新/被引用副本 | 3094346 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/10 人类在绘画上与 AI 的区别.PNG` | 完全重复文件，保留最新/被引用副本 | 3085043 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/02 工业革命路径.PNG` | 完全重复文件，保留最新/被引用副本 | 553277 bytes
+- `00_shared_resources/market_materials/AI_meeting_reference/03 知识革命路径.PNG` | 完全重复文件，保留最新/被引用副本 | 443580 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260510_v01_client_meeting_promo_material_course_marketing.md` | 完全重复文件，保留最新/被引用副本 | 6981 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260514_mobile_promo.png` | 完全重复文件，保留最新/被引用副本 | 232694 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/preview-desktop.png` | 完全重复文件，保留最新/被引用副本 | 703208 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260514_long_course_intro.png` | 完全重复文件，保留最新/被引用副本 | 626766 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/20260509_v02_feedback_and_conversion_form_learning_assessment.md` | 完全重复文件，保留最新/被引用副本 | 2477 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/preview-desktop.png` | 完全重复文件，保留最新/被引用副本 | 621562 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/promo_images/20260514_long_course_intro.html` | 相似/旧版本文件，保留最新 | 18781 bytes
+- `00_shared_resources/market_materials/course_marketing_reference/promo_images/20260514_mobile_promo.html` | 相似/旧版本文件，保留最新 | 9643 bytes
+- `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/contracts/20260525_v02_AI赋能标准培训服务协议_course_marketing.docx` | 相似/旧版本文件，保留最新 | 13698 bytes
+
+## 二次资源引用归并
+
+- 统一引用后删除重复素材：10 个
+- 更新引用文件：8 个
+
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/brand_assets/杰哥实验室 IP 蓝色.PNG`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/jege_lab_ip_blue.png`，大小 7243970 bytes
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/brand_assets/杰哥实验室 IP 蓝色.PNG`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/jege_lab_ip_blue.png`，大小 7243970 bytes；已更新引用：00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/20260531_v01_roadshow_competition_rules_project_control.html
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/brand_assets/杰哥实验室 IP 蓝色.PNG`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/jege_lab_ip_blue.png`，大小 7243970 bytes；已更新引用：00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260527_v01_ai_hackathon_poster_project_control.html
+- 删除 `00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/assets/jege-lab-ip-blue.png`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/jege_lab_ip_blue.png`，大小 7243970 bytes；已更新引用：00_shared_resources/market_materials/course_marketing_reference/jege_ai_lab_website/index.html
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/brand_assets/无境 Logo 带文字.png`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/wujing_logo_text.png`，大小 3178 bytes
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/brand_assets/无境 Logo 带文字.png`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/wujing_logo_text.png`，大小 3178 bytes；已更新引用：00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/20260531_v01_roadshow_competition_rules_project_control.html
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/brand_assets/无境 Logo 带文字.png`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/llm_concepts_assets/wujing_logo_text.png`，大小 3178 bytes；已更新引用：00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260527_v01_ai_hackathon_poster_project_control.html
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/brand_assets/creamed_logo.png`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/brand_assets/creamed_logo.png`，大小 59119 bytes；已更新引用：00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/D1-AM-P02-AI认知革命理念段-v04-20260526.html, 00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/latest_deck_and_scripts/01_decks/D1-AM-P03-大模型概念互动课件-v01-20260526.html
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/brand_assets/creamed_logo.png`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/brand_assets/creamed_logo.png`，大小 59119 bytes；已更新引用：00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/newer_candidate_courseware/20260531_v01_roadshow_competition_rules_project_control.html
+- 删除 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/brand_assets/creamed_logo.png`，保留 `00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/surveys/brand_assets/creamed_logo.png`，大小 59119 bytes；已更新引用：00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260514_long_course_intro.html, 00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260514_mobile_promo.html, 00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260527_v01_ai_hackathon_poster_project_control.html, 00_shared_resources/baseline_final_deliverables/chuanghui_202605_confirmed_final/posters_and_surveys/posters/20260529_v01_openclaw_xiake_appliance_poster_project_control.html

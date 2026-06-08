@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通用教学工作坊互动模式</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef4fb;
+      --ink: #172033;
+      --muted: #627086;
+      --line: #d8e2ef;
+      --blue: #1268f3;
+      --blue-soft: #e7f0ff;
+      --orange: #f28b22;
+      --orange-soft: #fff1df;
+      --green: #20a66a;
+      --green-soft: #e7f8f0;
+      --red: #dc4c4c;
+      --red-soft: #ffeded;
+      --shadow: 0 18px 45px rgba(23, 32, 51, 0.10);
+      --radius: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      --mono: "SFMono-Regular", "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(18, 104, 243, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(18, 104, 243, 0.05) 1px, transparent 1px),
+        var(--bg);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: var(--font);
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1680px, calc(100vw - 40px));
+      min-height: calc(100vh - 40px);
+      margin: 20px auto;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(216, 226, 239, 0.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto minmax(260px, 1fr);
+      align-items: center;
+      gap: 24px;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 22px;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 132px);
+      gap: 8px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 8px;
+      min-width: 0;
+    }
+
+    .mode-tab {
+      min-width: 0;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 700;
+      transition: 160ms ease;
+    }
+
+    .mode-tab svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mode-tab.active {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 6px 18px rgba(23, 32, 51, 0.10);
+    }
+
+    .top-actions {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer {
+      min-width: 104px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      text-align: center;
+      font: 800 22px/1 var(--mono);
+      color: var(--blue);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .icon-btn.secondary {
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 320px;
+      gap: 0;
+      min-height: 0;
+    }
+
+    aside,
+    main {
+      min-height: 0;
+    }
+
+    .agenda {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.66);
+    }
+
+    .panel-title {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .phase-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+    }
+
+    .phase.active {
+      color: var(--ink);
+      border-color: var(--line);
+      background: var(--surface);
+      box-shadow: 0 12px 28px rgba(23, 32, 51, 0.08);
+    }
+
+    .phase-num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font: 800 16px/1 var(--mono);
+    }
+
+    .phase.active .phase-num {
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .phase h3 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .phase p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .canvas {
+      padding: 22px;
+      overflow: auto;
+    }
+
+    .stage {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 22px;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .status-left {
+      min-width: 0;
+    }
+
+    .status-kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .status-title {
+      margin: 0;
+      font-size: clamp(27px, 3vw, 46px);
+      line-height: 1.12;
+    }
+
+    .mode-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      border: 1px solid currentColor;
+    }
+
+    .mode-badge.listen {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .mode-badge.follow {
+      color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .mode-badge.practice {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .mode-badge.review {
+      color: #7459d9;
+      background: #f0ecff;
+    }
+
+    .mode-badge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.32fr) minmax(460px, 0.68fr);
+      gap: 22px;
+      min-height: 510px;
+    }
+
+    .step-board,
+    .action-board {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 10px 26px rgba(23, 32, 51, 0.06);
+      overflow: hidden;
+    }
+
+    .board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .board-head h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .mini-label {
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: #fff;
+      transition: 160ms ease;
+    }
+
+    .step.active {
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--orange), #fff 35%);
+      background: var(--orange-soft);
+      transform: translateX(4px);
+    }
+
+    .step.done {
+      color: color-mix(in srgb, var(--green), #172033 28%);
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green), #fff 50%);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: inherit;
+      background: rgba(98, 112, 134, 0.12);
+      font: 800 16px/1 var(--mono);
+    }
+
+    .step.active .step-num {
+      color: #fff;
+      background: var(--orange);
+    }
+
+    .step.done .step-num {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .step h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .step p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .action-body {
+      padding: 20px;
+      min-height: 420px;
+      display: grid;
+      align-content: stretch;
+    }
+
+    .teaching-card {
+      display: grid;
+      gap: 22px;
+      align-content: center;
+      min-height: 100%;
+    }
+
+    .big-idea {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(35px, 4.5vw, 72px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .big-idea span {
+      color: var(--blue);
+    }
+
+    .support-copy {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.55;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .demo-pill {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .demo-pill strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .demo-pill span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .terminal {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #161b2a;
+      color: #dbe6ff;
+      box-shadow: 0 18px 42px rgba(16, 27, 48, 0.23);
+      font-family: var(--mono);
+    }
+
+    .terminal-top {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      background: #0f1422;
+      color: #7f8ca5;
+      font-size: 12px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff5f57;
+    }
+
+    .dot:nth-child(2) {
+      background: #ffbd2e;
+    }
+
+    .dot:nth-child(3) {
+      background: #28c840;
+    }
+
+    .terminal-content {
+      padding: 20px;
+      font-size: clamp(17px, 1.6vw, 24px);
+      line-height: 1.7;
+    }
+
+    .prompt {
+      color: #8cb7ff;
+    }
+
+    .command {
+      color: #9ef0bd;
+      font-weight: 800;
+    }
+
+    .output {
+      color: #aebbd4;
+    }
+
+    .highlight {
+      color: #ffd187;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 5px;
+    }
+
+    .practice-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.55fr) minmax(0, 0.45fr);
+      gap: 18px;
+      min-height: 100%;
+    }
+
+    .task-box,
+    .criteria-box {
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .task-box h3,
+    .criteria-box h3 {
+      margin: 0 0 16px;
+      font-size: 24px;
+    }
+
+    .task-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .prompt-block {
+      margin-top: 24px;
+      padding: 18px;
+      border-left: 6px solid var(--green);
+      border-radius: 0 8px 8px 0;
+      background: var(--green-soft);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .field-lines {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .field-line {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .field-name {
+      color: color-mix(in srgb, var(--green), #172033 20%);
+      font-weight: 800;
+    }
+
+    .field-blank {
+      height: 28px;
+      border-bottom: 2px solid color-mix(in srgb, var(--green), #fff 30%);
+    }
+    }
+
+    .checklist {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .checkmark {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--green);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review-tile {
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .review-tile h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+
+    .review-tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .primary-btn,
+    .ghost-btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .primary-btn {
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .ghost-btn {
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .progress {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      transition: 220ms ease;
+    }
+
+    .coach {
+      padding: 24px;
+      border-left: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.74);
+      overflow: auto;
+    }
+
+    .coach-section {
+      margin-bottom: 22px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .coach-section h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    .coach-section p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .coach-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .coach-list li {
+      display: grid;
+      grid-template-columns: 9px 1fr;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .coach-list li::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .risk {
+      border-color: color-mix(in srgb, var(--red), #fff 60%);
+      background: var(--red-soft);
+    }
+
+    .risk .coach-list li::before {
+      background: var(--red);
+    }
+
+    .small-note {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1180px) {
+      .app {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      header {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .mode-tabs {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .top-actions {
+        justify-self: stretch;
+        justify-content: space-between;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .agenda,
+      .coach {
+        border: 0;
+      }
+
+      .workbench,
+      .practice-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="mark">W</div>
+        <div>
+          <h1>通用教学工作坊互动模式</h1>
+          <p>适用于培训课、上机课、共创课和方法工作坊</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="课堂模式">
+        <button class="mode-tab active" data-mode="listen" title="切换到听讲模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          听讲
+        </button>
+        <button class="mode-tab" data-mode="follow" title="切换到跟做模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>
+          跟做
+        </button>
+        <button class="mode-tab" data-mode="practice" title="切换到练习模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          练习
+        </button>
+        <button class="mode-tab" data-mode="review" title="切换到复盘模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          复盘
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="timer" id="timer">05:00</div>
+        <button class="icon-btn secondary" id="resetBtn" title="重置计时">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>
+        </button>
+        <button class="icon-btn" id="timerBtn" title="开始/暂停计时">
+          <svg id="timerIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="agenda">
+        <h2 class="panel-title">Workshop Flow</h2>
+        <div class="phase-list" id="phaseList">
+          <button class="phase active" data-phase="0">
+            <span class="phase-num">01</span>
+            <span>
+              <h3>建立共同问题</h3>
+              <p>从一个真实场景进入，不急着讲方法。</p>
+            </span>
+          </button>
+          <button class="phase" data-phase="1">
+            <span class="phase-num">02</span>
+            <span>
+              <h3>讲师示范一次</h3>
+              <p>只演示最小可成功路径。</p>
+            </span>
+          </button>
+          <button class="phase" data-phase="2">
+            <span class="phase-num">03</span>
+            <span>
+              <h3>学员跟做一轮</h3>
+              <p>步骤清晰、卡点可见、结果可验。</p>
+            </span>
+          </button>
+          <button class="phase" data-phase="3">
+            <span class="phase-num">04</span>
+            <span>
+              <h3>小组任务产出</h3>
+              <p>用模板把方法迁移到自己的工作。</p>
+            </span>
+          </button>
+          <button class="phase" data-phase="4">
+            <span class="phase-num">05</span>
+            <span>
+              <h3>复盘与下一步</h3>
+              <p>沉淀检查清单和课后动作。</p>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="canvas">
+        <section class="stage">
+          <div class="status-strip">
+            <div class="status-left">
+              <p class="status-kicker" id="moduleLabel">模块 01 / 课堂开场</p>
+              <h2 class="status-title" id="modeTitle">先让学员知道：现在只需要听懂一个判断</h2>
+            </div>
+            <div class="mode-badge listen" id="modeBadge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              听讲模式
+            </div>
+          </div>
+
+          <div class="workbench">
+            <section class="step-board">
+              <div class="board-head">
+                <h2 id="stepBoardTitle">讲解节奏</h2>
+                <span class="mini-label" id="stepCounter">1 / 4</span>
+              </div>
+              <div class="steps" id="steps"></div>
+            </section>
+
+            <section class="action-board">
+              <div class="board-head">
+                <h2 id="actionTitle">主画面</h2>
+                <span class="mini-label" id="actionLabel">Concept</span>
+              </div>
+              <div class="action-body" id="actionBody"></div>
+            </section>
+          </div>
+
+          <div class="control-row">
+            <button class="ghost-btn" id="prevStep">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              上一步
+            </button>
+            <div class="progress" aria-label="当前进度"><span id="progressBar"></span></div>
+            <button class="primary-btn" id="nextStep">
+              下一步
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="coach">
+        <h2 class="panel-title">Instructor Console</h2>
+        <section class="coach-section">
+          <h2>讲师提示</h2>
+          <p id="coachTip">先收住信息量，不展示步骤。用一个判断建立学员的注意力。</p>
+        </section>
+
+        <section class="coach-section">
+          <h2>学员验收</h2>
+          <ul class="coach-list" id="learnerChecklist"></ul>
+        </section>
+
+        <section class="coach-section risk">
+          <h2>常见卡点</h2>
+          <ul class="coach-list" id="riskList"></ul>
+        </section>
+
+        <section class="coach-section">
+          <h2>输出物</h2>
+          <p id="outputNote">本段结束时，学员应能复述一个判断，而不是记住一堆术语。</p>
+          <div class="small-note">这个 HTML 是通用模式模板，可替换为任意课程主题：AI、销售、管理、产品、运营、流程培训都能套用。</div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const modeData = {
+      listen: {
+        label: "听讲模式",
+        module: "模块 01 / 课堂开场",
+        title: "先让学员知道：现在只需要听懂一个判断",
+        badgeClass: "listen",
+        stepBoardTitle: "讲解节奏",
+        actionTitle: "主画面",
+        actionLabel: "Concept",
+        coachTip: "先收住信息量，不展示步骤。用一个判断建立学员的注意力。",
+        outputNote: "本段结束时，学员应能复述一个判断，而不是记住一堆术语。",
+        checklist: ["能说出本节课要解决的真实问题", "知道接下来不用动手，先听一个判断", "能区分旧做法和新做法"],
+        risks: ["过早进入工具细节", "第一页就放完整流程图", "讲师把背景讲成材料朗读"],
+        steps: [
+          { title: "抛出现场问题", desc: "用学员熟悉的工作场景开场。" },
+          { title: "给出核心判断", desc: "一句话说清今天的方法改变什么。" },
+          { title: "展示对比结果", desc: "只放 before / after，不展开步骤。" },
+          { title: "承诺本段产出", desc: "告诉学员等会儿会亲手做出什么。" }
+        ],
+        view: "listen"
+      },
+      follow: {
+        label: "跟我做",
+        module: "模块 02 / 讲师示范",
+        title: "把讲解切成可跟随的动作，而不是连续演示",
+        badgeClass: "follow",
+        stepBoardTitle: "跟做步骤",
+        actionTitle: "操作区",
+        actionLabel: "Live Demo",
+        coachTip: "每完成一步停 10 秒。讲师说动作，屏幕只显示当前要做的动作。",
+        outputNote: "本段结束时，学员应完成同一个最小成功路径。",
+        checklist: ["完成当前步骤而不是看完演示", "知道如果报错该看哪里", "能把自己的屏幕对齐讲师屏幕"],
+        risks: ["讲师连续操作不等待", "步骤编号和屏幕焦点不一致", "把异常处理藏在口头里"],
+        steps: [
+          { title: "准备材料", desc: "确认文件、账号或模板都在同一位置。" },
+          { title: "复制第一条指令", desc: "只复制当前指令，不提前展示后续动作。" },
+          { title: "观察执行结果", desc: "让学员对照自己的屏幕是否一致。" },
+          { title: "处理一个常见报错", desc: "给出最短修复路径。" }
+        ],
+        view: "follow"
+      },
+      practice: {
+        label: "课堂任务",
+        module: "模块 03 / 学员练习",
+        title: "把练习做成任务卡：目标、步骤、验收一次说清",
+        badgeClass: "practice",
+        stepBoardTitle: "任务步骤",
+        actionTitle: "任务卡",
+        actionLabel: "5 min",
+        coachTip: "启动计时后少讲，多巡场。只回答卡点，不替学员完成任务。",
+        outputNote: "本段结束时，学员应有一个可展示的小产出。",
+        checklist: ["知道要提交什么", "知道成功标准是什么", "知道卡住时先查哪一项"],
+        risks: ["练习没有明确时间盒", "输出物无法现场验收", "任务太开放导致学员无从下手"],
+        steps: [
+          { title: "读任务目标", desc: "学员确认自己要做出什么。" },
+          { title: "使用给定材料", desc: "避免从零构思，降低启动成本。" },
+          { title: "完成最小产出", desc: "先完成，再优化。" },
+          { title: "按标准自检", desc: "提交前用清单检查。" }
+        ],
+        view: "practice"
+      },
+      review: {
+        label: "复盘模式",
+        module: "模块 04 / 迁移复盘",
+        title: "复盘不是重复目录，而是把方法带回工作现场",
+        badgeClass: "review",
+        stepBoardTitle: "复盘路径",
+        actionTitle: "复盘画布",
+        actionLabel: "Review",
+        coachTip: "让学员先说自己的迁移场景，再补方法。复盘页不再讲新知识。",
+        outputNote: "本段结束时，学员应带走一个下一步动作。",
+        checklist: ["能说出自己用在哪个工作场景", "能列出下一次实践的第一步", "能知道哪里需要人工确认"],
+        risks: ["复盘变成重新讲课", "只有感受没有动作", "没有留下可追踪的课后任务"],
+        steps: [
+          { title: "回看产出", desc: "展示练习中做出来的东西。" },
+          { title: "提炼方法", desc: "从动作中提炼 2-3 条原则。" },
+          { title: "迁移到岗位", desc: "让学员填自己的应用场景。" },
+          { title: "确定下一步", desc: "写下课后 24 小时内要做的动作。" }
+        ],
+        view: "review"
+      }
+    };
+
+    const state = {
+      mode: "listen",
+      step: 0,
+      seconds: 300,
+      timerRunning: false,
+      timerId: null
+    };
+
+    const modeTabs = document.querySelectorAll(".mode-tab");
+    const stepsEl = document.getElementById("steps");
+    const actionBody = document.getElementById("actionBody");
+    const progressBar = document.getElementById("progressBar");
+    const timerEl = document.getElementById("timer");
+    const timerIcon = document.getElementById("timerIcon");
+
+    function iconFor(mode) {
+      const icons = {
+        listen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+        follow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>',
+        practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        review: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>'
+      };
+      return icons[mode];
+    }
+
+    function renderActionView(data) {
+      if (data.view === "listen") {
+        return `
+          <div class="teaching-card">
+            <h3 class="big-idea">教学页先回答 <span>为什么要学</span>，再进入怎么做。</h3>
+            <p class="support-copy">听讲模式只保留一个判断、一个例子、一个即将产出的承诺。复杂流程和操作截图都放到下一种模式。</p>
+            <div class="demo-grid">
+              <div class="demo-pill"><strong>一句判断</strong><span>今天学的是能带回工作现场的方法。</span></div>
+              <div class="demo-pill"><strong>一个例子</strong><span>用真实场景，而不是抽象术语。</span></div>
+              <div class="demo-pill"><strong>一个承诺</strong><span>本段结束会有可验收的小产出。</span></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (data.view === "follow") {
+        return `
+          <div class="terminal">
+            <div class="terminal-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span>workshop-demo / current-step</span>
+            </div>
+            <div class="terminal-content">
+              <div><span class="prompt">讲师：</span>现在只做第 <span class="highlight">${state.step + 1}</span> 步。</div>
+              <div><span class="prompt">动作：</span><span class="command">${data.steps[state.step].title}</span></div>
+              <div class="output">说明：${data.steps[state.step].desc}</div>
+              <br>
+              <div><span class="prompt">停顿：</span>完成后看讲师屏幕，结果一致再点下一步。</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (data.view === "practice") {
+        return `
+          <div class="practice-card">
+            <div class="task-box">
+              <h3>任务目标</h3>
+              <p>用今天的方法，把你自己的一个工作场景改造成“可执行、可检查、可复用”的小任务。</p>
+              <div class="prompt-block">
+                <strong>参考提示</strong>
+                <div class="field-lines">
+                  <div class="field-line"><span class="field-name">工作场景</span><span class="field-blank"></span></div>
+                  <div class="field-line"><span class="field-name">希望完成</span><span class="field-blank"></span></div>
+                  <div class="field-line"><span class="field-name">可用材料</span><span class="field-blank"></span></div>
+                  <div class="field-line"><span class="field-name">成功标准</span><span class="field-blank"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="criteria-box">
+              <h3>成功标准</h3>
+              <ul class="checklist">
+                <li><span class="checkmark">✓</span><span>有明确输入材料</span></li>
+                <li><span class="checkmark">✓</span><span>步骤不超过 4 步</span></li>
+                <li><span class="checkmark">✓</span><span>产出能现场展示</span></li>
+                <li><span class="checkmark">✓</span><span>知道哪里需要人工确认</span></li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="review-grid">
+          <div class="review-tile"><h3>我学会了什么</h3><p>用一句话复述今天的方法，不超过 30 秒。</p></div>
+          <div class="review-tile"><h3>我做出了什么</h3><p>展示课堂任务产出，而不是只说感受。</p></div>
+          <div class="review-tile"><h3>我会用在哪里</h3><p>填写自己的真实岗位场景，避免停在课程里。</p></div>
+          <div class="review-tile"><h3>下一步是什么</h3><p>写下 24 小时内可执行的第一步。</p></div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const data = modeData[state.mode];
+      const maxStep = data.steps.length - 1;
+      state.step = Math.max(0, Math.min(state.step, maxStep));
+
+      document.getElementById("moduleLabel").textContent = data.module;
+      document.getElementById("modeTitle").textContent = data.title;
+      document.getElementById("stepBoardTitle").textContent = data.stepBoardTitle;
+      document.getElementById("actionTitle").textContent = data.actionTitle;
+      document.getElementById("actionLabel").textContent = data.actionLabel;
+      document.getElementById("coachTip").textContent = data.coachTip;
+      document.getElementById("outputNote").textContent = data.outputNote;
+      document.getElementById("stepCounter").textContent = `${state.step + 1} / ${data.steps.length}`;
+
+      const badge = document.getElementById("modeBadge");
+      badge.className = `mode-badge ${data.badgeClass}`;
+      badge.innerHTML = `${iconFor(state.mode)}${data.label}`;
+
+      modeTabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.mode === state.mode));
+
+      stepsEl.innerHTML = data.steps.map((step, index) => `
+        <div class="step ${index < state.step ? "done" : ""} ${index === state.step ? "active" : ""}">
+          <span class="step-num">${index + 1}</span>
+          <span>
+            <h3>${step.title}</h3>
+            <p>${step.desc}</p>
+          </span>
+        </div>
+      `).join("");
+
+      actionBody.innerHTML = renderActionView(data);
+
+      document.getElementById("learnerChecklist").innerHTML = data.checklist.map((item) => `<li>${item}</li>`).join("");
+      document.getElementById("riskList").innerHTML = data.risks.map((item) => `<li>${item}</li>`).join("");
+
+      progressBar.style.width = `${((state.step + 1) / data.steps.length) * 100}%`;
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      state.step = 0;
+      if (mode === "practice") {
+        state.seconds = 300;
+        renderTimer();
+      }
+      render();
+    }
+
+    function renderTimer() {
+      const min = String(Math.floor(state.seconds / 60)).padStart(2, "0");
+      const sec = String(state.seconds % 60).padStart(2, "0");
+      timerEl.textContent = `${min}:${sec}`;
+      timerEl.style.color = state.seconds <= 60 ? "var(--red)" : "var(--blue)";
+    }
+
+    function setTimerIcon() {
+      timerIcon.innerHTML = state.timerRunning
+        ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+    }
+
+    function toggleTimer() {
+      state.timerRunning = !state.timerRunning;
+      setTimerIcon();
+
+      if (state.timerRunning) {
+        state.timerId = window.setInterval(() => {
+          state.seconds = Math.max(0, state.seconds - 1);
+          renderTimer();
+          if (state.seconds === 0) {
+            state.timerRunning = false;
+            window.clearInterval(state.timerId);
+            setTimerIcon();
+          }
+        }, 1000);
+      } else {
+        window.clearInterval(state.timerId);
+      }
+    }
+
+    modeTabs.forEach((tab) => {
+      tab.addEventListener("click", () => setMode(tab.dataset.mode));
+    });
+
+    document.getElementById("prevStep").addEventListener("click", () => {
+      state.step -= 1;
+      render();
+    });
+
+    document.getElementById("nextStep").addEventListener("click", () => {
+      const maxStep = modeData[state.mode].steps.length - 1;
+      state.step = state.step >= maxStep ? 0 : state.step + 1;
+      render();
+    });
+
+    document.getElementById("timerBtn").addEventListener("click", toggleTimer);
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.seconds = 300;
+      renderTimer();
+      if (state.timerRunning) {
+        state.timerRunning = false;
+        window.clearInterval(state.timerId);
+        setTimerIcon();
+      }
+    });
+
+    document.getElementById("phaseList").addEventListener("click", (event) => {
+      const phase = event.target.closest(".phase");
+      if (!phase) return;
+      document.querySelectorAll(".phase").forEach((item) => item.classList.remove("active"));
+      phase.classList.add("active");
+      const phaseIndex = Number(phase.dataset.phase);
+      const modeOrder = ["listen", "listen", "follow", "practice", "review"];
+      setMode(modeOrder[phaseIndex]);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") document.getElementById("nextStep").click();
+      if (event.key === "ArrowLeft") document.getElementById("prevStep").click();
+      if (event.key === "1") setMode("listen");
+      if (event.key === "2") setMode("follow");
+      if (event.key === "3") setMode("practice");
+      if (event.key === "4") setMode("review");
+    });
+
+    renderTimer();
+    render();
+  </script>
+</body>
+</html>

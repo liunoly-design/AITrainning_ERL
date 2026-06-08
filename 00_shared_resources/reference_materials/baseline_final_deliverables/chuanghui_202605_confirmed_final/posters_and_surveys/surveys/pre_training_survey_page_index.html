@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 赋能医疗器械企业课前调研</title>
+  <style>
+    :root {
+      --infy-blue: #0074ff;
+      --infy-cyan: #00c7e8;
+      --infy-light-blue: #bbd7ff;
+      --infy-gray: #e0e0e2;
+      --jege-blue: #1976d2;
+      --jege-orange: #f57c00;
+      --ink: #102033;
+      --muted: #5b6b7f;
+      --line: #d9e3f0;
+      --paper: #ffffff;
+      --soft: #f6f9fe;
+      --success: #0b8f69;
+      --danger: #b42318;
+      --radius: 8px;
+      --shadow: 0 14px 40px rgba(0, 55, 125, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: "Source Han Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    a {
+      color: var(--infy-blue);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 75, 170, 0.94);
+      color: #fff;
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      min-height: 72px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .infy-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 5px;
+      padding: 6px;
+      background: #fff;
+      flex: 0 0 auto;
+    }
+
+    .infy-mark span:nth-child(1) {
+      background: var(--infy-blue);
+      clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+    }
+
+    .infy-mark span:nth-child(2) {
+      background: var(--infy-blue);
+      border-radius: 50%;
+    }
+
+    .infy-mark span:nth-child(3) {
+      background: var(--infy-blue);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    .infy-mark span:nth-child(4) {
+      background: var(--infy-blue);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .course-title {
+      min-width: 0;
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(18px, 2vw, 24px);
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      cursor: pointer;
+      color: var(--ink);
+      background: #fff;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--jege-orange);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.18);
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .hero {
+      background: var(--infy-blue);
+      color: #fff;
+      border-bottom: 8px solid var(--infy-cyan);
+    }
+
+    .hero-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.06;
+      letter-spacing: 0;
+      max-width: 880px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 18px;
+    }
+
+    .hero-meta {
+      display: grid;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .hero-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding-bottom: 8px;
+    }
+
+    .hero-meta div:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .hero-meta strong {
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .hero-meta span {
+      color: rgba(255, 255, 255, 0.84);
+      text-align: right;
+    }
+
+    .notice {
+      background: #fff8ec;
+      border-bottom: 1px solid #ffd9a8;
+    }
+
+    .notice-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 18px 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      color: #5a3a08;
+    }
+
+    .notice-mark {
+      width: 12px;
+      height: 48px;
+      background: var(--jege-orange);
+      border-radius: 6px;
+    }
+
+    .layout {
+      width: min(1160px, calc(100% - 32px));
+      margin: 32px auto 72px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .side {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .progress-box,
+    .nav-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e9f1fb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--infy-blue);
+      transition: width 0.2s ease;
+    }
+
+    .nav-box h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .nav-box a {
+      display: block;
+      padding: 8px 0;
+      color: var(--ink);
+      text-decoration: none;
+      border-top: 1px solid #edf2f8;
+      font-size: 14px;
+    }
+
+    .nav-box a:hover {
+      color: var(--infy-blue);
+    }
+
+    form {
+      display: grid;
+      gap: 24px;
+    }
+
+    section {
+      scroll-margin-top: 110px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-head {
+      padding: 22px 24px;
+      border-left: 8px solid var(--infy-blue);
+      background: linear-gradient(90deg, #f7fbff 0%, #ffffff 100%);
+    }
+
+    .section-kicker {
+      color: var(--infy-blue);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 4px 0 0;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .fields {
+      padding: 22px 24px 26px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 10px;
+      border: 0;
+      margin: 0;
+      padding: 0 0 20px;
+      border-bottom: 1px solid #edf2f8;
+    }
+
+    .field:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    label,
+    legend {
+      font-weight: 800;
+      color: var(--ink);
+      padding: 0;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid #c9d7e8;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--infy-blue);
+      box-shadow: 0 0 0 4px rgba(0, 116, 255, 0.14);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .option {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #d5e1ef;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      background: #fbfdff;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      border-color: var(--infy-blue);
+      background: #f4f9ff;
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--infy-blue);
+      flex: 0 0 auto;
+    }
+
+    .other-row {
+      display: grid;
+      grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .form-footer {
+      display: grid;
+      gap: 16px;
+      background: #061a38;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      color: rgba(255, 255, 255, 0.76);
+      margin: 0;
+    }
+
+    .status {
+      min-height: 24px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .status.error {
+      color: var(--danger);
+    }
+
+    .joint-brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 14px;
+    }
+
+    .brand-chip {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 920px) {
+      .topbar-inner {
+        grid-template-columns: 1fr;
+        padding: 12px 0;
+        gap: 10px;
+      }
+
+      .course-title {
+        text-align: left;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .hero-inner,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+        order: -1;
+      }
+
+      .nav-box {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner,
+      .hero-inner,
+      .notice-inner,
+      .layout {
+        width: min(100% - 20px, 1160px);
+      }
+
+      .brand-subtitle {
+        white-space: normal;
+      }
+
+      .hero-inner {
+        padding: 28px 0 30px;
+      }
+
+      .hero-meta div {
+        display: grid;
+        gap: 4px;
+      }
+
+      .hero-meta span {
+        text-align: left;
+      }
+
+      .section-head,
+      .fields,
+      .form-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .other-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-actions,
+      .top-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .topbar,
+      .side,
+      .footer-actions,
+      .status {
+        display: none;
+      }
+
+      .hero {
+        background: #fff;
+        color: #000;
+        border-bottom: 2px solid #000;
+      }
+
+      .hero p,
+      .hero-meta span,
+      .hero-meta strong {
+        color: #000;
+      }
+
+      .hero-meta {
+        border-color: #aaa;
+        background: #fff;
+      }
+
+      .layout,
+      .hero-inner,
+      .notice-inner {
+        width: 100%;
+        margin: 0;
+      }
+
+      section,
+      .form-footer {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <style id="creamed-client-logo-style">
+    .creamed-client-logo {
+      position: fixed;
+      top: clamp(14px, 2.4vw, 30px);
+      right: clamp(16px, 3vw, 42px);
+      z-index: 9999;
+      width: clamp(104px, 11vw, 158px);
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .creamed-client-logo { width: 98px; top: 12px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+<img class="creamed-client-logo" src="brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup" aria-label="无境创新 联合 杰哥 AI 实验室">
+        <div class="infy-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">无境创新</div>
+          <div class="brand-subtitle">联合 杰哥 AI 实验室</div>
+        </div>
+      </div>
+      <div class="course-title">AI 赋能医疗器械企业课前调研</div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" type="button" data-action="save">保存草稿</button>
+        <button class="btn btn-primary" type="button" data-action="export">导出 JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>课前调研问卷</h1>
+          <p>用于了解参训学员 AI 基础、业务场景、工具环境和课程期待。请尽量填写可脱敏信息，不填写客户名称、合同、价格、个人隐私等敏感内容。</p>
+        </div>
+        <div class="hero-meta" aria-label="问卷信息">
+          <div><strong>适用课程</strong><span>AI 赋能医疗器械企业</span></div>
+          <div><strong>填写时间</strong><span>10-15 分钟</span></div>
+          <div><strong>适用对象</strong><span>总经理、部门负责人、业务骨干</span></div>
+          <div><strong>数据说明</strong><span>本地填写，本地导出</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <div class="notice-inner">
+        <div class="notice-mark" aria-hidden="true"></div>
+        <div>
+          <strong>填写提醒：</strong>
+          本页面不会把数据上传到服务器。填写过程中会自动保存在当前浏览器中；完成后请点击“导出 JSON”，将文件发给课程组织方。
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="side">
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>填写进度</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <nav class="nav-box" aria-label="问卷章节">
+          <h2>问卷章节</h2>
+          <a href="#basic">A. 基本信息</a>
+          <a href="#ai-base">B. AI 认知与使用基础</a>
+          <a href="#business">C. 医疗器械业务场景</a>
+          <a href="#environment">D. 工具与环境准备</a>
+          <a href="#expectation">E. 课程期待</a>
+          <a href="#open">F. 开放问题</a>
+        </nav>
+      </aside>
+
+      <form id="surveyForm">
+        <section id="basic">
+          <div class="section-head">
+            <div class="section-kicker">Section A</div>
+            <h2>基本信息</h2>
+            <p class="section-desc">帮助讲师了解学员角色和决策参与度。</p>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="name">姓名</label>
+              <input id="name" name="姓名" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="company">公司</label>
+              <input id="company" name="公司" type="text" autocomplete="organization" required>
+            </div>
+            <fieldset class="field">
+              <legend>岗位/部门</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="岗位/部门" value="总经理">总经理</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="副总经理">副总经理</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="质量">质量</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="采购">采购</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="销售">销售</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="产品">产品</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="物流">物流</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="财务">财务</label>
+                <label class="option"><input type="radio" name="岗位/部门" value="运营">运营</label>
+              </div>
+              <div class="other-row">
+                <span class="hint">其他岗位/部门</span>
+                <input name="岗位/部门-其他" type="text" placeholder="请填写">
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="responsibility">当前主要工作职责</label>
+              <textarea id="responsibility" name="当前主要工作职责" placeholder="请用 3-5 句话描述你的主要工作"></textarea>
+            </div>
+            <fieldset class="field">
+              <legend>是否参与 AI 工具或数字化项目决策</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="是否参与 AI 工具或数字化项目决策" value="是">是</label>
+                <label class="option"><input type="radio" name="是否参与 AI 工具或数字化项目决策" value="否">否</label>
+                <label class="option"><input type="radio" name="是否参与 AI 工具或数字化项目决策" value="部分参与">部分参与</label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section id="ai-base">
+          <div class="section-head">
+            <div class="section-kicker">Section B</div>
+            <h2>AI 认知与使用基础</h2>
+            <p class="section-desc">帮助课程判断从哪里讲起，以及哪些工具需要现场演示。</p>
+          </div>
+          <div class="fields">
+            <fieldset class="field">
+              <legend>你对 AI 的整体了解程度</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="AI 整体了解程度" value="完全不了解">完全不了解</label>
+                <label class="option"><input type="radio" name="AI 整体了解程度" value="听说过但很少用">听说过但很少用</label>
+                <label class="option"><input type="radio" name="AI 整体了解程度" value="偶尔使用">偶尔使用</label>
+                <label class="option"><input type="radio" name="AI 整体了解程度" value="经常使用">经常使用</label>
+                <label class="option"><input type="radio" name="AI 整体了解程度" value="正在推动团队使用">正在推动团队使用</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>你现在使用过哪些 AI 工具</legend>
+              <div class="options">
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="ChatGPT">ChatGPT</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="Claude">Claude</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="Gemini">Gemini</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="通义">通义</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="文心">文心</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="豆包">豆包</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="Kimi">Kimi</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="DeepSeek">DeepSeek</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="Copilot">Copilot</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="Cursor">Cursor</label>
+                <label class="option"><input type="checkbox" name="使用过的 AI 工具" value="没有用过">没有用过</label>
+              </div>
+              <div class="other-row">
+                <span class="hint">其他工具</span>
+                <input name="使用过的 AI 工具-其他" type="text" placeholder="请填写">
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>你主要用 AI 做什么</legend>
+              <div class="options">
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="写作">写作</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="总结">总结</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="翻译">翻译</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="搜索资料">搜索资料</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="做 PPT">做 PPT</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="写代码">写代码</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="数据分析">数据分析</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="客户沟通">客户沟通</label>
+                <label class="option"><input type="checkbox" name="AI 主要用途" value="流程优化">流程优化</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="ai-value">你认为 AI 当前对企业最有价值的地方是什么</label>
+              <textarea id="ai-value" name="AI 当前对企业最有价值的地方"></textarea>
+            </div>
+            <div class="field">
+              <label for="ai-risk">你认为 AI 当前最大的风险或限制是什么</label>
+              <textarea id="ai-risk" name="AI 当前最大的风险或限制"></textarea>
+            </div>
+            <fieldset class="field">
+              <legend>你更接近哪种看法</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="AI 看法" value="AI 做不了什么">AI 做不了什么</label>
+                <label class="option"><input type="radio" name="AI 看法" value="AI 可提升个人效率">AI 可提升个人效率</label>
+                <label class="option"><input type="radio" name="AI 看法" value="AI 可改造部分业务流程">AI 可改造部分业务流程</label>
+                <label class="option"><input type="radio" name="AI 看法" value="AI 会深刻改变组织竞争力">AI 会深刻改变组织竞争力</label>
+                <label class="option"><input type="radio" name="AI 看法" value="不确定">不确定</label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section id="business">
+          <div class="section-head">
+            <div class="section-kicker">Section C</div>
+            <h2>医疗器械业务场景</h2>
+            <p class="section-desc">请从自己的岗位出发，选择最希望用 AI 改善的工作。</p>
+          </div>
+          <div class="fields">
+            <fieldset class="field">
+              <legend>你所在部门最适合 AI 介入的工作</legend>
+              <div class="options">
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="质量体系">质量体系</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="合规审查">合规审查</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="采购与供应商">采购与供应商</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="销售拜访">销售拜访</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="产品资料">产品资料</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="招投标">招投标</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="客户服务">客户服务</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="物流调度">物流调度</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="库存周转">库存周转</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="财务分析">财务分析</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="运营管理">运营管理</label>
+                <label class="option"><input type="checkbox" name="适合 AI 介入的工作" value="培训与知识库">培训与知识库</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="specific-problem">你最想解决的 1 个具体工作问题</label>
+              <textarea id="specific-problem" name="最想解决的具体工作问题" placeholder="例如：把客户拜访记录整理成下一步行动计划"></textarea>
+            </div>
+            <div class="field">
+              <label for="problem-reason">这个问题现在为什么难解决</label>
+              <textarea id="problem-reason" name="问题难解决的原因" placeholder="例如：资料分散、流程复杂、人员经验不一致"></textarea>
+            </div>
+            <div class="field">
+              <label for="ideal-output">如果 AI 能帮忙，理想输出是什么</label>
+              <textarea id="ideal-output" name="AI 理想输出" placeholder="例如：报告、清单、PPT、流程图、分析结论、话术、代码、表格"></textarea>
+            </div>
+            <fieldset class="field">
+              <legend>这个场景是否可以带到课堂做脱敏练习</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="是否可带到课堂脱敏练习" value="可以">可以</label>
+                <label class="option"><input type="radio" name="是否可带到课堂脱敏练习" value="不可以">不可以</label>
+                <label class="option"><input type="radio" name="是否可带到课堂脱敏练习" value="需要再确认">需要再确认</label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section id="environment">
+          <div class="section-head">
+            <div class="section-kicker">Section D</div>
+            <h2>工具与环境准备</h2>
+            <p class="section-desc">这部分会影响现场实操和讲师兜底方案。</p>
+          </div>
+          <div class="fields">
+            <fieldset class="field">
+              <legend>你现场是否会携带电脑</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="是否携带电脑" value="是">是</label>
+                <label class="option"><input type="radio" name="是否携带电脑" value="否">否</label>
+                <label class="option"><input type="radio" name="是否携带电脑" value="不确定">不确定</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>你是否能访问常见 AI 网站或企业 AI 工具</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="是否能访问 AI 工具" value="能">能</label>
+                <label class="option"><input type="radio" name="是否能访问 AI 工具" value="不能">不能</label>
+                <label class="option"><input type="radio" name="是否能访问 AI 工具" value="不确定">不确定</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>你是否已有可用 AI 账号</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="是否已有可用 AI 账号" value="有">有</label>
+                <label class="option"><input type="radio" name="是否已有可用 AI 账号" value="没有">没有</label>
+                <label class="option"><input type="radio" name="是否已有可用 AI 账号" value="不确定">不确定</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>你是否愿意现场体验龙虾（Openclaw）/一体机相关能力</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="是否愿意体验龙虾一体机" value="愿意">愿意</label>
+                <label class="option"><input type="radio" name="是否愿意体验龙虾一体机" value="暂不确定">暂不确定</label>
+                <label class="option"><input type="radio" name="是否愿意体验龙虾一体机" value="不愿意">不愿意</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>你是否能接受使用脱敏案例进行实操</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="是否接受脱敏案例实操" value="能">能</label>
+                <label class="option"><input type="radio" name="是否接受脱敏案例实操" value="不能">不能</label>
+                <label class="option"><input type="radio" name="是否接受脱敏案例实操" value="需要确认">需要确认</label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section id="expectation">
+          <div class="section-head">
+            <div class="section-kicker">Section E</div>
+            <h2>课程期待</h2>
+            <p class="section-desc">帮助讲师调整讲解和动手比例。</p>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="course-expectation">你最希望本次课程解决什么问题</label>
+              <textarea id="course-expectation" name="最希望课程解决的问题"></textarea>
+            </div>
+            <fieldset class="field">
+              <legend>你希望课程中讲解更多还是动手更多</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="讲解与动手偏好" value="讲解为主">讲解为主</label>
+                <label class="option"><input type="radio" name="讲解与动手偏好" value="讲解与动手各半">讲解与动手各半</label>
+                <label class="option"><input type="radio" name="讲解与动手偏好" value="动手为主">动手为主</label>
+                <label class="option"><input type="radio" name="讲解与动手偏好" value="不确定">不确定</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>你希望带走什么成果</legend>
+              <div class="options">
+                <label class="option"><input type="checkbox" name="希望带走的成果" value="AI 认知框架">AI 认知框架</label>
+                <label class="option"><input type="checkbox" name="希望带走的成果" value="工具清单">工具清单</label>
+                <label class="option"><input type="checkbox" name="希望带走的成果" value="提示词模板">提示词模板</label>
+                <label class="option"><input type="checkbox" name="希望带走的成果" value="自己的 Skill">自己的 Skill</label>
+                <label class="option"><input type="checkbox" name="希望带走的成果" value="业务案例方案">业务案例方案</label>
+                <label class="option"><input type="checkbox" name="希望带走的成果" value="PPT 或报告产出">PPT 或报告产出</label>
+                <label class="option"><input type="checkbox" name="希望带走的成果" value="团队推动建议">团队推动建议</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>课程结束后，你愿意继续尝试哪些事情</legend>
+              <div class="options">
+                <label class="option"><input type="checkbox" name="课后愿意继续尝试" value="个人持续使用 AI">个人持续使用 AI</label>
+                <label class="option"><input type="checkbox" name="课后愿意继续尝试" value="推动部门试点">推动部门试点</label>
+                <label class="option"><input type="checkbox" name="课后愿意继续尝试" value="购买或试用一体机">购买或试用一体机</label>
+                <label class="option"><input type="checkbox" name="课后愿意继续尝试" value="参加后续咨询">参加后续咨询</label>
+                <label class="option"><input type="checkbox" name="课后愿意继续尝试" value="向医生或同行推荐">向医生或同行推荐</label>
+                <label class="option"><input type="checkbox" name="课后愿意继续尝试" value="暂不确定">暂不确定</label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section id="open">
+          <div class="section-head">
+            <div class="section-kicker">Section F</div>
+            <h2>开放问题</h2>
+            <p class="section-desc">这些回答会直接影响案例包和现场讲解重点。</p>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="urgent-scene">有没有你认为医疗器械企业最应该尽快尝试 AI 的场景</label>
+              <textarea id="urgent-scene" name="最应该尽快尝试 AI 的场景"></textarea>
+            </div>
+            <div class="field">
+              <label for="misuse-risk">有没有你最担心 AI 在企业里被误用的地方</label>
+              <textarea id="misuse-risk" name="最担心 AI 被误用的地方"></textarea>
+            </div>
+            <div class="field">
+              <label for="other-context">有没有希望讲师提前了解的业务背景、限制或期待</label>
+              <textarea id="other-context" name="希望讲师提前了解的内容"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-footer">
+          <div class="joint-brand">
+            <span class="brand-chip">无境创新</span>
+            <span class="brand-chip">杰哥 AI 实验室</span>
+            <span class="brand-chip">龙虾（Openclaw）</span>
+          </div>
+          <p class="footer-note">完成后请点击“导出 JSON”。如需留档，也可以点击“打印/保存 PDF”。</p>
+          <div class="footer-actions">
+            <button class="btn btn-primary" type="button" data-action="export">导出 JSON</button>
+            <button class="btn" type="button" data-action="print">打印/保存 PDF</button>
+            <button class="btn" type="button" data-action="save">保存草稿</button>
+            <button class="btn" type="button" data-action="clear">清空重填</button>
+          </div>
+          <div class="status" id="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("surveyForm");
+    const statusEl = document.getElementById("status");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const storageKey = "infynova-pre-training-survey-v1";
+
+    function collectData() {
+      const data = {
+        meta: {
+          title: "AI 赋能医疗器械企业课前调研",
+          brand: "无境创新 联合 杰哥 AI 实验室",
+          product: "龙虾（Openclaw）",
+          exportedAt: new Date().toISOString()
+        },
+        answers: {}
+      };
+
+      const elements = Array.from(form.elements).filter((el) => el.name);
+      for (const el of elements) {
+        if (el.type === "checkbox") {
+          if (!data.answers[el.name]) data.answers[el.name] = [];
+          if (el.checked) data.answers[el.name].push(el.value);
+          continue;
+        }
+
+        if (el.type === "radio") {
+          if (el.checked) data.answers[el.name] = el.value;
+          else if (!(el.name in data.answers)) data.answers[el.name] = "";
+          continue;
+        }
+
+        data.answers[el.name] = el.value.trim();
+      }
+
+      return data;
+    }
+
+    function restoreData() {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+
+      try {
+        const saved = JSON.parse(raw);
+        const answers = saved.answers || {};
+        const elements = Array.from(form.elements).filter((el) => el.name);
+
+        for (const el of elements) {
+          const value = answers[el.name];
+          if (el.type === "checkbox") {
+            el.checked = Array.isArray(value) && value.includes(el.value);
+          } else if (el.type === "radio") {
+            el.checked = value === el.value;
+          } else if (typeof value === "string") {
+            el.value = value;
+          }
+        }
+      } catch (error) {
+        console.warn("Failed to restore survey draft", error);
+      }
+    }
+
+    function saveDraft(showMessage = true) {
+      localStorage.setItem(storageKey, JSON.stringify(collectData(), null, 2));
+      updateProgress();
+      if (showMessage) setStatus("草稿已保存在当前浏览器。");
+    }
+
+    function exportJson() {
+      const data = collectData();
+      const name = data.answers["姓名"] || "learner";
+      const company = data.answers["公司"] || "company";
+      const safeName = `${company}_${name}_pre_training_survey`
+        .replace(/[\\/:*?"<>|\\s]+/g, "_")
+        .replace(/_+/g, "_");
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${safeName}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      saveDraft(false);
+      setStatus("JSON 已导出。");
+    }
+
+    function clearForm() {
+      const confirmed = window.confirm("确定要清空当前填写内容吗？");
+      if (!confirmed) return;
+      form.reset();
+      localStorage.removeItem(storageKey);
+      updateProgress();
+      setStatus("已清空，可以重新填写。");
+    }
+
+    function setStatus(message, isError = false) {
+      statusEl.textContent = message;
+      statusEl.classList.toggle("error", isError);
+      if (message) {
+        window.clearTimeout(setStatus.timer);
+        setStatus.timer = window.setTimeout(() => {
+          statusEl.textContent = "";
+          statusEl.classList.remove("error");
+        }, 3600);
+      }
+    }
+
+    function updateProgress() {
+      const requiredGroups = [
+        ["姓名"],
+        ["公司"],
+        ["岗位/部门", "岗位/部门-其他"],
+        ["当前主要工作职责"],
+        ["是否参与 AI 工具或数字化项目决策"],
+        ["AI 整体了解程度"],
+        ["使用过的 AI 工具", "使用过的 AI 工具-其他"],
+        ["AI 主要用途"],
+        ["AI 当前对企业最有价值的地方"],
+        ["AI 当前最大的风险或限制"],
+        ["AI 看法"],
+        ["适合 AI 介入的工作"],
+        ["最想解决的具体工作问题"],
+        ["问题难解决的原因"],
+        ["AI 理想输出"],
+        ["是否可带到课堂脱敏练习"],
+        ["是否携带电脑"],
+        ["是否能访问 AI 工具"],
+        ["是否已有可用 AI 账号"],
+        ["是否愿意体验龙虾一体机"],
+        ["是否接受脱敏案例实操"],
+        ["最希望课程解决的问题"],
+        ["讲解与动手偏好"],
+        ["希望带走的成果"],
+        ["课后愿意继续尝试"],
+        ["最应该尽快尝试 AI 的场景"],
+        ["最担心 AI 被误用的地方"],
+        ["希望讲师提前了解的内容"]
+      ];
+
+      const data = collectData().answers;
+      const done = requiredGroups.filter((group) => {
+        return group.some((name) => {
+          const value = data[name];
+          if (Array.isArray(value)) return value.length > 0;
+          return typeof value === "string" && value.trim().length > 0;
+        });
+      }).length;
+
+      const percent = Math.round((done / requiredGroups.length) * 100);
+      progressText.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+    }
+
+    document.addEventListener("click", (event) => {
+      const action = event.target && event.target.dataset ? event.target.dataset.action : "";
+      if (!action) return;
+
+      if (action === "save") saveDraft();
+      if (action === "export") exportJson();
+      if (action === "print") window.print();
+      if (action === "clear") clearForm();
+    });
+
+    form.addEventListener("input", () => {
+      saveDraft(false);
+    });
+
+    form.addEventListener("change", () => {
+      saveDraft(false);
+    });
+
+    restoreData();
+    updateProgress();
+  </script>
+</body>
+</html>

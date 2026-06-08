@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 特区课程手机宣传图</title>
+  <style>
+    :root {
+      --blue: #0074ff;
+      --cyan: #00c7e8;
+      --light-blue: #bbd7ff;
+      --deep: #102033;
+      --muted: #607187;
+      --paper: #ffffff;
+      --soft: #f5f9ff;
+      --orange: #f57c00;
+      --line: #d8e4f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 1080px;
+      height: 1920px;
+      background: var(--soft);
+      font-family: "Source Han Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--deep);
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(0,116,255,0.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(0,116,255,0.05) 1px, transparent 1px),
+        #f7fbff;
+      background-size: 72px 72px;
+      padding: 44px 56px;
+    }
+
+    .hero {
+      height: 610px;
+      background: var(--blue);
+      color: #fff;
+      padding: 38px 48px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      border-bottom: 12px solid var(--cyan);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mark {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 5px;
+      padding: 6px;
+      background: #fff;
+    }
+
+    .mark span { background: var(--blue); }
+    .mark span:nth-child(1) { clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%); }
+    .mark span:nth-child(2) { border-radius: 50%; }
+    .mark span:nth-child(3) { clip-path: polygon(0 0, 100% 0, 0 100%); }
+
+    .brand-title { font-size: 26px; font-weight: 900; line-height: 1.1; }
+    .brand-sub { margin-top: 5px; color: rgba(255,255,255,0.76); font-size: 16px; }
+
+    .chip {
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.12);
+      font-size: 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .title-block {
+      align-self: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #eaf6ff;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 46px;
+      height: 5px;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 88px;
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 950;
+    }
+
+    .subtitle {
+      margin-top: 20px;
+      font-size: 31px;
+      line-height: 1.32;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .meta div {
+      min-height: 84px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.11);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .main {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .promise {
+      background: #061a38;
+      color: #fff;
+      padding: 24px 30px;
+      border-left: 8px solid var(--cyan);
+      font-size: 30px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .promise span {
+      color: #bdefff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 172px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 18px 18px;
+      box-shadow: 0 16px 34px rgba(0,60,140,0.08);
+    }
+
+    .card-num {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--blue);
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.15;
+      color: var(--deep);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+
+    .schedule {
+      display: grid;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 22px 26px;
+      box-shadow: 0 16px 34px rgba(0,60,140,0.08);
+    }
+
+    .schedule h2 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 18px;
+      align-items: stretch;
+      border-top: 1px solid #e7eef8;
+      padding-top: 11px;
+    }
+
+    .row strong {
+      display: block;
+      color: var(--blue);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .row span {
+      display: block;
+      color: var(--deep);
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 750;
+    }
+
+    .outputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .output {
+      min-height: 72px;
+      background: #f9fcff;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      font-size: 22px;
+      font-weight: 850;
+    }
+
+    .output::before {
+      content: "";
+      width: 12px;
+      height: 36px;
+      background: var(--cyan);
+      flex: 0 0 auto;
+    }
+
+    .footer {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 38px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      color: #fff;
+      background: #061a38;
+      padding: 22px 28px;
+    }
+
+    .footer strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .footer span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255,255,255,0.72);
+      font-size: 18px;
+    }
+
+    .qr {
+      width: 110px;
+      height: 110px;
+      border: 2px solid rgba(255,255,255,0.58);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.25;
+      color: rgba(255,255,255,0.74);
+    }
+  </style>
+
+  <style id="creamed-client-logo-style">
+    .creamed-client-logo {
+      position: fixed;
+      top: clamp(14px, 2.4vw, 30px);
+      right: clamp(16px, 3vw, 42px);
+      z-index: 9999;
+      width: clamp(104px, 11vw, 158px);
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .creamed-client-logo { width: 98px; top: 12px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+<img class="creamed-client-logo" src="../surveys/brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+  <div class="poster">
+    <section class="hero">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="mark"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-title">无境创新</div>
+            <div class="brand-sub">联合 杰哥 AI 实验室</div>
+          </div>
+        </div>
+        <div class="chip">企业内训</div>
+      </div>
+
+      <div class="title-block">
+        <div class="eyebrow">医疗器械企业管理层</div>
+        <h1>去一次<br>AI 特区</h1>
+        <div class="subtitle">从听说 AI，到亲手做出作品</div>
+      </div>
+
+      <div class="meta">
+        <div>2天1夜<br>Workshop</div>
+        <div>认知统一<br>现场实操</div>
+        <div>龙虾<br>Openclaw</div>
+      </div>
+    </section>
+
+    <main class="main">
+      <div class="promise">
+        不是听别人讲深圳，<br>
+        而是亲自走进 <span>AI 特区</span>。
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h2>统一认知</h2>
+          <p>解放思想，实事求是。看清 AI 的机会、边界和企业价值。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h2>亲手实操</h2>
+          <p>三大模型测试、PPT 生成、生图训练，先做出作品。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h2>项目落地</h2>
+          <p>Codex、Skill、多智能体，搭建企业宣传或业务资料包。</p>
+        </div>
+      </div>
+
+      <section class="schedule">
+        <h2>两天课程怎么走</h2>
+        <div class="row">
+          <strong>Day 1 上午</strong>
+          <span>观念统一之旅：AI 特区已经来了</span>
+        </div>
+        <div class="row">
+          <strong>Day 1 下午</strong>
+          <span>个人 AI 掘金：模型、PPT、生图、工具路径</span>
+        </div>
+        <div class="row">
+          <strong>Day 1 晚上</strong>
+          <span>自由探索：报告、图片、PPT、问题清单</span>
+        </div>
+        <div class="row">
+          <strong>Day 2 上午</strong>
+          <span>Codex、Skill 与多智能体协作</span>
+        </div>
+        <div class="row">
+          <strong>Day 2 下午</strong>
+          <span>企业项目实战：宣传资料包与项目路演</span>
+        </div>
+      </section>
+
+      <section class="schedule">
+        <h2>学员带走什么</h2>
+        <div class="outputs">
+          <div class="output">AI 共识地图</div>
+          <div class="output">个人 AI 作品</div>
+          <div class="output">Skill 设计卡</div>
+          <div class="output">企业项目资料包</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>无境创新｜杰哥 AI 实验室</strong>
+        <span>医疗器械企业 AI 先行先试工作坊</span>
+      </div>
+      <div class="qr">二维码<br>待替换</div>
+    </footer>
+  </div>
+</body>
+</html>

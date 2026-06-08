@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>路演比赛规则</title>
+  <style>
+    :root {
+      --blue: #0074ff;
+      --cyan: #00c7e8;
+      --ink: #0b1830;
+      --muted: #5e6b82;
+      --line: #d8e4f5;
+      --pale: #f4f8ff;
+      --orange: #f57c00;
+      --green: #1f9d63;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    h1,
+    h2,
+    p,
+    li,
+    .tag,
+    .lead,
+    .value,
+    .task,
+    .chip,
+    footer {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #dfe8f7;
+      color: var(--ink);
+      font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .poster {
+      width: min(1080px, 100vw);
+      min-height: 1440px;
+      margin: 0 auto;
+      background:
+        linear-gradient(135deg, rgba(0, 116, 255, .12), rgba(0, 199, 232, .06) 36%, rgba(255, 255, 255, 0) 58%),
+        var(--white);
+      position: relative;
+      overflow: hidden;
+      padding: 54px 64px 50px;
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      top: -140px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border: 2px solid rgba(0, 116, 255, .18);
+      transform: rotate(26deg);
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      left: -180px;
+      bottom: -180px;
+      width: 420px;
+      height: 420px;
+      border: 40px solid rgba(0, 199, 232, .12);
+      transform: rotate(-18deg);
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .client-logo {
+      position: absolute;
+      top: 24px;
+      right: 34px;
+      z-index: 2;
+      width: 148px;
+      max-height: 54px;
+      object-fit: contain;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 70px;
+      padding-right: 140px;
+    }
+
+    .logo {
+      height: 42px;
+      max-width: 300px;
+      object-fit: contain;
+    }
+
+    .tag {
+      border: 1px solid rgba(0, 116, 255, .28);
+      color: var(--blue);
+      padding: 10px 18px;
+      font-size: 22px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, .74);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 86px;
+      line-height: 1.04;
+      letter-spacing: 0;
+      max-width: 900px;
+    }
+
+    .highlight {
+      color: var(--blue);
+    }
+
+    .lead {
+      margin: 28px 0 0;
+      font-size: 33px;
+      line-height: 1.36;
+      color: #203757;
+      max-width: 900px;
+      font-weight: 700;
+    }
+
+    .bar {
+      margin: 42px 0 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .86);
+    }
+
+    .bar div {
+      padding: 22px 20px;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .bar div:last-child {
+      border-right: 0;
+    }
+
+    .label {
+      display: block;
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 650;
+    }
+
+    .value {
+      display: block;
+      font-size: 25px;
+      font-weight: 850;
+      line-height: 1.24;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(244, 248, 255, .88);
+      padding: 28px;
+      min-height: 244px;
+      min-width: 0;
+    }
+
+    .panel h2,
+    .timeline h2,
+    .score h2 {
+      margin: 0 0 18px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 24px;
+      color: #243b5c;
+      font-size: 23px;
+      line-height: 1.48;
+      font-weight: 650;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .timeline {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 28px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .step {
+      background: var(--pale);
+      border-top: 5px solid var(--blue);
+      padding: 18px 16px 20px;
+      min-height: 166px;
+      min-width: 0;
+    }
+
+    .step:nth-child(2) {
+      border-top-color: var(--cyan);
+    }
+
+    .step:nth-child(3) {
+      border-top-color: var(--orange);
+    }
+
+    .step:nth-child(4) {
+      border-top-color: var(--green);
+    }
+
+    .time {
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .task {
+      font-size: 22px;
+      line-height: 1.28;
+      font-weight: 850;
+    }
+
+    .rule {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .deadline {
+      background: var(--ink);
+      color: var(--white);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .deadline .label {
+      color: #b9c7dc;
+      font-size: 20px;
+    }
+
+    .deadline strong {
+      color: var(--white);
+      font-size: 58px;
+      line-height: 1;
+      margin-top: 10px;
+    }
+
+    .deadline span:last-child {
+      margin-top: 14px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #a9f4ff;
+    }
+
+    .score {
+      border: 1px solid var(--line);
+      padding: 28px;
+      background: rgba(255, 255, 255, .9);
+      min-width: 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      background: #eef5ff;
+      color: #174678;
+      border: 1px solid #c8dcf7;
+      padding: 9px 12px;
+      font-size: 18px;
+      font-weight: 750;
+    }
+
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+    }
+
+    @media print {
+      body {
+        background: var(--white);
+      }
+
+      .poster {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .poster {
+        width: 100%;
+        padding: 34px 24px;
+        min-height: auto;
+      }
+
+      .client-logo {
+        width: 98px;
+        top: 12px;
+        right: 14px;
+      }
+
+      .brand {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 50px;
+        padding-right: 72px;
+      }
+
+      .tag {
+        padding: 8px 12px;
+        font-size: 16px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .lead {
+        font-size: 20px;
+      }
+
+      .lead,
+      li,
+      .task,
+      footer {
+        word-break: break-all;
+      }
+
+      .bar,
+      .grid,
+      .steps,
+      .rule {
+        grid-template-columns: 1fr;
+      }
+
+      .bar div {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .bar div:last-child {
+        border-bottom: 0;
+      }
+
+      .panel {
+        padding: 24px;
+      }
+
+      .panel h2,
+      .timeline h2,
+      .score h2 {
+        font-size: 27px;
+      }
+
+      ul {
+        font-size: 18px;
+      }
+
+      .task {
+        font-size: 18px;
+      }
+
+      .deadline strong {
+        font-size: 48px;
+      }
+
+      .deadline span:last-child {
+        font-size: 20px;
+      }
+
+      .chip {
+        font-size: 16px;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="poster" aria-label="路演比赛规则">
+    <img class="client-logo" src="../posters_and_surveys/surveys/brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+    <header>
+      <div class="brand">
+        <img class="logo" src="../latest_deck_and_scripts/01_decks/llm_concepts_assets/wujing_logo_text.png" alt="无境创新">
+        <div class="tag">无境创新 × 杰哥 AI 实验室</div>
+      </div>
+      <h1>路演比赛<br><span class="highlight">规则</span></h1>
+      <p class="lead">先个人产品，再团队项目；<br>展示结束后统一提交任务、<br>完成投票、公布获奖结果。</p>
+    </header>
+
+    <main>
+      <section class="bar" aria-label="路演关键时间">
+        <div>
+          <span class="label">个人路演</span>
+          <span class="value">60 分钟</span>
+        </div>
+        <div>
+          <span class="label">小组路演</span>
+          <span class="value">60 分钟</span>
+        </div>
+        <div>
+          <span class="label">投票</span>
+          <span class="value">5 分钟</span>
+        </div>
+        <div>
+          <span class="label">颁奖合影</span>
+          <span class="value">10 分钟</span>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="路演规则">
+        <div class="panel">
+          <h2>个人路演</h2>
+          <ul>
+            <li>总时长 <strong>60 分钟</strong></li>
+            <li>每人展示 <strong>2 分钟</strong></li>
+            <li>按给定顺序进行，<br>下一位提前准备</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>小组路演</h2>
+          <ul>
+            <li>总时长 <strong>60 分钟</strong></li>
+            <li>每组 <strong>7 分钟讲解 + 3 分钟答疑</strong></li>
+            <li>现场抽签决定展示顺序</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="timeline" aria-label="现场流程">
+        <h2>现场流程</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="time">01｜60 分钟</div>
+            <div class="task">个人产品路演，按顺序每人 2 分钟</div>
+          </div>
+          <div class="step">
+            <div class="time">02｜60 分钟</div>
+            <div class="task">团队项目路演，<br>7 分钟讲解 + 3 分钟答疑</div>
+          </div>
+          <div class="step">
+            <div class="time">03｜5 分钟</div>
+            <div class="task">全员提交任务，<br>并完成最佳作品投票</div>
+          </div>
+          <div class="step">
+            <div class="time">04｜10 分钟</div>
+            <div class="task">公布结果、颁奖、<br>获奖感言和合影</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rule" aria-label="投票和提交提醒">
+        <div class="deadline">
+          <span class="label">投票要求</span>
+          <strong>1 + 1</strong>
+          <span>选 1 个最佳个人产品<br>+ 1 个最佳团队项目</span>
+        </div>
+        <div class="score">
+          <h2>提交提醒</h2>
+          <div class="chips">
+            <span class="chip">每人 1 个个人项目</span>
+            <span class="chip">填写团队项目编号</span>
+            <span class="chip">提交任务后再投票</span>
+            <span class="chip">每个被选作品写一句话点评</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>请以主持人口播、现场抽签结果和计时器为准；路演时注意控制时间，保证每组都有完整展示机会。</div>
+      <img class="avatar" src="../latest_deck_and_scripts/01_decks/llm_concepts_assets/jege_lab_ip_blue.png" alt="杰哥 AI 实验室 IP">
+    </footer>
+  </section>
+</body>
+</html>

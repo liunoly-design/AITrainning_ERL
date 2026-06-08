@@ -1,0 +1,13 @@
+.DS_Store
+._*
+
+outputs/
+node_modules/
+
+~$*
+*.tmp
+
+04_course_marketing/downloaded_course_sources/
+04_course_marketing/downloaded_course_sources_*.zip
+04_course_marketing/jege_ai_lab_website.zip
+99_archive/20260524_legacy_outputs/

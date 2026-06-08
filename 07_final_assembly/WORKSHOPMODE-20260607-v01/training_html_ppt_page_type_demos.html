@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>培训 HTML-PPT 页型 Demo Gallery</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --paper: #fff;
+      --ink: #152033;
+      --muted: #64748b;
+      --line: #d8e2ef;
+      --blue: #1268f3;
+      --blue-soft: #e8f1ff;
+      --orange: #f28b22;
+      --orange-soft: #fff1df;
+      --green: #20a66a;
+      --green-soft: #e7f8f0;
+      --purple: #7459d9;
+      --purple-soft: #f0ecff;
+      --shadow: 0 20px 50px rgba(21, 32, 51, .13);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      --mono: "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, rgba(18,104,243,.045) 1px, transparent 1px),
+        linear-gradient(rgba(18,104,243,.045) 1px, transparent 1px),
+        var(--bg);
+      background-size: 34px 34px;
+      color: var(--ink);
+      font-family: var(--font);
+    }
+    .page {
+      width: min(1480px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 34px 0 60px;
+    }
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    h1 { margin: 0; font-size: 34px; }
+    .lead { margin: 10px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-weight: 800; font-size: 13px; }
+    .demo-section { margin-top: 34px; }
+    .demo-section h2 { margin: 0 0 14px; font-size: 24px; }
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .demo-card {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 10px 30px rgba(21,32,51,.07);
+    }
+    .demo-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .mini-slide {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .mini-inner {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: 14% 1fr 9%;
+      padding: 0 4.2%;
+    }
+    .mini-header, .mini-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-color: var(--line);
+    }
+    .mini-header { border-bottom: 1px solid var(--line); }
+    .mini-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 1.2vw; }
+    .logos { display: flex; align-items: center; gap: 7px; }
+    .logo-main, .logo-ip, .client {
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .logo-main { width: 76px; color: var(--blue); }
+    .logo-ip { width: 26px; color: #fff; background: var(--blue); }
+    .client { width: 80px; border-style: dashed; color: var(--blue); background: var(--blue-soft); }
+    .mode { padding: 6px 9px; border-radius: 7px; font-size: 11px; font-weight: 900; }
+    .listen { color: var(--blue); background: var(--blue-soft); }
+    .follow { color: var(--orange); background: var(--orange-soft); }
+    .practice { color: var(--green); background: var(--green-soft); }
+    .review { color: var(--purple); background: var(--purple-soft); }
+    .mini-body { display: grid; align-items: center; padding: 4% 0; }
+    .kicker { margin: 0 0 2.2%; color: var(--blue); font-size: 1.5vw; font-weight: 900; }
+    .title { margin: 0; font-size: clamp(21px, 3.6vw, 52px); line-height: 1.08; }
+    .title span { color: var(--blue); }
+    .copy { margin: 2.5% 0 0; color: var(--muted); font-size: clamp(11px, 1.45vw, 20px); line-height: 1.45; }
+    .panel {
+      padding: 4%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .split { display: grid; grid-template-columns: 1fr .9fr; gap: 4%; align-items: center; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2%; }
+    .item { padding: 8%; border: 1px solid var(--line); border-radius: 8px; background: #fff; min-height: 120px; }
+    .num { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 7px; color: #fff; background: var(--blue); font: 900 12px/1 var(--mono); }
+    .item h3, .panel h3 { margin: 8px 0 4px; font-size: clamp(12px, 1.45vw, 19px); }
+    .item p, .panel p { margin: 0; color: var(--muted); font-size: clamp(9px, 1.05vw, 15px); line-height: 1.4; }
+    .points { display: grid; gap: 9px; }
+    .point { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .point b { font-size: clamp(11px, 1.2vw, 17px); }
+    .point p { margin: 4px 0 0; color: var(--muted); font-size: clamp(9px, 1vw, 14px); }
+    .image {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(18,104,243,.12), rgba(32,166,106,.12)),
+        radial-gradient(circle at 72% 24%, rgba(242,139,34,.28), transparent 32%),
+        #f8fbff;
+      color: var(--blue);
+      font-weight: 900;
+      text-align: center;
+    }
+    .terminal { overflow: hidden; border-radius: 8px; background: #161b2a; color: #dbe6ff; font-family: var(--mono); }
+    .term-top { height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #0f1422; color: #8793aa; font-size: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+    .dot:nth-child(2) { background: #ffbd2e; }
+    .dot:nth-child(3) { background: #28c840; }
+    .term-body { padding: 18px; font-size: clamp(11px, 1.35vw, 18px); line-height: 1.7; }
+    .cmd { color: #9ef0bd; font-weight: 900; }
+    .task { display: grid; grid-template-columns: 1fr .86fr; gap: 3%; }
+    .checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: clamp(10px, 1.2vw, 16px); font-weight: 800; }
+    .check { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; color: #fff; background: var(--green); }
+    .blank { height: 22px; border-bottom: 2px solid var(--green); }
+    .line { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: center; margin-top: 8px; font-size: clamp(10px, 1.1vw, 15px); font-weight: 900; color: var(--green); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 3%; }
+    .bad { border-left: 6px solid #dc4c4c; }
+    .good { border-left: 6px solid var(--green); }
+    @media (max-width: 980px) {
+      .pair { grid-template-columns: 1fr; }
+      .gallery-head { display: block; }
+      .legend { margin-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="gallery-head">
+      <div>
+        <h1>培训 HTML-PPT 页型 Demo Gallery</h1>
+        <p class="lead">每种页型各有一版无图、一版含图片，用于培训材料 HTML-PPT 的设计师子智能体参考。新增页型参考 OpenDesign 的 PPT 格局，并按课程设计流程扩展。</p>
+      </div>
+      <div class="legend">
+        <span class="chip">左上课程方 Logo</span>
+        <span class="chip">右上客户 Logo</span>
+        <span class="chip">一页一个教学任务</span>
+      </div>
+    </header>
+
+    <section class="demo-section">
+      <h2>01 封面 / 判断页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>hero</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body split"><div><p class="kicker">开场</p><h2 class="title">工作坊不是讲完，<span>是让学员做出来</span></h2><p class="copy">用一句判断建立本节课的学习目标。</p></div><div class="panel"><h3>本页任务</h3><p>让学员知道今天要产出什么。</p></div></div><footer class="mini-footer"><span>开场 · 听讲</span><span>1 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>hero + image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">开场</p><h2 class="title">从真实场景进入课堂</h2><p class="copy">图片必须是场景或证据，不做装饰。</p></div><div class="image">课堂 / 场景图片</div></div><footer class="mini-footer"><span>开场 · 听讲</span><span>1 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>02 学习地图页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>roadmap</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body"><p class="kicker">课程结构</p><h2 class="title">一场工作坊四种页面</h2><div class="grid4" style="margin-top:24px;"><div class="item"><span class="num">01</span><h3>听讲</h3><p>建立判断</p></div><div class="item"><span class="num">02</span><h3>跟做</h3><p>示范动作</p></div><div class="item"><span class="num">03</span><h3>练习</h3><p>任务产出</p></div><div class="item"><span class="num">04</span><h3>复盘</h3><p>迁移应用</p></div></div></div><footer class="mini-footer"><span>课程结构</span><span>2 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>roadmap + image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">课程结构</p><h2 class="title">从场景到产出</h2><div class="points"><div class="point"><span class="num">1</span><span><b>看懂</b><p>建立共识</p></span></div><div class="point"><span class="num">2</span><span><b>做出</b><p>完成任务</p></span></div></div></div><div class="image">学习路径图</div></div><footer class="mini-footer"><span>课程结构</span><span>2 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>03 概念解释页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>concept split</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body split"><div><p class="kicker">概念</p><h2 class="title">听讲页只讲一个判断</h2><p class="copy">不要同时放步骤、截图和练习要求。</p></div><div class="points"><div class="point"><span class="num">1</span><span><b>一句判断</b><p>本页要记住什么</p></span></div><div class="point"><span class="num">2</span><span><b>一个例子</b><p>降低理解成本</p></span></div></div></div><footer class="mini-footer"><span>概念 · 听讲</span><span>3 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>concept + image evidence</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">概念</p><h2 class="title">用图片证明一个判断</h2><p class="copy">图片旁边只保留解释，不再堆清单。</p></div><div class="image">证据图片 / 截图</div></div><footer class="mini-footer"><span>概念 · 听讲</span><span>3 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>04 跟做步骤页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>steps + terminal</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode follow">跟做</span></header><div class="mini-body split"><div><p class="kicker">跟做页</p><h2 class="title">只显示当前动作</h2><div class="points"><div class="point"><span class="num">1</span><span><b>准备材料</b><p>确认文件和账号</p></span></div><div class="point"><span class="num">2</span><span><b>执行一步</b><p>屏幕只高亮当前动作</p></span></div></div></div><div class="terminal"><div class="term-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span> current action</div><div class="term-body">动作：<span class="cmd">复制当前指令并执行</span><br>观察：结果一致再下一页。</div></div></div><footer class="mini-footer"><span>跟做</span><span>4 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>steps + screenshot</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">跟做页</p><h2 class="title">截图上只标一步</h2><div class="points"><div class="point"><span class="num">1</span><span><b>点击入口</b><p>只关注一个按钮</p></span></div><div class="point"><span class="num">2</span><span><b>检查结果</b><p>和屏幕对齐</p></span></div></div></div><div class="image">操作截图 + 数字标注</div></div><footer class="mini-footer"><span>跟做</span><span>4 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>05 练习任务页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>task card</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode practice">练习</span></header><div class="mini-body"><p class="kicker">练习页</p><h2 class="title">练习页要像任务卡</h2><div class="task" style="margin-top:20px;"><div class="panel"><h3>5 分钟任务</h3><p>把自己的场景改成可执行小任务。</p><div class="line"><span>场景</span><span class="blank"></span></div><div class="line"><span>产出</span><span class="blank"></span></div></div><div class="panel"><h3>成功标准</h3><ul class="checks"><li><span class="check">✓</span><span>有输入材料</span></li><li><span class="check">✓</span><span>能现场展示</span></li></ul></div></div></div><footer class="mini-footer"><span>练习</span><span>5 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>task + example image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">练习页</p><h2 class="title">先看样例，再做任务</h2><div class="panel"><h3>任务</h3><p>模仿样例完成自己的输出。</p></div></div><div class="image">优秀样例图</div></div><footer class="mini-footer"><span>练习</span><span>5 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>06 案例故事页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>case story</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body"><p class="kicker">案例</p><h2 class="title">案例页讲冲突，不讲新闻</h2><div class="grid4" style="margin-top:24px;"><div class="item"><span class="num">1</span><h3>场景</h3><p>谁遇到问题</p></div><div class="item"><span class="num">2</span><h3>冲突</h3><p>为什么卡住</p></div><div class="item"><span class="num">3</span><h3>动作</h3><p>怎么处理</p></div><div class="item"><span class="num">4</span><h3>迁移</h3><p>学员怎么用</p></div></div></div><footer class="mini-footer"><span>案例</span><span>6 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>case + photo</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">案例</p><h2 class="title">先看现场，再拆方法</h2><p class="copy">图片用于建立场景，文字只保留冲突和迁移问题。</p></div><div class="image">客户现场 / 案例图</div></div><footer class="mini-footer"><span>案例</span><span>6 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>07 对比判断页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>comparison</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body"><p class="kicker">对比</p><h2 class="title">新旧做法差在哪里</h2><div class="compare" style="margin-top:24px;"><div class="panel bad"><h3>旧做法</h3><p>靠经验讲，结果不可复用。</p></div><div class="panel good"><h3>新做法</h3><p>按步骤做，结果可验收。</p></div></div></div><footer class="mini-footer"><span>对比</span><span>7 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>comparison + evidence</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">对比</p><h2 class="title">用证据图做判断</h2><div class="compare"><div class="panel bad"><h3>Before</h3><p>混乱</p></div><div class="panel good"><h3>After</h3><p>清楚</p></div></div></div><div class="image">前后对比图</div></div><footer class="mini-footer"><span>对比</span><span>7 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>08 检查清单页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>checklist</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode practice">练习</span></header><div class="mini-body split"><div><p class="kicker">验收</p><h2 class="title">完成前先自检</h2></div><div class="panel"><ul class="checks"><li><span class="check">✓</span><span>目标清楚</span></li><li><span class="check">✓</span><span>步骤少于四步</span></li><li><span class="check">✓</span><span>产出可展示</span></li></ul></div></div><footer class="mini-footer"><span>验收</span><span>8 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>checklist + risk screenshot</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">避坑</p><h2 class="title">看图定位常见错误</h2><ul class="checks"><li><span class="check">✓</span><span>错误点可见</span></li><li><span class="check">✓</span><span>修复动作明确</span></li></ul></div><div class="image">错误截图 / 标注图</div></div><footer class="mini-footer"><span>避坑</span><span>8 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>09 复盘总结页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>review canvas</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode review">复盘</span></header><div class="mini-body"><p class="kicker">复盘</p><h2 class="title">复盘要迁移到工作现场</h2><div class="grid4" style="margin-top:24px;"><div class="item"><h3>学会什么</h3><p>一句话</p></div><div class="item"><h3>做出什么</h3><p>展示产出</p></div><div class="item"><h3>用在哪里</h3><p>真实场景</p></div><div class="item"><h3>下一步</h3><p>24 小时动作</p></div></div></div><footer class="mini-footer"><span>复盘</span><span>9 / 9</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>review + output image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">复盘</p><h2 class="title">展示作品，再谈迁移</h2><p class="copy">图片是学员产出或样例，不是装饰。</p></div><div class="image">课堂产出展示图</div></div><footer class="mini-footer"><span>复盘</span><span>9 / 9</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>10 章节过渡页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>module divider</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body split"><div><p class="kicker">第二模块</p><h2 class="title">从会听，进入会做</h2><p class="copy">章节页只提示学习状态切换，不堆本章全部目录。</p></div><div class="panel"><h3>接下来 20 分钟</h3><p>看一遍示范，跟一遍动作，交一个小产出。</p></div></div><footer class="mini-footer"><span>章节过渡</span><span>10 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>divider + scene image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">第二模块</p><h2 class="title">把方法放进真实工作台</h2><p class="copy">图片用来提示场景切换，文字保持克制。</p></div><div class="image">模块场景图</div></div><footer class="mini-footer"><span>章节过渡</span><span>10 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>11 课程目标页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>learning objectives</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body"><p class="kicker">学习目标</p><h2 class="title">今天不是学知识点，是交付三个结果</h2><div class="grid4" style="grid-template-columns: repeat(3, 1fr); margin-top:24px;"><div class="item"><span class="num">1</span><h3>能判断</h3><p>知道何时使用</p></div><div class="item"><span class="num">2</span><h3>能操作</h3><p>完成一遍流程</p></div><div class="item"><span class="num">3</span><h3>能迁移</h3><p>改成自己的任务</p></div></div></div><footer class="mini-footer"><span>目标 · 听讲</span><span>11 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>objectives + output sample</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">学习目标</p><h2 class="title">先展示最终作品</h2><p class="copy">让学员一开始就知道最后要做成什么样。</p></div><div class="image">最终产出样例</div></div><footer class="mini-footer"><span>目标 · 听讲</span><span>11 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>12 学员场景诊断页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>learner diagnosis</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode practice">练习</span></header><div class="mini-body split"><div><p class="kicker">诊断</p><h2 class="title">先定位学员的真实任务</h2><p class="copy">适合课程开头或模块练习前，帮助讲师分层控场。</p></div><div class="points"><div class="point"><span class="num">A</span><span><b>刚入门</b><p>照着样例完成</p></span></div><div class="point"><span class="num">B</span><span><b>有素材</b><p>替换成自己业务</p></span></div><div class="point"><span class="num">C</span><span><b>要交付</b><p>现场做出可用版本</p></span></div></div></div><footer class="mini-footer"><span>诊断 · 练习</span><span>12 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>diagnosis + persona image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">诊断</p><h2 class="title">用场景照片替代抽象画像</h2><div class="panel"><h3>现场提问</h3><p>你今天最想自动化哪一个重复动作？</p></div></div><div class="image">学员工作场景</div></div><footer class="mini-footer"><span>诊断 · 练习</span><span>12 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>13 方法框架页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>method framework</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode listen">听讲</span></header><div class="mini-body"><p class="kicker">方法框架</p><h2 class="title">框架页只保留主干</h2><div class="grid4" style="margin-top:24px;"><div class="item"><span class="num">01</span><h3>输入</h3><p>材料与约束</p></div><div class="item"><span class="num">02</span><h3>处理</h3><p>拆解与选择</p></div><div class="item"><span class="num">03</span><h3>输出</h3><p>页面与任务</p></div><div class="item"><span class="num">04</span><h3>质检</h3><p>可讲可做</p></div></div></div><footer class="mini-footer"><span>框架 · 听讲</span><span>13 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>framework + diagram image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">方法框架</p><h2 class="title">图只解释一个路径</h2><p class="copy">适合展示流程图、课程地图或工具链。</p></div><div class="image">框架图 / 流程图</div></div><footer class="mini-footer"><span>框架 · 听讲</span><span>13 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>14 操作截图标注页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>annotation placeholder</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode follow">跟做</span></header><div class="mini-body split"><div><p class="kicker">截图标注</p><h2 class="title">标注页只问：现在点哪里</h2><div class="points"><div class="point"><span class="num">1</span><span><b>定位入口</b><p>先看左上角</p></span></div><div class="point"><span class="num">2</span><span><b>执行点击</b><p>再检查状态</p></span></div></div></div><div class="panel"><h3>无图时处理</h3><p>用按钮名称、菜单路径和结果状态替代截图。</p></div></div><footer class="mini-footer"><span>截图 · 跟做</span><span>14 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>annotated screenshot</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">截图标注</p><h2 class="title">一张截图只标一个动作</h2><p class="copy">红色数字气泡比复杂箭头更适合小白跟做。</p></div><div class="image">截图 + 01 标注</div></div><footer class="mini-footer"><span>截图 · 跟做</span><span>14 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>15 小组共创画布页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>workshop canvas</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode practice">练习</span></header><div class="mini-body"><p class="kicker">共创画布</p><h2 class="title">把讨论变成可填写结构</h2><div class="grid4" style="margin-top:24px;"><div class="item"><h3>问题</h3><p>我们要解决什么</p></div><div class="item"><h3>材料</h3><p>已有输入是什么</p></div><div class="item"><h3>动作</h3><p>下一步怎么做</p></div><div class="item"><h3>产出</h3><p>交付什么文件</p></div></div></div><footer class="mini-footer"><span>共创 · 练习</span><span>15 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>canvas + example board</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">共创画布</p><h2 class="title">先给样例，再让小组填</h2><div class="panel"><h3>小组任务</h3><p>用自己的项目替换样例中的四格内容。</p></div></div><div class="image">白板 / 表格样例</div></div><footer class="mini-footer"><span>共创 · 练习</span><span>15 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>16 Rubric 评分 / 验收页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>rubric</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode review">复盘</span></header><div class="mini-body"><p class="kicker">验收标准</p><h2 class="title">让学员知道什么叫完成</h2><div class="compare" style="margin-top:24px;"><div class="panel"><h3>基础达标</h3><p>能跑通流程，能解释每一步。</p></div><div class="panel good"><h3>优秀作品</h3><p>能迁移到自己的真实任务。</p></div></div></div><footer class="mini-footer"><span>验收 · 复盘</span><span>16 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>rubric + output evidence</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">验收标准</p><h2 class="title">对着作品讲评分</h2><ul class="checks"><li><span class="check">✓</span><span>结构完整</span></li><li><span class="check">✓</span><span>可现场演示</span></li><li><span class="check">✓</span><span>可继续修改</span></li></ul></div><div class="image">学员作品截图</div></div><footer class="mini-footer"><span>验收 · 复盘</span><span>16 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>17 行动计划页</h2>
+      <div class="pair">
+        <div class="demo-card"><div class="demo-label"><span>无图</span><span>action plan</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="mode review">复盘</span></header><div class="mini-body split"><div><p class="kicker">课后行动</p><h2 class="title">离开教室前写下一步</h2><p class="copy">最后一页要把学习转成工作现场的 24 小时动作。</p></div><div class="panel"><div class="line"><span>明天</span><span class="blank"></span></div><div class="line"><span>本周</span><span class="blank"></span></div><div class="line"><span>交付</span><span class="blank"></span></div></div></div><footer class="mini-footer"><span>行动 · 复盘</span><span>17 / 17</span></footer></div></div></div>
+        <div class="demo-card"><div class="demo-label"><span>含图片</span><span>action + calendar image</span></div><div class="mini-slide"><div class="mini-inner"><header class="mini-header"><div class="logos"><span class="logo-main">课程方</span><span class="logo-ip">IP</span></div><span class="client">客户 Logo</span></header><div class="mini-body split"><div><p class="kicker">课后行动</p><h2 class="title">把行动放到日程里</h2><div class="panel"><h3>承诺</h3><p>选择一个最小任务，在 24 小时内完成。</p></div></div><div class="image">行动计划 / 日程图</div></div><footer class="mini-footer"><span>行动 · 复盘</span><span>17 / 17</span></footer></div></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+product_code,product_name,spec,unit,reference_price_cny,notes
+A100,Patient Monitor A100,Standard configuration,set,28000,Training sample only
+B200,Infusion Pump B200,Standard configuration,set,6800,Training sample only
+C300,Disposable Sensor C300,Box of 50,box,1200,Training sample only

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>去一次 AI 特区 - 课程介绍长图</title>
+  <style>
+    :root {
+      --blue: #0074ff;
+      --cyan: #00c7e8;
+      --light-blue: #bbd7ff;
+      --gray: #e0e0e2;
+      --deep: #102033;
+      --muted: #5c6b80;
+      --line: #d8e4f2;
+      --paper: #ffffff;
+      --soft: #f5f9ff;
+      --orange: #f57c00;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 1080px;
+      min-height: 3800px;
+      background: var(--soft);
+      font-family: "Source Han Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--deep);
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      min-height: 3800px;
+      overflow: visible;
+      background:
+        linear-gradient(90deg, rgba(0,116,255,0.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(0,116,255,0.05) 1px, transparent 1px),
+        var(--soft);
+      background-size: 72px 72px;
+    }
+
+    .hero {
+      position: relative;
+      height: 760px;
+      padding: 58px 72px;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 12px;
+      background: var(--cyan);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 88px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      padding: 7px;
+      background: #fff;
+    }
+
+    .mark span { background: var(--blue); }
+    .mark span:nth-child(1) { clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%); }
+    .mark span:nth-child(2) { border-radius: 50%; }
+    .mark span:nth-child(3) { clip-path: polygon(0 0, 100% 0, 0 100%); }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      margin-top: 5px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .tag {
+      border: 1px solid rgba(255,255,255,0.34);
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #eaf6ff;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 46px;
+      height: 5px;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 84px;
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin-top: 26px;
+      font-size: 30px;
+      line-height: 1.35;
+      color: rgba(255,255,255,0.88);
+      font-weight: 500;
+    }
+
+    .hero-card {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      padding: 28px;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 20px;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    .meta {
+      display: grid;
+      gap: 14px;
+      font-size: 22px;
+    }
+
+    .meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .meta div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .meta strong { white-space: nowrap; }
+    .meta span { color: rgba(255,255,255,0.82); text-align: right; }
+
+    .content {
+      padding: 58px 72px 64px;
+      display: grid;
+      gap: 34px;
+    }
+
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 34px;
+      box-shadow: 0 18px 40px rgba(0, 60, 140, 0.08);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .num {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .quote {
+      padding: 28px 30px;
+      background: #061a38;
+      color: #fff;
+      font-size: 34px;
+      line-height: 1.35;
+      font-weight: 800;
+      border-left: 8px solid var(--cyan);
+    }
+
+    .quote small {
+      display: block;
+      margin-top: 16px;
+      color: rgba(255,255,255,0.72);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 160px;
+      padding: 22px;
+      border: 1px solid #dce8f6;
+      background: #fbfdff;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      line-height: 1.22;
+      color: var(--blue);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.48;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      border: 1px solid #dce8f6;
+      background: #fbfdff;
+    }
+
+    .day-label {
+      padding: 24px;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .day-label strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    .day-label span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255,255,255,0.78);
+      font-size: 18px;
+    }
+
+    .day-body {
+      padding: 22px 26px;
+    }
+
+    .day-body h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      color: var(--deep);
+    }
+
+    .day-body p {
+      margin: 0;
+      font-size: 19px;
+      color: var(--muted);
+    }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .route-step {
+      min-height: 136px;
+      padding: 16px 12px;
+      color: #fff;
+      background: #0e376d;
+      border-top: 6px solid var(--cyan);
+    }
+
+    .route-step strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .route-step span {
+      display: block;
+      margin-top: 8px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.35;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 14px;
+      align-items: start;
+      font-size: 20px;
+      color: var(--deep);
+      line-height: 1.42;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: var(--cyan);
+      margin-top: 10px;
+    }
+
+    .deliverables {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .deliverable {
+      padding: 18px 16px;
+      border: 1px solid #dce8f6;
+      background: #f9fcff;
+      min-height: 118px;
+    }
+
+    .deliverable strong {
+      display: block;
+      font-size: 22px;
+      color: var(--blue);
+      line-height: 1.25;
+    }
+
+    .deliverable span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .footer {
+      height: 220px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 26px;
+      color: #fff;
+      background: #061a38;
+      padding: 0 72px;
+    }
+
+    .footer h2 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(255,255,255,0.74);
+      font-size: 21px;
+    }
+
+    .qr {
+      width: 132px;
+      height: 132px;
+      border: 2px solid rgba(255,255,255,0.6);
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 18px;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .svg-panel {
+      margin-top: 24px;
+      padding: 22px;
+      background: #f9fcff;
+      border: 1px solid #dce8f6;
+    }
+
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+
+  <style id="creamed-client-logo-style">
+    .creamed-client-logo {
+      position: fixed;
+      top: clamp(14px, 2.4vw, 30px);
+      right: clamp(16px, 3vw, 42px);
+      z-index: 9999;
+      width: clamp(104px, 11vw, 158px);
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .creamed-client-logo { width: 98px; top: 12px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+<img class="creamed-client-logo" src="../surveys/brand_assets/creamed_logo.png" alt="创慧医疗 Logo">
+
+  <div class="poster">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="mark"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-title">无境创新 Infynova</div>
+            <div class="brand-sub">联合 杰哥 AI 实验室</div>
+          </div>
+        </div>
+        <div class="tag">医疗器械企业内训工作坊</div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">通过 AI 通往改革开放的路</div>
+          <h1>去一次<br>AI 特区</h1>
+          <div class="subtitle">医疗器械企业管理层 AI 先行先试工作坊</div>
+        </div>
+        <div class="hero-card">
+          <h2>两天一夜，从听说 AI 到亲手做出作品</h2>
+          <div class="meta">
+            <div><strong>对象</strong><span>总经理 / 部门负责人 / 业务骨干</span></div>
+            <div><strong>形式</strong><span>企业内训 + Workshop</span></div>
+            <div><strong>规模</strong><span>建议 10 人以内</span></div>
+            <div><strong>产出</strong><span>个人作品 + 企业项目原型</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="section">
+        <div class="quote">
+          不是听别人讲深圳，而是亲自去 AI 特区走一圈。
+          <small>AI 的机会，只有下场试过的人才会真正理解。</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div class="num">01</div>
+          <div>
+            <h2>为什么要上这门课</h2>
+            <p>管理层先统一认知，企业才有机会统一行动。</p>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>解放思想</h3>
+            <p>不神化 AI，也不低估 AI，把争论变成共同判断。</p>
+          </div>
+          <div class="card">
+            <h3>先行先试</h3>
+            <p>用低风险任务和脱敏案例，让团队先做出作品。</p>
+          </div>
+          <div class="card">
+            <h3>实干兴邦</h3>
+            <p>最终交付报告、图片、PPT、Skill 和企业项目原型。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div class="num">02</div>
+          <div>
+            <h2>两天课程路线</h2>
+            <p>从观念统一，到个人实操，再到企业项目。</p>
+          </div>
+        </div>
+        <div class="route">
+          <div class="route-step"><strong>开窗看世界</strong><span>AI 特区已经来了</span></div>
+          <div class="route-step"><strong>南下掘金</strong><span>个人 AI 效率之路</span></div>
+          <div class="route-step"><strong>夜游特区</strong><span>自由探索与作业</span></div>
+          <div class="route-step"><strong>开店建厂</strong><span>Codex / Skill / 多智能体</span></div>
+          <div class="route-step"><strong>招商引资</strong><span>企业项目实战</span></div>
+          <div class="route-step"><strong>春天的故事</strong><span>路演、合影、下一站</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div class="num">03</div>
+          <div>
+            <h2>课程安排</h2>
+            <p>每天 09:30-17:00，晚上不安排正式课程，保留答疑和作业。</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="day">
+            <div class="day-label"><strong>Day 1<br>上午</strong><span>观念统一之旅</span></div>
+            <div class="day-body">
+              <h3>开窗看世界，AI 特区已经来了</h3>
+              <p>统一 AI 认知，描绘医疗器械企业 AI 蓝图，形成企业机会地图。</p>
+            </div>
+          </div>
+          <div class="day">
+            <div class="day-label"><strong>Day 1<br>下午</strong><span>个人掘金之路</span></div>
+            <div class="day-body">
+              <h3>三大模型测试 + PPT 生成 + 生图训练</h3>
+              <p>让学员亲手体验模型差异，生成图片、PPT 和个人 AI 工具路径。</p>
+            </div>
+          </div>
+          <div class="day">
+            <div class="day-label"><strong>Day 1<br>晚上</strong><span>摸着石头过河</span></div>
+            <div class="day-body">
+              <h3>自由探索，和 AI 深度对话</h3>
+              <p>完成一份报告、一张图片、一份 PPT 大纲或一个问题清单。</p>
+            </div>
+          </div>
+          <div class="day">
+            <div class="day-label"><strong>Day 2<br>上午</strong><span>开店建厂</span></div>
+            <div class="day-body">
+              <h3>Codex、Skill 与多智能体协作</h3>
+              <p>从“问 AI”升级到“让 AI 干活”，把经验沉淀为可复用能力。</p>
+            </div>
+          </div>
+          <div class="day">
+            <div class="day-label"><strong>Day 2<br>下午</strong><span>招商引资</span></div>
+            <div class="day-body">
+              <h3>企业项目实战：宣传资料包 / 活动资料包</h3>
+              <p>使用 Codex 或龙虾（Openclaw）+ 飞书，完成一套可展示资料。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div class="num">04</div>
+          <div>
+            <h2>医疗器械企业可落地场景</h2>
+            <p>稳健推进，先从可复核、可脱敏、可见效的任务开始。</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="list">
+            <div class="item"><span class="dot"></span><span>质量体系文件问答、SOP 摘要、审计前检查清单</span></div>
+            <div class="item"><span class="dot"></span><span>采购供应商资料初筛、风险识别、谈判追问清单</span></div>
+            <div class="item"><span class="dot"></span><span>销售拜访准备、产品话术、客户异议处理</span></div>
+          </div>
+          <div class="list">
+            <div class="item"><span class="dot"></span><span>产品资料转培训材料、FAQ、卖点卡</span></div>
+            <div class="item"><span class="dot"></span><span>三方物流异常复盘、责任边界、改进动作</span></div>
+            <div class="item"><span class="dot"></span><span>经营指标解释、风险提示、管理行动建议</span></div>
+          </div>
+        </div>
+        <div class="svg-panel">
+          <svg viewBox="0 0 860 230" role="img" aria-label="医疗器械企业 AI 场景图">
+            <rect x="0" y="0" width="860" height="230" fill="#ffffff"/>
+            <rect x="35" y="42" width="180" height="146" fill="#f5f9ff" stroke="#bbd7ff" stroke-width="2"/>
+            <rect x="260" y="42" width="180" height="146" fill="#f5f9ff" stroke="#bbd7ff" stroke-width="2"/>
+            <rect x="485" y="42" width="180" height="146" fill="#f5f9ff" stroke="#bbd7ff" stroke-width="2"/>
+            <rect x="705" y="70" width="92" height="92" fill="#0074ff"/>
+            <path d="M752 88 L778 144 H726 Z" fill="#fff"/>
+            <circle cx="783" cy="103" r="17" fill="#fff"/>
+            <path d="M726 144 L764 144 L726 178 Z" fill="#fff"/>
+            <rect x="766" y="146" width="34" height="34" fill="#fff"/>
+            <text x="125" y="92" font-size="26" text-anchor="middle" fill="#102033" font-weight="800">质量</text>
+            <text x="125" y="132" font-size="18" text-anchor="middle" fill="#5c6b80">文件问答 / SOP</text>
+            <text x="350" y="92" font-size="26" text-anchor="middle" fill="#102033" font-weight="800">销售</text>
+            <text x="350" y="132" font-size="18" text-anchor="middle" fill="#5c6b80">拜访准备 / 话术</text>
+            <text x="575" y="92" font-size="26" text-anchor="middle" fill="#102033" font-weight="800">物流</text>
+            <text x="575" y="132" font-size="18" text-anchor="middle" fill="#5c6b80">异常复盘 / 流程</text>
+            <path d="M215 115 H260 M440 115 H485 M665 115 H705" stroke="#00c7e8" stroke-width="5"/>
+            <text x="752" y="205" font-size="20" text-anchor="middle" fill="#0074ff" font-weight="800">AI 助手</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div class="num">05</div>
+          <div>
+            <h2>学员带走什么</h2>
+            <p>不是听完一场课，而是带走一套能继续推进的材料。</p>
+          </div>
+        </div>
+        <div class="deliverables">
+          <div class="deliverable"><strong>AI 共识地图</strong><span>管理层统一语言</span></div>
+          <div class="deliverable"><strong>个人 AI 作品</strong><span>图片 / PPT / 报告</span></div>
+          <div class="deliverable"><strong>Skill 设计卡</strong><span>把经验变流程</span></div>
+          <div class="deliverable"><strong>企业项目包</strong><span>宣传或活动资料</span></div>
+          <div class="deliverable"><strong>飞书协作模板</strong><span>资料承接和跟进</span></div>
+          <div class="deliverable"><strong>路演反馈</strong><span>现场展示和点评</span></div>
+          <div class="deliverable"><strong>行动清单</strong><span>下一步试点方向</span></div>
+          <div class="deliverable"><strong>服务需求表</strong><span>一体机与运维承接</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <h2>发展才是硬道理，先做出作品。</h2>
+        <p>无境创新 联合 杰哥 AI 实验室｜龙虾（Openclaw）企业 AI 实战训练</p>
+      </div>
+      <div class="qr">二维码<br>待替换</div>
+    </footer>
+  </div>
+</body>
+</html>
